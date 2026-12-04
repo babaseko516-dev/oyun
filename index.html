@@ -3,677 +3,614 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FC Arena — 3'ü 1 Arada Futbol & Kadro Merkezi</title>
+  <title>Futbol Arena — Fikstür, Puan Tablosu & Oyun Merkezi</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #131f3a 0%, #070b14 60%, #04060b 100%);
+      background: radial-gradient(circle at top, #111c33 0%, #070b14 55%, #04060b 100%);
       color: #f8fafc;
       min-height: 100vh;
     }
     .sport-font { font-family: 'Chakra Petch', sans-serif; }
-    .pitch-bg {
-      background:
-        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 54px, transparent 56px),
-        linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px),
-        linear-gradient(180deg, #064e3b 0%, #065f46 50%, #047857 100%);
-      background-size: 100% 100%, 100% 50%, 100% 100%;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-400 selection:text-slate-950">
 
-  <header class="border-b border-white/10 bg-slate-950/90 backdrop-blur-xl sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+  <!-- ÜST NAVBAR -->
+  <header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-emerald-500/20">
-          🎮
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-emerald-500/20">
+          ⚽
         </div>
         <div>
-          <h1 class="sport-font text-lg md:text-2xl font-bold uppercase tracking-wide text-white">FC Arena • 3 Oyun</h1>
-          <p class="text-[11px] text-slate-400">Çift Çark & Kadro • Futbol Casus • Futbol XOX</p>
+          <div class="flex items-center gap-2">
+            <h1 class="sport-font text-lg md:text-xl font-bold tracking-wide text-white uppercase">Futbol Arena</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">JSON PRO</span>
+          </div>
+          <p class="text-[11px] text-slate-400">7 Büyük Lig + Şampiyonlar Ligi • Fikstür, Puan & 3 Oyun</p>
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-1.5 bg-slate-900 p-1 rounded-2xl border border-white/10">
-        <button id="tab_wheel" onclick="switchTab('wheel')"
-          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition">
-          🎡 1. Çift Çark & Kadro
+      <!-- ANA MODÜL SEKMELERİ -->
+      <nav class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-2xl border border-white/10 overflow-x-auto no-scrollbar">
+        <button onclick="switchMainTab('fixtures')" id="tab_fixtures"
+          class="main-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition whitespace-nowrap">
+          📅 Fikstür & Puan Tablosu
         </button>
-        <button id="tab_spy" onclick="switchTab('spy')"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
-          🕵️ 2. Futbol Casus
+        <button onclick="switchMainTab('game321')" id="tab_game321"
+          class="main-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition whitespace-nowrap">
+          🎯 3-2-1 Düello
         </button>
-        <button id="tab_xox" onclick="switchTab('xox')"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
-          ❌⭕ 3. Futbol XOX
+        <button onclick="switchMainTab('gamexox')" id="tab_gamexox"
+          class="main-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition whitespace-nowrap">
+          ❌⭕ Futbol XOX
+        </button>
+        <button onclick="switchMainTab('gamecareer')" id="tab_gamecareer"
+          class="main-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition whitespace-nowrap">
+          🛤️ Kariyer Yolu
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- ==================== OYUN 1: ÇİFT ÇARK & KADRO ==================== -->
-  <main id="view_wheel" class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- ANA İÇERİK -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
 
-      <section class="lg:col-span-7 bg-slate-900/75 border border-white/10 rounded-3xl p-5 flex flex-col items-center shadow-2xl space-y-4">
-        <div class="w-full flex items-center justify-between">
-          <span class="sport-font text-sm font-bold uppercase text-emerald-300">Takım & 11 Mevki Çarkı</span>
-          <button onclick="resetAllPools()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-amber-300">
-            🔄 Çarkı Sıfırla
-          </button>
-        </div>
-
-        <div class="w-full grid grid-cols-2 gap-2 bg-slate-950/90 p-1.5 rounded-2xl border border-white/10 text-xs font-extrabold">
-          <div id="stage1Pill" class="py-2 px-3 rounded-xl text-center bg-sky-500 text-slate-950 transition">1️⃣ TAKIM ÇARKI</div>
-          <div id="stage2Pill" class="py-2 px-3 rounded-xl text-center text-slate-400 transition">2️⃣ 11 MEVKİ ÇARKI</div>
-        </div>
-
-        <div id="poolSelectorBar" class="w-full flex flex-wrap items-center justify-center gap-2">
-          <button onclick="setMode('UCL')" id="btn_UCL" class="px-3.5 py-2 rounded-2xl text-xs font-bold bg-slate-950 border border-white/10 text-slate-300 hover:text-white transition">🏆 Şampiyonlar Ligi (36)</button>
-          <button onclick="setMode('UEL')" id="btn_UEL" class="px-3.5 py-2 rounded-2xl text-xs font-bold bg-slate-950 border border-white/10 text-slate-300 hover:text-white transition">🟠 Avrupa Ligi (36)</button>
-          <button onclick="setMode('ALL')" id="btn_ALL" class="px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-sky-500 text-slate-950 transition">🌍 İkisi Birlikte (72)</button>
-        </div>
-
-        <div id="positionHeaderBar" class="hidden w-full bg-amber-500/15 border border-amber-400/40 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2">
+    <!-- BÖLÜM 1: FİKSTÜR & PUAN TABLOSU MERKEZİ -->
+    <section id="view_fixtures" class="space-y-5">
+      <div class="bg-slate-900/75 border border-white/10 rounded-3xl p-4 md:p-5 space-y-4 shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Seçilen Kulüp</div>
-            <div id="selectedClubTitle" class="sport-font text-base md:text-lg font-bold text-white">Galatasaray</div>
+            <h2 class="sport-font text-xl md:text-2xl font-bold text-white uppercase">Lig Fikstürü & Puan Durumu</h2>
+            <p id="statusInfoText" class="text-xs text-slate-400 mt-0.5">Yerel JSON verileri yükleniyor...</p>
           </div>
-          <button onclick="returnToTeamWheel()" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
-            ↩️ Takım Çarkına Dön
-          </button>
-        </div>
 
-        <div class="w-full bg-slate-950/90 border border-white/10 rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs">
-          <span class="text-slate-400">Sıradaki Menajer:</span>
-          <span id="activeManagerBadge" class="sport-font text-sm font-bold text-emerald-300 uppercase">Kaan</span>
-          <span id="remainingCountBadge" class="text-slate-400 font-semibold">Havuz: 72 takım</span>
-        </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="bg-slate-950 p-1 rounded-xl border border-white/10 flex text-xs font-bold">
+              <button id="panelFixturesBtn" onclick="setSubPanel('fixtures')"
+                class="px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-extrabold transition">
+                📋 Maçlar
+              </button>
+              <button id="panelStandingsBtn" onclick="setSubPanel('standings')"
+                class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+                📊 Puan Tablosu
+              </button>
+            </div>
 
-        <div class="relative flex items-center justify-center my-1">
-          <div class="absolute -top-3 z-10 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[26px] border-t-emerald-400 drop-shadow-[0_4px_8px_rgba(16,185,129,0.7)]"></div>
-          <canvas id="wheelCanvas" width="400" height="400" class="max-w-full h-auto rounded-full shadow-[0_0_50px_rgba(14,165,233,0.2)] border-4 border-slate-800"></canvas>
-          <button id="spinBtn" onclick="spinWheel()" class="absolute w-20 h-20 rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 hover:scale-105 active:scale-95 text-slate-950 font-black sport-font text-sm uppercase tracking-wider shadow-xl border-4 border-slate-950 transition cursor-pointer">
-            ÇEVİR
-          </button>
-        </div>
-
-        <div id="resultBox" class="w-full bg-slate-950/90 border border-emerald-400/30 rounded-2xl p-4 text-center space-y-2">
-          <div id="resultComp" class="text-[11px] font-bold uppercase tracking-widest text-sky-400">1. AŞAMA • TAKIM ÇARKI</div>
-          <div id="resultTeam" class="sport-font text-xl md:text-2xl font-bold text-white">Çarkı Çevir ve Takımını Çek!</div>
-          <div id="backActionWrap" class="hidden pt-1">
-            <button onclick="returnToTeamWheel()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 text-slate-950 font-extrabold text-xs uppercase">
-              ↩️ Takım Çarkına Dön
+            <button onclick="loadLocalJsonData()"
+              class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-emerald-300 transition">
+              🔄 Yenile
             </button>
           </div>
-          <div class="pt-1 flex flex-wrap items-center justify-center gap-4">
-            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-              <input id="autoRemoveTeamCheck" type="checkbox" class="accent-emerald-400 w-4 h-4 rounded" />
-              Çıkan takımı düş
-            </label>
-            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-              <input id="autoRemovePosCheck" type="checkbox" class="accent-amber-400 w-4 h-4 rounded" />
-              Çıkan mevkiyi düş
-            </label>
-          </div>
-        </div>
-      </section>
-
-      <section class="lg:col-span-5 space-y-5">
-        <div class="bg-slate-900/75 border border-white/10 rounded-3xl p-5 space-y-3 shadow-xl">
-          <h2 class="sport-font text-lg font-bold uppercase text-white">🎮 Menajerler</h2>
-          <div class="flex gap-2">
-            <input id="playerInput" type="text" placeholder="İsim ekle (ör. Kaan, Berk...)" onkeydown="if(event.key==='Enter') addPlayer()"
-              class="flex-1 bg-slate-950 border border-white/10 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
-            <button onclick="addPlayer()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">+ Ekle</button>
-          </div>
-          <div id="playerChips" class="flex flex-wrap gap-1.5 pt-1"></div>
         </div>
 
-        <div class="bg-slate-900/75 border border-white/10 rounded-3xl p-5 space-y-3 shadow-xl">
-          <div class="flex items-center justify-between">
-            <h2 class="sport-font text-lg font-bold uppercase text-white">📋 Çekilenler</h2>
-            <button onclick="clearHistory()" class="text-[11px] font-bold text-rose-400 hover:text-rose-300">Temizle</button>
-          </div>
-          <div id="historyList" class="space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
-        </div>
-      </section>
-    </div>
+        <div id="leaguePills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-    <!-- 2 TAKIMLI KADRO + YEDEK + SOFİFA REZERV -->
-    <div class="bg-slate-900/80 border border-white/10 rounded-3xl p-5 space-y-5 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="sport-font text-xl font-bold uppercase text-white">🏟️ 2 Takımlı Kadro, Yedek & SoFIFA Rezerv (65+ POT)</h2>
-          <p class="text-xs text-slate-400">Sahadan, Yedeklerden veya Rezervden kutuya tıkla ve alttan oyuncu yerleştir.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <a href="https://sofifa.com/players?type=all&tm%5B0%5D=65&col=pt&sort=desc&hl=tr-TR" target="_blank" rel="noopener noreferrer"
-            class="px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs font-bold text-amber-300">
-            🌐 SoFIFA (65+ POT)
-          </a>
-          <select id="formationSelect" onchange="changeFormation()" class="bg-slate-950 border border-white/15 rounded-xl px-3 py-1.5 text-xs font-bold text-emerald-300">
-            <option value="3-4-2-1">3-4-2-1</option>
-            <option value="3-5-2">3-5-2</option>
-            <option value="4-3-3">4-3-3</option>
-          </select>
+        <div class="relative">
+          <input id="teamSearchInput" type="text" oninput="renderCurrentPanel()"
+            placeholder="Takım, hafta veya lig ara... (ör. Fenerbahçe, Beşiktaş, Galatasaray, Real Madrid, Arsenal, Inter)"
+            class="w-full bg-slate-950/90 border border-white/10 focus:border-emerald-400 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition" />
         </div>
       </div>
 
-      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        <div class="bg-slate-950/60 border border-sky-400/25 rounded-2xl p-4 space-y-3">
+      <div id="fixturesContainer" class="space-y-6"></div>
+      <div id="standingsContainer" class="hidden space-y-6"></div>
+    </section>
+
+    <!-- OYUN 1: 3-2-1 DÜELLO -->
+    <section id="view_game321" class="hidden max-w-4xl mx-auto">
+      <div class="bg-slate-900/80 border border-emerald-400/25 rounded-3xl p-6 space-y-5 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 text-[10px] font-extrabold sport-font mb-1">MODÜL 1 • 3-2-1 DÜELLO</div>
+            <h2 class="sport-font text-2xl font-bold text-white uppercase">🎯 3-2-1 Futbol Düellosu</h2>
+            <p class="text-xs text-slate-400">3 puanlık zor ipucundan 1 puanlık kolay ipucuna in; doğru bilen puanı alır.</p>
+          </div>
+          <button onclick="next321Round()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+            🎲 Yeni Soru
+          </button>
+        </div>
+
+        <!-- SKOR TABLOSU -->
+        <div class="grid grid-cols-2 gap-3 bg-slate-950/80 p-3.5 rounded-2xl border border-white/10">
+          <div class="flex items-center justify-between px-2">
+            <input id="p1Name321" type="text" value="Kaan" class="bg-transparent text-sm font-extrabold text-sky-300 w-28 focus:outline-none" />
+            <span id="score1_321" class="sport-font text-2xl font-bold text-white">0</span>
+          </div>
+          <div class="flex items-center justify-between px-2 border-l border-white/10">
+            <input id="p2Name321" type="text" value="Berk" class="bg-transparent text-sm font-extrabold text-amber-300 w-28 focus:outline-none" />
+            <span id="score2_321" class="sport-font text-2xl font-bold text-white">0</span>
+          </div>
+        </div>
+
+        <!-- İPUÇLARI -->
+        <div class="space-y-2.5">
+          <div id="clue3Box" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-rose-400">3 PUAN • ZOR İPUCU</span>
+              <div id="clue3Text" class="text-sm font-semibold text-white mt-0.5"></div>
+            </div>
+            <button onclick="revealClue321(3)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-rose-300 shrink-0">Aç</button>
+          </div>
+
+          <div id="clue2Box" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-amber-400">2 PUAN • ORTA İPUCU</span>
+              <div id="clue2Text" class="text-sm font-semibold text-slate-500 mt-0.5">Açmak için butona bas</div>
+            </div>
+            <button onclick="revealClue321(2)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 shrink-0">Aç</button>
+          </div>
+
+          <div id="clue1Box" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-emerald-400">1 PUAN • KOLAY İPUCU</span>
+              <div id="clue1Text" class="text-sm font-semibold text-slate-500 mt-0.5">Açmak için butona bas</div>
+            </div>
+            <button onclick="revealClue321(1)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-300 shrink-0">Aç</button>
+          </div>
+        </div>
+
+        <!-- CEVAP & PUAN VERME -->
+        <div class="bg-slate-950/90 border border-white/10 rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <input id="teamANameInput" type="text" value="Takım A (Kaan)" class="bg-slate-900 border border-white/10 rounded-xl px-3 py-1 text-sm font-extrabold text-white w-44" />
-            <div class="flex items-center gap-1.5">
-              <span id="teamARating" class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-bold text-sky-300 sport-font">ORT: --</span>
-              <button onclick="autoFillSquad('A')" class="px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 text-xs font-extrabold">⚡ Doldur</button>
-              <button onclick="clearSquad('A')" class="px-2 py-1 rounded-lg bg-slate-800 text-xs font-bold text-rose-300">Sıfırla</button>
-            </div>
+            <button onclick="toggleAnswer321()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">
+              👁️ Cevabı Göster / Gizle
+            </button>
+            <div id="answer321Badge" class="sport-font text-lg font-bold text-emerald-300 hidden"></div>
           </div>
-          <div id="pitchA" class="pitch-bg rounded-2xl border border-emerald-300/25 p-3 min-h-[400px] flex flex-col justify-between gap-2"></div>
-          <div class="space-y-1.5">
-            <div class="text-[11px] font-bold text-sky-300 uppercase">🪑 Yedekler</div>
-            <div id="benchA" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-          </div>
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-amber-300 uppercase">📦 Rezerv (SoFIFA POT)</span>
-              <button onclick="fillReserveFromSofifa('A')" class="text-[10px] font-bold text-amber-300 underline">POT ile Doldur</button>
-            </div>
-            <div id="reserveA" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-          </div>
-        </div>
 
-        <div class="bg-slate-950/60 border border-amber-400/25 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <input id="teamBNameInput" type="text" value="Takım B (Berk)" class="bg-slate-900 border border-white/10 rounded-xl px-3 py-1 text-sm font-extrabold text-white w-44" />
-            <div class="flex items-center gap-1.5">
-              <span id="teamBRating" class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-bold text-amber-300 sport-font">ORT: --</span>
-              <button onclick="autoFillSquad('B')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">⚡ Doldur</button>
-              <button onclick="clearSquad('B')" class="px-2 py-1 rounded-lg bg-slate-800 text-xs font-bold text-rose-300">Sıfırla</button>
-            </div>
-          </div>
-          <div id="pitchB" class="pitch-bg rounded-2xl border border-emerald-300/25 p-3 min-h-[400px] flex flex-col justify-between gap-2"></div>
-          <div class="space-y-1.5">
-            <div class="text-[11px] font-bold text-sky-300 uppercase">🪑 Yedekler</div>
-            <div id="benchB" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-          </div>
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-amber-300 uppercase">📦 Rezerv (SoFIFA POT)</span>
-              <button onclick="fillReserveFromSofifa('B')" class="text-[10px] font-bold text-amber-300 underline">POT ile Doldur</button>
-            </div>
-            <div id="reserveB" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs text-slate-400">Puan ekle:</span>
+            <button onclick="award321(1, 3)" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">+3 Oyuncu 1</button>
+            <button onclick="award321(1, 2)" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">+2 Oyuncu 1</button>
+            <button onclick="award321(1, 1)" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">+1 Oyuncu 1</button>
+            <button onclick="award321(2, 3)" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">+3 Oyuncu 2</button>
+            <button onclick="award321(2, 2)" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">+2 Oyuncu 2</button>
+            <button onclick="award321(2, 1)" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">+1 Oyuncu 2</button>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="bg-slate-950/85 border border-white/10 rounded-2xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="activeSlotHint" class="text-xs font-bold text-emerald-300">Hedef: Takım A → ST</span>
-          <div class="flex gap-2">
-            <select id="targetTeamSelect" onchange="syncTargetFromSelects()" class="bg-slate-900 border border-white/10 rounded-xl px-3 py-1.5 text-xs font-bold text-white">
-              <option value="A">Takım A</option>
-              <option value="B">Takım B</option>
-            </select>
-            <select id="targetSlotSelect" onchange="syncTargetFromSelects()" class="bg-slate-900 border border-white/10 rounded-xl px-3 py-1.5 text-xs font-bold text-emerald-300"></select>
+    <!-- OYUN 2: FUTBOL XOX -->
+    <section id="view_gamexox" class="hidden max-w-4xl mx-auto">
+      <div class="bg-slate-900/80 border border-sky-400/25 rounded-3xl p-6 space-y-5 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-sky-400/15 text-sky-300 text-[10px] font-extrabold sport-font mb-1">MODÜL 2 • FUTBOL XOX</div>
+            <h2 class="sport-font text-2xl font-bold text-white uppercase">❌⭕ Futbol XOX (3x3 Izgara)</h2>
+            <p class="text-xs text-slate-400">Satır ve sütun başlıklarındaki kulüp/lig/ülke şartlarına uyan futbolcuyu yazarak 3'lü hat kur.</p>
+          </div>
+          <button onclick="newXoxBoard()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition">
+            🔄 Yeni Tahta
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between bg-slate-950/80 px-4 py-3 rounded-2xl border border-white/10 text-xs">
+          <span>Sıra: <strong id="xoxTurnLabel" class="sport-font text-base text-sky-400">X</strong></span>
+          <span id="xoxStatusLabel" class="font-bold text-emerald-300">Oyun Devam Ediyor</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <div id="xoxBoardContainer" class="min-w-[460px] space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OYUN 3: KARİYER YOLU -->
+    <section id="view_gamecareer" class="hidden max-w-4xl mx-auto">
+      <div class="bg-slate-900/80 border border-amber-400/25 rounded-3xl p-6 space-y-5 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 text-[10px] font-extrabold sport-font mb-1">MODÜL 3 • KARİYER YOLU</div>
+            <h2 class="sport-font text-2xl font-bold text-white uppercase">🛤️ Kariyer Yolu Tahmini</h2>
+            <p class="text-xs text-slate-400">Transfer geçmişindeki kulüpleri sırayla aç ve gizli futbolcuyu tahmin et.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-950 border border-amber-400/30 sport-font text-xs font-bold text-amber-300">
+              SKOR: <span id="careerScore">0</span>
+            </span>
+            <button onclick="nextCareerPlayer()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+              ➡️ Sonraki Oyuncu
+            </button>
           </div>
         </div>
-        <input id="fcSearchInput" type="text" oninput="renderPlayerPool()" placeholder="Oyuncu veya kulüp ara (ör. Yamal, Mbappé, Güler, Galatasaray)..."
-          class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
-        <div id="fcPlayerGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
+
+        <div id="careerStopsList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+
+        <div class="flex flex-wrap gap-2 bg-slate-950/85 p-3.5 rounded-2xl border border-white/10">
+          <input id="careerGuessInput" type="text" onkeydown="if(event.key==='Enter') checkCareerGuess()"
+            placeholder="Futbolcu adını yaz (ör. Victor Osimhen, Arda Güler, Hakan Çalhanoğlu)..."
+            class="flex-1 bg-slate-900 border border-white/10 focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
+          <button onclick="checkCareerGuess()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold">
+            Tahmin Et
+          </button>
+          <button onclick="revealCareerAnswer()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
+            Cevabı Gör
+          </button>
+        </div>
+
+        <div id="careerFeedback" class="text-xs font-bold text-emerald-300 min-h-[20px]"></div>
       </div>
-    </div>
+    </section>
+
   </main>
 
-  <!-- ==================== OYUN 2: FUTBOL CASUS ==================== -->
-  <section id="view_spy" class="hidden max-w-4xl mx-auto px-4 py-8">
-    <div class="bg-slate-900/80 border border-white/10 rounded-3xl p-6 space-y-5 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="sport-font text-2xl font-bold uppercase text-white">🕵️ Futbol Casus</h2>
-          <p class="text-xs text-slate-400">Herkes sırayla kendi kartına baksın; casus gizli futbolcuyu/kulübü bilmeden ipucu versin.</p>
-        </div>
-        <button onclick="startSpyRound()" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold">
-          🎲 Yeni Tur Başlat
-        </button>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-3 bg-slate-950/80 p-3.5 rounded-2xl border border-white/10 text-xs">
-        <label class="font-bold text-slate-300">Oyuncu Sayısı:</label>
-        <input id="spyPlayerCount" type="number" min="3" max="12" value="4" onchange="startSpyRound()"
-          class="w-16 bg-slate-900 border border-white/10 rounded-xl px-2.5 py-1.5 text-center font-bold text-emerald-300" />
-        <span class="text-slate-400">Sıradaki Oyuncu:</span>
-        <span id="spyTurnLabel" class="sport-font text-sm font-bold text-amber-300">Oyuncu 1</span>
-      </div>
-
-      <div class="bg-slate-950 border border-emerald-400/30 rounded-3xl p-6 text-center space-y-4">
-        <div id="spyCardContent" class="sport-font text-2xl md:text-3xl font-bold text-slate-400">
-          Kartı Görmek İçin Bas
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button onclick="toggleSpyReveal()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">
-            👁️ Kartı Aç / Gizle
-          </button>
-          <button onclick="nextSpyPlayer()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold">
-            ➡️ Sıradaki Oyuncu
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== OYUN 3: FUTBOL XOX ==================== -->
-  <section id="view_xox" class="hidden max-w-4xl mx-auto px-4 py-8">
-    <div class="bg-slate-900/80 border border-white/10 rounded-3xl p-6 space-y-5 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="sport-font text-2xl font-bold uppercase text-white">❌⭕ Futbol XOX</h2>
-          <p class="text-xs text-slate-400">İki oyuncu sırayla kare seçip futbolcu/not girerek 3'lü hat kurmaya çalışır.</p>
-        </div>
-        <button onclick="resetXoxBoard()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold">
-          🔄 Tahtayı Sıfırla
-        </button>
-      </div>
-
-      <div class="flex items-center justify-between bg-slate-950/80 px-4 py-3 rounded-2xl border border-white/10 text-xs">
-        <span class="text-slate-400">Sıra:</span>
-        <span id="xoxTurnBadge" class="sport-font text-base font-bold text-sky-400">Oyuncu X</span>
-        <span id="xoxStatusBadge" class="text-emerald-300 font-bold">Devam Ediyor</span>
-      </div>
-
-      <div id="xoxGrid" class="grid grid-cols-3 gap-3 max-w-md mx-auto"></div>
-    </div>
-  </section>
-
   <script>
-    function switchTab(tab) {
-      ["wheel", "spy", "xox"].forEach(id => {
-        document.getElementById("view_" + id).classList.toggle("hidden", id !== tab);
+    const LEAGUES = [
+      { id: "ALL", name: "Tümü (8 Lig)", flag: "🌍" },
+      { id: "203", name: "Süper Lig", flag: "🇹🇷" },
+      { id: "2", name: "Şampiyonlar Ligi", flag: "🏆" },
+      { id: "39", name: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+      { id: "140", name: "LaLiga", flag: "🇪🇸" },
+      { id: "135", name: "Serie A", flag: "🇮🇹" },
+      { id: "78", name: "Bundesliga", flag: "🇩🇪" },
+      { id: "61", name: "Ligue 1", flag: "🇫🇷" },
+      { id: "94", name: "Primeira Liga", flag: "🇵🇹" }
+    ];
+
+    let selectedLeague = "ALL";
+    let subPanel = "fixtures";
+    let matchesPool = [];
+    let standingsData = { season: "2026-2027", tables: {} };
+
+    function switchMainTab(tabId) {
+      ["fixtures", "game321", "gamexox", "gamecareer"].forEach(id => {
+        const view = document.getElementById("view_" + id);
         const btn = document.getElementById("tab_" + id);
-        btn.className = id === tab
-          ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition"
-          : "px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
-      });
-    }
-
-    // ==================== OYUN 1: ÇİFT ÇARK & KADRO ====================
-    const UCL_TEAMS = [
-      "Arsenal", "Bayern Münih", "Liverpool", "Tottenham", "Barselona",
-      "Chelsea", "Sporting Lizbon", "Manchester City", "Real Madrid", "İnter",
-      "PSG", "Newcastle United", "Juventus", "Atletico Madrid", "Atalanta",
-      "Leverkusen", "Borussia Dortmund", "Olympiakos", "Club Brugge", "Galatasaray",
-      "Monaco", "Karabağ", "Bodø/Glimt", "Benfica", "Marsilya",
-      "Pafos", "Union Saint-Gilloise", "PSV", "Athletic Bilbao", "Napoli",
-      "Kopenhag", "Ajax", "Eintracht Frankfurt", "Slavia Prag", "Villarreal", "Kairat"
-    ];
-    const UEL_TEAMS = [
-      "Lyon", "Aston Villa", "Midtjylland", "Real Betis", "Porto",
-      "Braga", "Freiburg", "Roma", "Genk", "Bologna",
-      "Stuttgart", "Ferencváros", "Nottingham Forest", "Viktoria Plzeň", "Kızılyıldız",
-      "Celta Vigo", "PAOK", "Lille", "Fenerbahçe", "Panathinaikos",
-      "Celtic", "Ludogorets", "Dinamo Zagreb", "Brann", "Young Boys",
-      "Sturm Graz", "FCSB", "Go Ahead Eagles", "Feyenoord", "Basel",
-      "RB Salzburg", "Rangers", "Nice", "Utrecht", "Malmö", "Maccabi Tel-Aviv"
-    ];
-    const POSITIONS_11 = [
-      "Kaleci (GK)", "Sağ Bek (RB)", "Sağ Stoper (RCB)", "Sol Stoper (LCB)",
-      "Sol Bek (LB)", "Ön Libero (CDM)", "Merkez Orta Saha (CM)",
-      "Ofansif Orta Saha (CAM)", "Sağ Kanat (RW)", "Sol Kanat (LW)", "Santrfor (ST)"
-    ];
-    const BENCH_SLOTS = [
-      { key: "SUB1", label: "Yedek 1", accept: ["GK"] },
-      { key: "SUB2", label: "Yedek 2", accept: ["CB", "RB", "LB"] },
-      { key: "SUB3", label: "Yedek 3", accept: ["CDM", "CM", "CAM"] },
-      { key: "SUB4", label: "Yedek 4", accept: ["ST", "LW", "RW"] }
-    ];
-    const RESERVE_SLOTS = [
-      { key: "RES1", label: "Rezerv 1", accept: ["CB", "RB", "LB"] },
-      { key: "RES2", label: "Rezerv 2", accept: ["CM", "CDM", "CAM"] },
-      { key: "RES3", label: "Rezerv 3", accept: ["LW", "RW", "CAM"] },
-      { key: "RES4", label: "Rezerv 4", accept: ["ST", "CAM", "LW"] }
-    ];
-    const FC26_PLAYERS = [
-      { name: "Kylian Mbappé", pos: "ST", ovr: 91, pot: 94, club: "Real Madrid" },
-      { name: "Erling Haaland", pos: "ST", ovr: 91, pot: 94, club: "Manchester City" },
-      { name: "Rodri", pos: "CDM", ovr: 91, pot: 91, club: "Manchester City" },
-      { name: "Vinícius Júnior", pos: "LW", ovr: 90, pot: 93, club: "Real Madrid" },
-      { name: "Jude Bellingham", pos: "CAM", ovr: 90, pot: 94, club: "Real Madrid" },
-      { name: "Harry Kane", pos: "ST", ovr: 90, pot: 90, club: "Bayern Münih" },
-      { name: "Lamine Yamal", pos: "RW", ovr: 89, pot: 95, club: "Barselona" },
-      { name: "Mohamed Salah", pos: "RW", ovr: 89, pot: 89, club: "Liverpool" },
-      { name: "Florian Wirtz", pos: "CAM", ovr: 89, pot: 93, club: "Leverkusen" },
-      { name: "William Saliba", pos: "CB", ovr: 88, pot: 91, club: "Arsenal" },
-      { name: "Virgil van Dijk", pos: "CB", ovr: 89, pot: 89, club: "Liverpool" },
-      { name: "Gianluigi Donnarumma", pos: "GK", ovr: 89, pot: 91, club: "PSG" },
-      { name: "Pedri", pos: "CM", ovr: 88, pot: 92, club: "Barselona" },
-      { name: "Jamal Musiala", pos: "CAM", ovr: 88, pot: 93, club: "Bayern Münih" },
-      { name: "Victor Osimhen", pos: "ST", ovr: 87, pot: 89, club: "Galatasaray" },
-      { name: "Mauro Icardi", pos: "ST", ovr: 83, pot: 83, club: "Galatasaray" },
-      { name: "Davinson Sánchez", pos: "CB", ovr: 82, pot: 83, club: "Galatasaray" },
-      { name: "Lucas Torreira", pos: "CDM", ovr: 83, pot: 83, club: "Galatasaray" },
-      { name: "Edin Džeko", pos: "ST", ovr: 82, pot: 82, club: "Fenerbahçe" },
-      { name: "Youssef En-Nesyri", pos: "ST", ovr: 82, pot: 83, club: "Fenerbahçe" },
-      { name: "Fred", pos: "CM", ovr: 81, pot: 81, club: "Fenerbahçe" },
-      { name: "Arda Güler", pos: "CAM", ovr: 82, pot: 91, club: "Real Madrid" },
-      { name: "Kenan Yıldız", pos: "LW", ovr: 82, pot: 89, club: "Juventus" },
-      { name: "Hakan Çalhanoğlu", pos: "CDM", ovr: 86, pot: 86, club: "İnter" }
-    ];
-    const FORMATIONS = {
-      "3-4-2-1": {
-        rows: [
-          [{ key: "ST", label: "ST", accept: ["ST"] }],
-          [{ key: "LAM", label: "LW/CAM", accept: ["LW", "CAM"] }, { key: "RAM", label: "RW/CAM", accept: ["RW", "CAM"] }],
-          [{ key: "LM", label: "LM", accept: ["LB", "LW"] }, { key: "LCM", label: "CM", accept: ["CDM", "CM"] }, { key: "RCM", label: "CM", accept: ["CM", "CDM"] }, { key: "RM", label: "RM", accept: ["RB", "RW"] }],
-          [{ key: "LCB", label: "LCB", accept: ["CB"] }, { key: "CB", label: "CB", accept: ["CB"] }, { key: "RCB", label: "RCB", accept: ["CB"] }],
-          [{ key: "GK", label: "GK", accept: ["GK"] }]
-        ]
-      },
-      "3-5-2": {
-        rows: [
-          [{ key: "LS", label: "ST", accept: ["ST", "LW"] }, { key: "RS", label: "ST", accept: ["ST", "RW"] }],
-          [{ key: "CAM", label: "CAM", accept: ["CAM", "CM"] }],
-          [{ key: "LM", label: "LM", accept: ["LB", "LW"] }, { key: "LDM", label: "CM", accept: ["CDM", "CM"] }, { key: "RDM", label: "CM", accept: ["CM", "CDM"] }, { key: "RM", label: "RM", accept: ["RB", "RW"] }],
-          [{ key: "LCB", label: "LCB", accept: ["CB"] }, { key: "CB", label: "CB", accept: ["CB"] }, { key: "RCB", label: "RCB", accept: ["CB"] }],
-          [{ key: "GK", label: "GK", accept: ["GK"] }]
-        ]
-      },
-      "4-3-3": {
-        rows: [
-          [{ key: "LW", label: "LW", accept: ["LW", "ST"] }, { key: "ST", label: "ST", accept: ["ST"] }, { key: "RW", label: "RW", accept: ["RW", "ST"] }],
-          [{ key: "LCM", label: "CM", accept: ["CM", "CAM"] }, { key: "CDM", label: "CDM", accept: ["CDM", "CM"] }, { key: "RCM", label: "CM", accept: ["CM", "CAM"] }],
-          [{ key: "LB", label: "LB", accept: ["LB"] }, { key: "LCB", label: "CB", accept: ["CB"] }, { key: "RCB", label: "CB", accept: ["CB"] }, { key: "RB", label: "RB", accept: ["RB"] }],
-          [{ key: "GK", label: "GK", accept: ["GK"] }]
-        ]
-      }
-    };
-
-    let wheelStage = "TEAM", mode = "ALL", removedUCL = new Set(), removedUEL = new Set(), removedPositions = new Set();
-    let currentPickedTeam = null, currentHistoryId = null, players = ["Kaan", "Berk"], turnIndex = 0, history = [];
-    let currentAngle = 0, isSpinning = false, currentFormation = "3-4-2-1", squadA = {}, squadB = {};
-    let activeTargetTeam = "A", activeTargetSlot = "ST";
-
-    const canvas = document.getElementById("wheelCanvas");
-    const ctx = canvas.getContext("2d");
-
-    function getActiveItems() {
-      if (wheelStage === "POSITION" && currentPickedTeam) {
-        return POSITIONS_11.filter(p => !removedPositions.has(p)).map(pos => ({
-          name: `${currentPickedTeam.name} - ${pos}`, shortLabel: `${currentPickedTeam.name} • ${pos}`, rawPos: pos, tag: "POS"
-        }));
-      }
-      const list = [];
-      if (mode === "UCL" || mode === "ALL") UCL_TEAMS.forEach(t => { if (!removedUCL.has(t)) list.push({ name: t, shortLabel: t, tag: "UCL" }); });
-      if (mode === "UEL" || mode === "ALL") UEL_TEAMS.forEach(t => { if (!removedUEL.has(t)) list.push({ name: t, shortLabel: t, tag: "UEL" }); });
-      return list;
-    }
-
-    function setMode(m) {
-      if (isSpinning || wheelStage !== "TEAM") return;
-      mode = m;
-      ["UCL", "UEL", "ALL"].forEach(k => {
-        document.getElementById("btn_" + k).className = k === m
-          ? "px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-sky-500 text-slate-950 transition"
-          : "px-3.5 py-2 rounded-2xl text-xs font-bold bg-slate-950 border border-white/10 text-slate-300 hover:text-white transition";
-      });
-      drawWheel();
-    }
-
-    function updateStageUI() {
-      const isTeam = wheelStage === "TEAM";
-      document.getElementById("stage1Pill").className = isTeam ? "py-2 px-3 rounded-xl text-center bg-sky-500 text-slate-950" : "py-2 px-3 rounded-xl text-center text-slate-400";
-      document.getElementById("stage2Pill").className = !isTeam ? "py-2 px-3 rounded-xl text-center bg-amber-400 text-slate-950" : "py-2 px-3 rounded-xl text-center text-slate-400";
-      document.getElementById("poolSelectorBar").classList.toggle("hidden", !isTeam);
-      document.getElementById("positionHeaderBar").classList.toggle("hidden", isTeam);
-      document.getElementById("selectedClubTitle").textContent = currentPickedTeam ? currentPickedTeam.name : "";
-    }
-
-    function drawWheel() {
-      const items = getActiveItems();
-      document.getElementById("remainingCountBadge").textContent = `Havuz: ${items.length}`;
-      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 6;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (!items.length) return;
-      const slice = (Math.PI * 2) / items.length;
-      const pal = { UCL: ["#0284c7", "#1d4ed8"], UEL: ["#ea580c", "#d97706"], POS: ["#059669", "#0d9488"] };
-      items.forEach((it, i) => {
-        const s = currentAngle + i * slice, e = s + slice;
-        ctx.fillStyle = pal[it.tag][i % 2];
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, s, e); ctx.closePath(); ctx.fill();
-        ctx.save(); ctx.translate(cx, cy); ctx.rotate(s + slice / 2); ctx.textAlign = "right";
-        ctx.fillStyle = "#fff"; ctx.font = "700 10px Plus Jakarta Sans"; ctx.fillText(it.shortLabel, r - 12, 3); ctx.restore();
-      });
-    }
-
-    function spinWheel() {
-      const items = getActiveItems();
-      if (isSpinning || !items.length) return;
-      isSpinning = true;
-      const start = currentAngle, extra = (6 + Math.random() * 4) * Math.PI * 2, t0 = performance.now();
-      function frame(now) {
-        const t = Math.min((now - t0) / 3800, 1);
-        currentAngle = start + extra * (1 - Math.pow(1 - t, 4));
-        drawWheel();
-        if (t < 1) requestAnimationFrame(frame);
-        else {
-          isSpinning = false;
-          const slice = (Math.PI * 2) / items.length;
-          const ptr = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-          finalizePick(items[Math.floor(ptr / slice) % items.length]);
+        if (id === tabId) {
+          view.classList.remove("hidden");
+          btn.classList.add("bg-emerald-400", "text-slate-950", "font-extrabold");
+          btn.classList.remove("text-slate-300", "font-bold");
+        } else {
+          view.classList.add("hidden");
+          btn.classList.remove("bg-emerald-400", "text-slate-950", "font-extrabold");
+          btn.classList.add("text-slate-300", "font-bold");
         }
-      }
-      requestAnimationFrame(frame);
+      });
     }
 
-    function finalizePick(picked) {
-      const mgr = players.length ? players[turnIndex % players.length] : "Menajer";
-      if (wheelStage === "TEAM") {
-        currentPickedTeam = picked;
-        currentHistoryId = Date.now() + Math.random();
-        history.unshift({ id: currentHistoryId, manager: mgr, team: picked.name, position: "Mevki bekleniyor...", tag: picked.tag });
-        renderHistory();
-        if (document.getElementById("autoRemoveTeamCheck").checked) (picked.tag === "UCL" ? removedUCL : removedUEL).add(picked.name);
-        wheelStage = "POSITION"; updateStageUI();
-        document.getElementById("resultComp").textContent = `2. AŞAMA • ${mgr}`;
-        document.getElementById("resultTeam").textContent = `${picked.name} — Mevkiyi Çevir!`;
-        document.getElementById("backActionWrap").classList.add("hidden");
-        drawWheel();
+    function setSubPanel(panel) {
+      subPanel = panel;
+      const fBtn = document.getElementById("panelFixturesBtn");
+      const sBtn = document.getElementById("panelStandingsBtn");
+      const fBox = document.getElementById("fixturesContainer");
+      const sBox = document.getElementById("standingsContainer");
+
+      if (panel === "fixtures") {
+        fBtn.className = "px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-extrabold transition";
+        sBtn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
+        fBox.classList.remove("hidden");
+        sBox.classList.add("hidden");
       } else {
-        document.getElementById("resultComp").textContent = `TAMAMLANDI • ${mgr}`;
-        document.getElementById("resultTeam").textContent = `${currentPickedTeam.name} — ${picked.rawPos}`;
-        const rec = history.find(h => h.id === currentHistoryId);
-        if (rec) { rec.position = picked.rawPos; renderHistory(); }
-        if (document.getElementById("autoRemovePosCheck").checked) { removedPositions.add(picked.rawPos); drawWheel(); }
-        document.getElementById("backActionWrap").classList.remove("hidden");
+        sBtn.className = "px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-extrabold transition";
+        fBtn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
+        fBox.classList.add("hidden");
+        sBox.classList.remove("hidden");
+      }
+      renderCurrentPanel();
+    }
+
+    function buildLeaguePills() {
+      const container = document.getElementById("leaguePills");
+      container.innerHTML = LEAGUES.map(lg => {
+        const active = lg.id === selectedLeague;
+        return `
+          <button onclick="selectLeague('${lg.id}')"
+            class="px-3.5 py-2 rounded-2xl text-xs font-bold border transition whitespace-nowrap flex items-center gap-1.5 ${
+              active
+                ? "bg-emerald-400/20 border-emerald-400 text-emerald-300 shadow-md shadow-emerald-500/10"
+                : "bg-slate-950/70 border-white/10 text-slate-300 hover:border-white/25 hover:text-white"
+            }">
+            <span>${lg.flag}</span>
+            <span>${lg.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectLeague(id) {
+      selectedLeague = id;
+      buildLeaguePills();
+      renderCurrentPanel();
+    }
+
+    async function loadLocalJsonData() {
+      const info = document.getElementById("statusInfoText");
+      const bust = `?t=${Date.now()}`;
+      try {
+        const [fRes, sRes] = await Promise.all([
+          fetch(`./fixtures.json${bust}`),
+          fetch(`./standings.json${bust}`)
+        ]);
+        if (!fRes.ok || !sRes.ok) throw new Error("JSON dosyaları bulunamadı");
+        const fJson = await fRes.json();
+        const sJson = await sRes.json();
+        matchesPool = Array.isArray(fJson.matches) ? fJson.matches : [];
+        standingsData = sJson && sJson.tables ? sJson : { season: "2026-2027", tables: {} };
+        info.textContent = `${fJson.updatedLabel || "Yerel JSON aktif"} • Toplam ${matchesPool.length} maç ve ${Object.keys(standingsData.tables).length} lig puan tablosu`;
+      } catch (err) {
+        info.textContent = `JSON dosyaları okunamadı: fixtures.json ve standings.json dosyalarının ana dizinde olduğundan emin ol.`;
+      }
+      renderCurrentPanel();
+    }
+
+    function renderCurrentPanel() {
+      if (subPanel === "standings") renderStandings();
+      else renderFixtures();
+    }
+
+    function renderFixtures() {
+      const container = document.getElementById("fixturesContainer");
+      const query = document.getElementById("teamSearchInput").value.trim().toLowerCase();
+
+      const filtered = matchesPool.filter(m => {
+        if (selectedLeague !== "ALL" && String(m.leagueId) !== selectedLeague) return false;
+        if (
+          query &&
+          !m.homeTeam.toLowerCase().includes(query) &&
+          !m.awayTeam.toLowerCase().includes(query) &&
+          !m.leagueName.toLowerCase().includes(query) &&
+          !(m.round || "").toLowerCase().includes(query)
+        ) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-slate-900/60 border border-white/10 rounded-3xl p-8 text-center text-slate-400 text-sm">Seçili filtre veya arama için maç bulunamadı.</div>`;
+        return;
+      }
+
+      const groups = new Map();
+      for (const m of filtered) {
+        if (!groups.has(m.dateKey)) groups.set(m.dateKey, { heading: m.dateHeading, key: m.dateKey, items: [] });
+        groups.get(m.dateKey).items.push(m);
+      }
+
+      let html = `<div class="text-xs text-slate-400 px-1">Gösterilen maç sayısı: <strong class="text-emerald-300">${filtered.length}</strong></div>`;
+      for (const [, grp] of groups) {
+        html += `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="sport-font text-sm md:text-base font-bold text-emerald-300 uppercase tracking-wider">📆 ${grp.heading} (${grp.key})</h3>
+              <span class="text-[11px] text-slate-400 font-semibold">${grp.items.length} Maç</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${grp.items.map(renderMatchCard).join("")}</div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderMatchCard(m) {
+      const hasScore = m.homeScore !== null && m.homeScore !== undefined && m.awayScore !== null && m.awayScore !== undefined;
+      const centerBox = hasScore
+        ? `<div class="px-3 py-1 rounded-xl bg-emerald-400/15 border border-emerald-400/40 sport-font text-base font-bold text-emerald-300">${m.homeScore} - ${m.awayScore}</div>`
+        : `<div class="px-3 py-1 rounded-xl bg-slate-950 border border-white/10 sport-font text-sm font-bold text-sky-300">${m.time}</div>`;
+
+      return `
+        <article class="bg-slate-900/75 hover:bg-slate-900 border border-white/10 hover:border-emerald-400/35 rounded-2xl p-3.5 transition shadow-lg">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2.5 pb-1.5 border-b border-white/5">
+            <span class="font-bold text-slate-300">${m.leagueFlag} ${m.leagueName}</span>
+            <span>${m.round || "TSİ"}</span>
+          </div>
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
+            <div class="flex items-center justify-end gap-2 text-right min-w-0">
+              <span class="text-xs md:text-sm font-bold text-white truncate">${m.homeTeam}</span>
+              <span class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-xs shrink-0">🛡️</span>
+            </div>
+            <div class="text-center">${centerBox}</div>
+            <div class="flex items-center justify-start gap-2 text-left min-w-0">
+              <span class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-xs shrink-0">🛡️</span>
+              <span class="text-xs md:text-sm font-bold text-white truncate">${m.awayTeam}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderStandings() {
+      const container = document.getElementById("standingsContainer");
+      const query = document.getElementById("teamSearchInput").value.trim().toLowerCase();
+      const targetLeagues = selectedLeague === "ALL" ? LEAGUES.filter(l => l.id !== "ALL") : LEAGUES.filter(l => l.id === selectedLeague);
+
+      let html = "";
+      for (const lg of targetLeagues) {
+        const rows = (standingsData.tables[lg.id] || []).filter(r => !query || r.team.toLowerCase().includes(query) || lg.name.toLowerCase().includes(query));
+        if (rows.length === 0) continue;
+
+        html += `
+          <div class="bg-slate-900/75 border border-white/10 rounded-3xl overflow-hidden shadow-xl">
+            <div class="px-5 py-3.5 bg-slate-950/70 border-b border-white/10 flex items-center justify-between">
+              <h3 class="sport-font text-base md:text-lg font-bold text-white">${lg.flag} ${lg.name} Puan Durumu</h3>
+              <span class="text-[11px] text-slate-400 font-semibold">${standingsData.season || "2026-2027"}</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-white/10 text-[11px] text-slate-400 sport-font uppercase">
+                    <th class="py-2.5 px-3 w-10">#</th><th class="py-2.5 px-3">Takım</th><th class="py-2.5 px-2 text-center">O</th>
+                    <th class="py-2.5 px-2 text-center">G</th><th class="py-2.5 px-2 text-center">B</th><th class="py-2.5 px-2 text-center">M</th>
+                    <th class="py-2.5 px-2 text-center hidden sm:table-cell">A:Y</th><th class="py-2.5 px-2 text-center">AV</th><th class="py-2.5 px-3 text-right text-emerald-300">P</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  ${rows.map(r => {
+                    const rankColor = r.rank <= 2 ? "text-emerald-400 font-extrabold" : "text-slate-300";
+                    const avText = r.goalDiff > 0 ? `+${r.goalDiff}` : String(r.goalDiff);
+                    return `
+                      <tr class="hover:bg-white/[0.03] transition">
+                        <td class="py-2.5 px-3 sport-font ${rankColor}">${r.rank}</td><td class="py-2.5 px-3 font-bold text-white">${r.team}</td>
+                        <td class="py-2.5 px-2 text-center text-slate-300">${r.played}</td><td class="py-2.5 px-2 text-center text-emerald-300 font-semibold">${r.win}</td>
+                        <td class="py-2.5 px-2 text-center text-slate-400">${r.draw}</td><td class="py-2.5 px-2 text-center text-rose-300">${r.loss}</td>
+                        <td class="py-2.5 px-2 text-center text-slate-400 hidden sm:table-cell">${r.goalsFor}:${r.goalsAgainst}</td>
+                        <td class="py-2.5 px-2 text-center text-slate-300">${avText}</td><td class="py-2.5 px-3 text-right sport-font text-sm font-bold text-amber-300">${r.points}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html || `<div class="bg-slate-900/60 border border-white/10 rounded-3xl p-8 text-center text-slate-400 text-sm">Puan tablosu kaydı bulunamadı.</div>`;
+    }
+
+    // ==================== 3-2-1 DÜELLO ====================
+    const QUESTIONS_321 = [
+      { answer: "Arda Güler", c3: "Fenerbahçe altyapısından çıkıp 10 numara giydi.", c2: "2024 Avrupa Şampiyonası'nda harika gol attı.", c1: "Real Madrid forması giyen Türk orta saha/kanat." },
+      { answer: "Victor Osimhen", c3: "Serie A'da gol kralı olduğu sezonda maskeyle oynadı.", c2: "Nijeryalı santrfor ve hızıyla savunmaları yıpratır.", c1: "Galatasaray'da oynayan yıldız forvet." },
+      { answer: "Lamine Yamal", c3: "La Masia çıkışlı genç sol ayaklı sağ kanat.", c2: "EURO 2024'te turnuvanın en iyi genç oyuncusu seçildi.", c1: "Barselona'nın genç süperstarı." },
+      { answer: "Hakan Çalhanoğlu", c3: "Duran topları ve oyun kuruculuğuyla öne çıkar.", c2: "Serie A'da şampiyonluk yaşadı ve milli takım kaptanı.", c1: "İnter'de oynayan Türk orta saha." }
+    ];
+    let q321Idx = 0, s1_321 = 0, s2_321 = 0;
+
+    function load321Round() {
+      const q = QUESTIONS_321[q321Idx % QUESTIONS_321.length];
+      document.getElementById("clue3Text").textContent = q.c3;
+      document.getElementById("clue2Text").textContent = "Açmak için butona bas";
+      document.getElementById("clue2Text").className = "text-sm font-semibold text-slate-500 mt-0.5";
+      document.getElementById("clue1Text").textContent = "Açmak için butona bas";
+      document.getElementById("clue1Text").className = "text-sm font-semibold text-slate-500 mt-0.5";
+      document.getElementById("answer321Badge").textContent = `Cevap: ${q.answer}`;
+      document.getElementById("answer321Badge").classList.add("hidden");
+    }
+    function revealClue321(lvl) {
+      const q = QUESTIONS_321[q321Idx % QUESTIONS_321.length];
+      if (lvl === 2) {
+        const el = document.getElementById("clue2Text");
+        el.textContent = q.c2; el.className = "text-sm font-semibold text-white mt-0.5";
+      } else if (lvl === 1) {
+        const el = document.getElementById("clue1Text");
+        el.textContent = q.c1; el.className = "text-sm font-semibold text-white mt-0.5";
       }
     }
+    function toggleAnswer321() { document.getElementById("answer321Badge").classList.toggle("hidden"); }
+    function award321(playerNum, pts) {
+      if (playerNum === 1) { s1_321 += pts; document.getElementById("score1_321").textContent = s1_321; }
+      else { s2_321 += pts; document.getElementById("score2_321").textContent = s2_321; }
+      next321Round();
+    }
+    function next321Round() { q321Idx++; load321Round(); }
 
-    function returnToTeamWheel() {
-      if (isSpinning) return;
-      wheelStage = "TEAM"; currentPickedTeam = null; currentHistoryId = null;
-      if (players.length) { turnIndex = (turnIndex + 1) % players.length; renderPlayers(); }
-      updateStageUI();
-      document.getElementById("resultComp").textContent = "1. AŞAMA • TAKIM ÇARKI";
-      document.getElementById("resultTeam").textContent = "Çarkı Çevir ve Takımını Çek!";
-      drawWheel();
+    // ==================== FUTBOL XOX ====================
+    const XOX_COLS = ["Süper Lig", "Şampiyonlar Ligi", "Top 5 Lig"];
+    const XOX_ROWS = ["Galatasaray", "Real Madrid", "Barselona"];
+    let xoxCells = Array(9).fill(null), xoxTurn = "X", xoxDone = false;
+    const XOX_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+    function newXoxBoard() {
+      xoxCells = Array(9).fill(null); xoxTurn = "X"; xoxDone = false;
+      document.getElementById("xoxTurnLabel").textContent = "X";
+      document.getElementById("xoxStatusLabel").textContent = "Oyun Devam Ediyor";
+      renderXoxBoard();
+    }
+    function clickXoxCell(idx, rLabel, cLabel) {
+      if (xoxDone || xoxCells[idx]) return;
+      const playerGuess = prompt(`${xoxTurn} için futbolcu adı yaz (${rLabel} × ${cLabel}):`);
+      if (!playerGuess || !playerGuess.trim()) return;
+      xoxCells[idx] = { mark: xoxTurn, name: playerGuess.trim() };
+
+      const win = XOX_WINS.some(([a,b,c]) => xoxCells[a]?.mark && xoxCells[a]?.mark === xoxCells[b]?.mark && xoxCells[a]?.mark === xoxCells[c]?.mark);
+      if (win) {
+        xoxDone = true;
+        document.getElementById("xoxStatusLabel").textContent = `🏆 Kazanan: ${xoxTurn}`;
+      } else if (xoxCells.every(Boolean)) {
+        xoxDone = true;
+        document.getElementById("xoxStatusLabel").textContent = "🤝 Berabere";
+      } else {
+        xoxTurn = xoxTurn === "X" ? "O" : "X";
+        document.getElementById("xoxTurnLabel").textContent = xoxTurn;
+      }
+      renderXoxBoard();
+    }
+    function renderXoxBoard() {
+      const box = document.getElementById("xoxBoardContainer");
+      let html = `<div class="grid grid-cols-4 gap-2 text-center text-xs font-extrabold">
+        <div class="p-2 rounded-xl bg-slate-950/60 text-slate-500">X / O</div>
+        ${XOX_COLS.map(c => `<div class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-emerald-300">${c}</div>`).join("")}
+      </div>`;
+
+      for (let r = 0; r < 3; r++) {
+        html += `<div class="grid grid-cols-4 gap-2 items-stretch">
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs font-extrabold text-sky-300 flex items-center justify-center text-center">${XOX_ROWS[r]}</div>`;
+        for (let c = 0; c < 3; c++) {
+          const idx = r * 3 + c;
+          const cell = xoxCells[idx];
+          html += `<button onclick="clickXoxCell(${idx}, '${XOX_ROWS[r]}', '${XOX_COLS[c]}')"
+            class="h-24 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-white/15 p-2 flex flex-col items-center justify-center transition">
+            <span class="sport-font text-2xl font-bold ${cell?.mark === "X" ? "text-sky-400" : "text-amber-400"}">${cell?.mark || "+"}</span>
+            <span class="text-[11px] text-white font-semibold truncate max-w-full mt-1">${cell?.name || ""}</span>
+          </button>`;
+        }
+        html += `</div>`;
+      }
+      box.innerHTML = html;
     }
 
-    function addPlayer() {
-      const inp = document.getElementById("playerInput");
-      if (!inp.value.trim()) return;
-      players.push(inp.value.trim()); inp.value = ""; renderPlayers();
-    }
-    function renderPlayers() {
-      document.getElementById("activeManagerBadge").textContent = players.length ? players[turnIndex % players.length] : "Serbest";
-      document.getElementById("playerChips").innerHTML = players.map((p, i) => `
-        <span class="px-3 py-1 rounded-full text-xs font-bold border ${i === turnIndex % players.length ? "bg-emerald-400/20 border-emerald-400 text-emerald-300" : "bg-slate-950 border-white/10 text-slate-300"}">${p}</span>
-      `).join("");
-    }
-    function renderHistory() {
-      document.getElementById("historyList").innerHTML = history.length ? history.map(h => `
-        <div class="bg-slate-950 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between">
-          <div><div class="text-[10px] font-bold text-emerald-300">${h.manager}</div><div class="text-xs font-extrabold text-white">${h.team}</div><div class="text-[11px] text-amber-300">${h.position}</div></div>
-          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-200">${h.tag}</span>
-        </div>
-      `).join("") : `<div class="text-xs text-slate-500 text-center py-4">Henüz çekiliş yok.</div>`;
-    }
-    function clearHistory() { history = []; renderHistory(); }
-    function resetAllPools() {
-      removedUCL.clear(); removedUEL.clear(); removedPositions.clear();
-      wheelStage = "TEAM"; currentPickedTeam = null; history = []; turnIndex = 0;
-      updateStageUI(); renderPlayers(); renderHistory(); drawWheel();
-    }
+    // ==================== KARİYER YOLU ====================
+    const CAREER_PLAYERS = [
+      { names: ["victor osimhen", "osimhen"], stops: ["2017–2019 Wolfsburg", "2019–2020 Charleroi", "2020–2024 Napoli", "2024– Galatasaray"] },
+      { names: ["arda güler", "arda guler"], stops: ["2019–2021 Gençlerbirliği U19", "2021–2023 Fenerbahçe", "2023– Real Madrid"] },
+      { names: ["hakan çalhanoğlu", "hakan calhanoglu"], stops: ["2011–2014 Karlsruher / Hamburg", "2017–2021 Milan", "2021– İnter"] }
+    ];
+    let careerIdx = 0, careerRevealedCount = 1, careerScore = 0;
 
-    function changeFormation() { currentFormation = document.getElementById("formationSelect").value; squadA = {}; squadB = {}; populateSlotSelector(); renderSquads(); }
-    function populateSlotSelector() {
-      const all = [...FORMATIONS[currentFormation].rows.flat(), ...BENCH_SLOTS, ...RESERVE_SLOTS];
-      document.getElementById("targetSlotSelect").innerHTML = all.map(s => `<option value="${s.key}">${s.label}</option>`).join("");
-      activeTargetSlot = all[0].key;
+    function loadCareerPlayer() {
+      const p = CAREER_PLAYERS[careerIdx % CAREER_PLAYERS.length];
+      careerRevealedCount = 1;
+      document.getElementById("careerFeedback").textContent = "";
+      document.getElementById("careerGuessInput").value = "";
+      renderCareerStops(p.stops);
     }
-    function syncTargetFromSelects() {
-      activeTargetTeam = document.getElementById("targetTeamSelect").value;
-      activeTargetSlot = document.getElementById("targetSlotSelect").value;
-      document.getElementById("activeSlotHint").textContent = `Hedef: Takım ${activeTargetTeam} → ${activeTargetSlot}`;
-      renderSquads();
-    }
-    function selectSlotFromPitch(t, k) { activeTargetTeam = t; activeTargetSlot = k; document.getElementById("targetTeamSelect").value = t; document.getElementById("targetSlotSelect").value = k; syncTargetFromSelects(); }
-    function assignPlayerToActiveSlot(p) {
-      const sq = activeTargetTeam === "A" ? squadA : squadB;
-      sq[activeTargetSlot] = { ...p };
-      const keys = [...FORMATIONS[currentFormation].rows.flat(), ...BENCH_SLOTS, ...RESERVE_SLOTS].map(s => s.key);
-      const next = keys.find(k => !sq[k]);
-      if (next) { activeTargetSlot = next; document.getElementById("targetSlotSelect").value = next; }
-      renderSquads();
-    }
-    function fillReserveFromSofifa(t) {
-      const sq = t === "A" ? squadA : squadB;
-      const used = new Set(Object.values(sq).map(x => x.name));
-      const pool = FC26_PLAYERS.filter(p => p.pot >= 65 && !used.has(p.name)).sort((a, b) => b.pot - a.pot);
-      RESERVE_SLOTS.forEach(sl => {
-        const pick = pool.find(p => sl.accept.includes(p.pos) && !used.has(p.name)) || pool.find(p => !used.has(p.name));
-        if (pick) { sq[sl.key] = { ...pick }; used.add(pick.name); }
-      });
-      renderSquads();
-    }
-    function autoFillSquad(t) {
-      const sq = t === "A" ? squadA : squadB;
-      const used = new Set(Object.values(sq).map(x => x.name));
-      [...FORMATIONS[currentFormation].rows.flat(), ...BENCH_SLOTS].forEach(sl => {
-        if (sq[sl.key]) return;
-        const pool = FC26_PLAYERS.filter(p => sl.accept.includes(p.pos) && !used.has(p.name));
-        if (pool.length) { const pick = pool[Math.floor(Math.random() * pool.length)]; sq[sl.key] = { ...pick }; used.add(pick.name); }
-      });
-      fillReserveFromSofifa(t);
-    }
-    function clearSquad(t) { if (t === "A") squadA = {}; else squadB = {}; renderSquads(); }
-    function renderSlotList(id, arr, t, sq, showPot) {
-      document.getElementById(id).innerHTML = arr.map(sl => {
-        const p = sq[sl.key];
-        const foc = activeTargetTeam === t && activeTargetSlot === sl.key;
-        return `<button onclick="selectSlotFromPitch('${t}','${sl.key}')" class="rounded-xl p-2 text-left border ${foc ? "border-emerald-400 bg-slate-900" : "border-white/10 bg-slate-900/70"}">
-          <div class="text-[10px] font-bold text-emerald-300">${sl.label}</div>
-          <div class="text-xs font-extrabold text-white truncate">${p ? p.name : "+ Seç"}</div>
-          <div class="text-[10px] text-amber-300">${p ? (showPot ? `${p.ovr} OVR • ${p.pot} POT` : `${p.ovr} • ${p.club}`) : ""}</div>
+    function renderCareerStops(stops) {
+      document.getElementById("careerStopsList").innerHTML = stops.map((st, i) => {
+        const open = i < careerRevealedCount;
+        return `<button onclick="openNextCareerStop(${stops.length})" class="rounded-2xl p-3.5 text-left border transition ${open ? "bg-slate-950 border-amber-400/40 text-white" : "bg-slate-950/50 border-dashed border-white/15 text-slate-500"}">
+          <div class="text-[10px] font-extrabold text-amber-300 uppercase">Durak ${i + 1}</div>
+          <div class="text-xs font-bold mt-1">${open ? st : "Açmak için tıkla"}</div>
         </button>`;
       }).join("");
     }
-    function renderSquads() {
-      const rows = FORMATIONS[currentFormation].rows;
-      ["A", "B"].forEach(t => {
-        const sq = t === "A" ? squadA : squadB;
-        const starters = rows.flat().map(s => sq[s.key]).filter(Boolean);
-        document.getElementById("team" + t + "Rating").textContent = `ORT: ${starters.length ? Math.round(starters.reduce((a, b) => a + b.ovr, 0) / starters.length) : "--"}`;
-        document.getElementById("pitch" + t).innerHTML = rows.map(r => `
-          <div class="grid gap-2" style="grid-template-columns:repeat(${r.length},minmax(0,1fr));">
-            ${r.map(sl => {
-              const p = sq[sl.key];
-              const foc = activeTargetTeam === t && activeTargetSlot === sl.key;
-              return `<button onclick="selectSlotFromPitch('${t}','${sl.key}')" class="rounded-xl p-2 text-center border min-h-[64px] ${foc ? "border-emerald-400 bg-slate-950" : "border-white/15 bg-slate-950/75"}">
-                <div class="text-[10px] font-bold text-emerald-300">${sl.label}</div>
-                <div class="text-xs font-extrabold text-white truncate">${p ? p.name : "+ Seç"}</div>
-                <div class="text-[10px] text-amber-300">${p ? `${p.ovr} • ${p.club}` : ""}</div>
-              </button>`;
-            }).join("")}
-          </div>
-        `).join("");
-        renderSlotList("bench" + t, BENCH_SLOTS, t, sq, false);
-        renderSlotList("reserve" + t, RESERVE_SLOTS, t, sq, true);
-      });
-    }
-    function renderPlayerPool() {
-      const q = document.getElementById("fcSearchInput").value.trim().toLowerCase();
-      const list = FC26_PLAYERS.filter(p => !q || p.name.toLowerCase().includes(q) || p.club.toLowerCase().includes(q) || p.pos.toLowerCase().includes(q));
-      document.getElementById("fcPlayerGrid").innerHTML = list.map(p => `
-        <button onclick='assignPlayerToActiveSlot(${JSON.stringify(p)})' class="bg-slate-900 hover:bg-slate-800 border border-white/10 rounded-xl p-2.5 text-left flex items-center justify-between gap-2">
-          <div class="min-w-0"><div class="text-xs font-bold text-white truncate">${p.name}</div><div class="text-[10px] text-slate-400 truncate">${p.club} • POT ${p.pot}</div></div>
-          <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 text-xs font-bold sport-font">${p.ovr}</span>
-        </button>
-      `).join("");
-    }
-
-    // ==================== OYUN 2: FUTBOL CASUS ====================
-    const SPY_WORDS = ["Galatasaray", "Fenerbahçe", "Real Madrid", "Barselona", "Kylian Mbappé", "Lamine Yamal", "Victor Osimhen", "Arda Güler", "Hakan Çalhanoğlu", "Şampiyonlar Ligi"];
-    let spyRoles = [], spyIdx = 0, spyRevealed = false;
-    function startSpyRound() {
-      const cnt = Math.max(3, Math.min(12, Number(document.getElementById("spyPlayerCount").value) || 4));
-      const word = SPY_WORDS[Math.floor(Math.random() * SPY_WORDS.length)];
-      const spyPos = Math.floor(Math.random() * cnt);
-      spyRoles = Array.from({ length: cnt }, (_, i) => i === spyPos ? "🕵️ CASUSSUN! Kelimeyi kimseye belli etme." : `⚽ Kelime: ${word}`);
-      spyIdx = 0; spyRevealed = false;
-      document.getElementById("spyTurnLabel").textContent = "Oyuncu 1";
-      document.getElementById("spyCardContent").textContent = "Kartı Görmek İçin Bas";
-    }
-    function toggleSpyReveal() {
-      spyRevealed = !spyRevealed;
-      document.getElementById("spyCardContent").textContent = spyRevealed ? spyRoles[spyIdx] : "Kart Gizlendi";
-    }
-    function nextSpyPlayer() {
-      spyIdx = (spyIdx + 1) % spyRoles.length;
-      spyRevealed = false;
-      document.getElementById("spyTurnLabel").textContent = `Oyuncu ${spyIdx + 1}`;
-      document.getElementById("spyCardContent").textContent = "Kartı Görmek İçin Bas";
-    }
-
-    // ==================== OYUN 3: FUTBOL XOX ====================
-    let xoxBoard = Array(9).fill(""), xoxTurn = "X", xoxOver = false;
-    const XOX_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    function resetXoxBoard() {
-      xoxBoard = Array(9).fill(""); xoxTurn = "X"; xoxOver = false;
-      document.getElementById("xoxTurnBadge").textContent = "Oyuncu X";
-      document.getElementById("xoxStatusBadge").textContent = "Devam Ediyor";
-      renderXox();
-    }
-    function playXoxCell(i) {
-      if (xoxOver || xoxBoard[i]) return;
-      const note = prompt(`Oyuncu ${xoxTurn} — Hangi futbolcu/kulüp? (İsteğe bağlı)`) || xoxTurn;
-      xoxBoard[i] = { mark: xoxTurn, note };
-      const won = XOX_LINES.some(([a,b,c]) => xoxBoard[a]?.mark && xoxBoard[a]?.mark === xoxBoard[b]?.mark && xoxBoard[a]?.mark === xoxBoard[c]?.mark);
-      if (won) {
-        xoxOver = true;
-        document.getElementById("xoxStatusBadge").textContent = `🏆 Kazanan: Oyuncu ${xoxTurn}`;
-      } else if (xoxBoard.every(Boolean)) {
-        xoxOver = true;
-        document.getElementById("xoxStatusBadge").textContent = "🤝 Berabere";
-      } else {
-        xoxTurn = xoxTurn === "X" ? "O" : "X";
-        document.getElementById("xoxTurnBadge").textContent = `Oyuncu ${xoxTurn}`;
+    function openNextCareerStop(total) {
+      if (careerRevealedCount < total) {
+        careerRevealedCount++;
+        renderCareerStops(CAREER_PLAYERS[careerIdx % CAREER_PLAYERS.length].stops);
       }
-      renderXox();
     }
-    function renderXox() {
-      document.getElementById("xoxGrid").innerHTML = xoxBoard.map((cell, i) => `
-        <button onclick="playXoxCell(${i})" class="h-28 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-white/15 flex flex-col items-center justify-center p-2 transition">
-          <span class="sport-font text-3xl font-bold ${cell?.mark === "X" ? "text-sky-400" : "text-amber-400"}">${cell?.mark || ""}</span>
-          <span class="text-[11px] text-slate-300 truncate max-w-full mt-1">${cell?.note && cell.note !== cell.mark ? cell.note : ""}</span>
-        </button>
-      `).join("");
+    function checkCareerGuess() {
+      const val = document.getElementById("careerGuessInput").value.trim().toLowerCase();
+      if (!val) return;
+      const p = CAREER_PLAYERS[careerIdx % CAREER_PLAYERS.length];
+      if (p.names.some(n => val.includes(n))) {
+        const pts = Math.max(10, 40 - (careerRevealedCount - 1) * 10);
+        careerScore += pts;
+        document.getElementById("careerScore").textContent = careerScore;
+        document.getElementById("careerFeedback").textContent = `✅ Doğru! +${pts} puan kazandın.`;
+      } else {
+        openNextCareerStop(p.stops.length);
+        document.getElementById("careerFeedback").textContent = "❌ Tam eşleşmedi, bir sonraki transfer durağı açıldı.";
+      }
     }
+    function revealCareerAnswer() {
+      const p = CAREER_PLAYERS[careerIdx % CAREER_PLAYERS.length];
+      careerRevealedCount = p.stops.length;
+      renderCareerStops(p.stops);
+      document.getElementById("careerFeedback").textContent = `💡 Oyuncu: ${p.names[0].toUpperCase()}`;
+    }
+    function nextCareerPlayer() { careerIdx++; loadCareerPlayer(); }
 
-    setMode("ALL"); updateStageUI(); renderPlayers(); renderHistory(); populateSlotSelector(); renderSquads(); renderPlayerPool();
-    startSpyRound(); resetXoxBoard();
+    buildLeaguePills();
+    loadLocalJsonData();
+    load321Round();
+    newXoxBoard();
+    loadCareerPlayer();
   </script>
 </body>
 </html>
