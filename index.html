@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3-2-1 Ortak Futbolcu — Online 1v1</title>
+  <title>3-2-1 Ortak Futbolcu — Maç Kurulum & Online 1v1</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #13203b 0%, #070b14 60%, #04060b 100%);
+      background: radial-gradient(circle at top, #182338 0%, #090d16 58%, #05070d 100%);
       color: #f8fafc;
       min-height: 100vh;
     }
@@ -18,206 +18,262 @@
 </head>
 <body class="antialiased selection:bg-emerald-400 selection:text-slate-950">
 
-  <header class="border-b border-white/10 bg-slate-950/85 backdrop-blur-xl sticky top-0 z-20">
-    <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <!-- ÜST BAR -->
+  <header class="border-b border-white/10 bg-slate-950/90 backdrop-blur-xl sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-emerald-500/20">
+        <div class="w-10 h-10 rounded-xl bg-emerald-400 text-slate-950 font-black sport-font text-base flex items-center justify-center">
           3-2-1
         </div>
         <div>
-          <h1 class="sport-font text-lg md:text-xl font-bold uppercase tracking-wide text-white">3-2-1 Ortak Futbolcu</h1>
-          <p class="text-[11px] text-slate-400">İki Takımda Da Oynayan Oyuncuyu Bul • Online 1v1</p>
+          <h1 class="sport-font text-lg font-bold uppercase tracking-wide text-white">3-2-1 Ortak Futbolcu</h1>
+          <p id="headerMeta" class="text-[11px] text-slate-400">Maç Kurulum Menüsü • Süreli veya Sınırsız</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-2xl border border-white/10">
-        <button id="modeBtn_ONLINE" onclick="switchGameMode('ONLINE')"
-          class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition">
-          🌐 Online 1v1
-        </button>
-        <button id="modeBtn_BOT" onclick="switchGameMode('BOT')"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
-          🤖 Bota Karşı
-        </button>
-        <button id="modeBtn_LOCAL" onclick="switchGameMode('LOCAL')"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
-          👥 Yan Yana
-        </button>
-      </div>
+      <button id="openSetupBtn" onclick="openSetupScreen()"
+        class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/15 text-xs font-extrabold text-emerald-300 transition">
+        🎛️ Kurulum Menüsü
+      </button>
     </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 py-6 space-y-5">
 
-    <section id="onlineLobbyBox" class="bg-slate-900/85 border border-emerald-400/25 rounded-3xl p-4 md:p-5 shadow-xl space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="sport-font text-base font-bold uppercase text-emerald-300">🌐 Online 1v1 Oda Bağlantısı</h2>
-          <p class="text-[11px] text-slate-400">Oda kurup kodu paylaş; iki cihazda aynı oda üzerinden senkron oynayın.</p>
-        </div>
-        <span id="onlineStatusPill" class="px-3 py-1 rounded-full bg-slate-950 border border-white/10 text-[11px] font-bold text-amber-300">
-          Oda Kur veya Katıl
-        </span>
+    <!-- ==================== MAÇ ÖNCESİ KURULUM MENÜSÜ ==================== -->
+    <section id="setupScreen" class="bg-slate-900/85 border border-white/10 rounded-3xl p-5 md:p-6 shadow-2xl space-y-6">
+      <div class="border-b border-white/10 pb-4">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">BAŞLAMADAN ÖNCE AYARLA</span>
+        <h2 class="sport-font text-2xl font-bold text-white uppercase mt-1">Maç Kurulum Ekranı</h2>
+        <p class="text-xs text-slate-400 mt-1">İki kulüpte oynamış ortak futbolcuyu bulma düellosu için mod, süre ve tur ayarını seç.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-        <input id="myNickInput" type="text" value="Kaan" maxlength="20" placeholder="Adın"
-          class="md:col-span-3 bg-slate-950 border border-white/10 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs font-bold text-white focus:outline-none" />
-
-        <button id="createRoomBtn" onclick="createOnlineRoom()"
-          class="md:col-span-3 px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
-          ➕ Yeni Oda Kur
-        </button>
-
-        <input id="joinCodeInput" type="text" maxlength="5" inputmode="numeric" placeholder="5 Haneli Kod"
-          class="md:col-span-3 bg-slate-950 border border-white/10 focus:border-sky-400 rounded-xl px-3.5 py-2 text-xs font-bold text-sky-300 tracking-widest focus:outline-none" />
-
-        <button id="joinRoomBtn" onclick="joinOnlineRoom()"
-          class="md:col-span-3 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition">
-          🚪 Odaya Katıl
-        </button>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/90 border border-white/10 rounded-2xl px-3.5 py-2.5 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="text-slate-400">Aktif Oda:</span>
-          <strong id="activeRoomCodeDisplay" class="sport-font text-base text-emerald-300 tracking-widest">---</strong>
-          <button onclick="copyRoomCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200">
-            Kopyala
-          </button>
-        </div>
-        <span id="roleBadgeText" class="text-[11px] font-semibold text-slate-400">Bağlantı yok</span>
-      </div>
-    </section>
-
-    <section class="bg-slate-900/80 border border-white/10 rounded-3xl p-4 md:p-5 shadow-xl space-y-4">
-      <div class="grid grid-cols-2 gap-3">
-        <div class="bg-slate-950/90 border border-sky-400/25 rounded-2xl p-3.5 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-[10px] font-bold uppercase text-sky-400">Oyuncu 1</div>
-            <div id="p1Label" class="text-sm font-extrabold text-white truncate">Kaan</div>
-          </div>
-          <div class="text-right">
-            <div id="p1Score" class="sport-font text-2xl font-bold text-sky-300">0</div>
-            <div id="p1Streak" class="text-[10px] text-slate-400">Seri: 0</div>
-          </div>
-        </div>
-
-        <div class="bg-slate-950/90 border border-amber-400/25 rounded-2xl p-3.5 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-[10px] font-bold uppercase text-amber-400">Oyuncu 2</div>
-            <div id="p2Label" class="text-sm font-extrabold text-white truncate">Rakip Bekleniyor...</div>
-          </div>
-          <div class="text-right">
-            <div id="p2Score" class="sport-font text-2xl font-bold text-amber-300">0</div>
-            <div id="p2Streak" class="text-[10px] text-slate-400">Seri: 0</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/75 px-4 py-2.5 rounded-2xl border border-white/10 text-xs">
-        <div>
-          <span class="text-slate-400">Sıra:</span>
-          <strong id="turnBadge" class="sport-font text-sm text-emerald-300 ml-1">Kaan</strong>
-        </div>
-        <div>
-          <span class="text-slate-400">Tur:</span>
-          <strong id="roundBadge" class="text-white ml-1">1 / 10</strong>
-        </div>
-        <div>
-          <span class="text-slate-400">Puan:</span>
-          <strong id="currentPointsBadge" class="sport-font text-sm text-rose-400 ml-1">3 PUAN</strong>
-        </div>
-        <div>
-          <span class="text-slate-400">Süre:</span>
-          <strong id="timerBadge" class="sport-font text-sm text-sky-300 ml-1">25s</strong>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-slate-900/80 border border-white/10 rounded-3xl p-5 shadow-2xl space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
-          İki Kulüpte De Oynamış Ortak Futbolcuyu Bul
-        </span>
-        <div class="flex items-center gap-2">
-          <button id="resetMatchBtn" onclick="resetFullMatch()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-rose-300">
-            Sıfırla
-          </button>
-          <button id="skipRoundBtn" onclick="requestNextRound(false)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-slate-200">
-            Pas / Yeni Takımlar →
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-11 items-center gap-3 bg-slate-950 border border-white/10 rounded-3xl p-4 text-center">
-        <div class="sm:col-span-5 bg-slate-900/90 border border-sky-400/30 rounded-2xl p-4">
-          <div class="text-[10px] font-extrabold uppercase text-sky-400">TAKIM 1</div>
-          <div id="club1Title" class="sport-font text-xl md:text-2xl font-bold text-white mt-1">Real Madrid</div>
-        </div>
-
-        <div class="sm:col-span-1 sport-font text-xl font-bold text-emerald-400">✕</div>
-
-        <div class="sm:col-span-5 bg-slate-900/90 border border-amber-400/30 rounded-2xl p-4">
-          <div class="text-[10px] font-extrabold uppercase text-amber-400">TAKIM 2</div>
-          <div id="club2Title" class="sport-font text-xl md:text-2xl font-bold text-white mt-1">Fenerbahçe</div>
-        </div>
-      </div>
-
+      <!-- 1. OYUN MODU -->
       <div class="space-y-2.5">
-        <div class="bg-slate-950 border border-rose-400/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-[10px] font-extrabold uppercase text-rose-400">3 PUAN • YARDIMSIZ</div>
-            <div class="text-xs md:text-sm font-semibold text-slate-200 mt-0.5">İpucu açmadan ortak oyuncuyu bilirsen 3 puan!</div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 sport-font text-xs font-bold shrink-0">3 PUAN</span>
-        </div>
-
-        <div id="box_2" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-[10px] font-extrabold uppercase text-amber-400">2 PUAN • İPUCU AÇ</div>
-            <div id="text_2" class="text-xs md:text-sm font-semibold text-slate-500 mt-0.5">Açmak için butona bas</div>
-          </div>
-          <button id="btn_2" onclick="requestUnlockClue(2)" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 transition">
-            2 Puan İpucu
+        <div class="text-xs font-extrabold uppercase text-slate-300">1. Mod Seçimi</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="setupMode_ONLINE" onclick="selectSetupMode('ONLINE')"
+            class="p-3.5 rounded-2xl border text-left transition bg-emerald-400/15 border-emerald-400 text-white">
+            <div class="text-sm font-extrabold">🌐 Online 1v1</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">5 haneli oda koduyla iki cihaz</div>
           </button>
-        </div>
-
-        <div id="box_1" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-[10px] font-extrabold uppercase text-emerald-400">1 PUAN • EK İPUCU</div>
-            <div id="text_1" class="text-xs md:text-sm font-semibold text-slate-500 mt-0.5">Açmak için butona bas</div>
-          </div>
-          <button id="btn_1" onclick="requestUnlockClue(1)" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shrink-0 transition">
-            1 Puan İpucu
+          <button type="button" id="setupMode_BOT" onclick="selectSetupMode('BOT')"
+            class="p-3.5 rounded-2xl border text-left transition bg-slate-950/80 border-white/10 text-slate-300 hover:border-white/25">
+            <div class="text-sm font-extrabold">🤖 Bota Karşı</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Tek başına yapay zekaya karşı</div>
+          </button>
+          <button type="button" id="setupMode_LOCAL" onclick="selectSetupMode('LOCAL')"
+            class="p-3.5 rounded-2xl border text-left transition bg-slate-950/80 border-white/10 text-slate-300 hover:border-white/25">
+            <div class="text-sm font-extrabold">👥 Yan Yana</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Aynı ekranda sıra sıra</div>
           </button>
         </div>
       </div>
 
-      <div class="pt-1 space-y-3">
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input id="guessInput" type="text" autocomplete="off"
-            onkeydown="if(event.key==='Enter') submitGuess()"
-            placeholder="Ortak futbolcuyu yaz..."
-            class="flex-1 bg-slate-950 border border-white/15 focus:border-emerald-400 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition" />
-          <button id="guessBtn" onclick="submitGuess()"
-            class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-95 text-slate-950 text-sm font-extrabold transition shrink-0">
-            Tahmin Et
+      <!-- 2. SÜRE SEÇİMİ (SÜRELİ / SINIRSIZ) -->
+      <div class="space-y-2.5">
+        <div class="text-xs font-extrabold uppercase text-slate-300">2. Süre Seçimi</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" id="timerMode_TIMED" onclick="selectTimerMode('TIMED')"
+            class="p-3.5 rounded-2xl border text-left transition bg-sky-500/15 border-sky-400 text-white">
+            <div class="text-sm font-extrabold">⏱️ Süreli (25s / Tur)</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">Süre bitince ipucu kademesi iner</div>
           </button>
-          <button id="revealBtn" onclick="requestRevealAnswer()"
-            class="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-amber-300 transition shrink-0">
-            Cevapları Gör
+          <button type="button" id="timerMode_UNLIMITED" onclick="selectTimerMode('UNLIMITED')"
+            class="p-3.5 rounded-2xl border text-left transition bg-slate-950/80 border-white/10 text-slate-300 hover:border-white/25">
+            <div class="text-sm font-extrabold">♾️ Sınırsız Süre</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Süre baskısı olmadan düşünerek oyna</div>
           </button>
         </div>
+      </div>
 
-        <div id="feedbackBox" class="hidden rounded-2xl px-4 py-3 text-xs md:text-sm font-bold border"></div>
+      <!-- 3. TUR UZUNLUĞU -->
+      <div class="space-y-2.5">
+        <div class="text-xs font-extrabold uppercase text-slate-300">3. Tur Sayısı</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" id="roundsOpt_5" onclick="selectRoundTarget(5)"
+            class="py-2.5 px-3 rounded-xl border text-xs font-extrabold bg-slate-950/80 border-white/10 text-slate-300">5 Tur</button>
+          <button type="button" id="roundsOpt_10" onclick="selectRoundTarget(10)"
+            class="py-2.5 px-3 rounded-xl border text-xs font-extrabold bg-amber-400/20 border-amber-400 text-amber-300">10 Tur</button>
+          <button type="button" id="roundsOpt_15" onclick="selectRoundTarget(15)"
+            class="py-2.5 px-3 rounded-xl border text-xs font-extrabold bg-slate-950/80 border-white/10 text-slate-300">15 Tur</button>
+          <button type="button" id="roundsOpt_0" onclick="selectRoundTarget(0)"
+            class="py-2.5 px-3 rounded-xl border text-xs font-extrabold bg-slate-950/80 border-white/10 text-slate-300">♾️ Sınırsız</button>
+        </div>
+      </div>
+
+      <!-- 4. İSİM & ONLINE ODA AYARI -->
+      <div id="setupOnlinePanel" class="bg-slate-950/90 border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input id="setupNickInput" type="text" value="Kaan" maxlength="20" placeholder="Adın"
+            class="sm:col-span-4 bg-slate-900 border border-white/10 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none" />
+
+          <button type="button" onclick="setupCreateRoom()"
+            class="sm:col-span-4 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+            ➕ Oda Kodu Üret
+          </button>
+
+          <input id="setupJoinCodeInput" type="text" maxlength="5" inputmode="numeric" placeholder="Katıl: 5 Haneli Kod"
+            class="sm:col-span-4 bg-slate-900 border border-white/10 focus:border-sky-400 rounded-xl px-3.5 py-2.5 text-xs font-bold text-sky-300 tracking-widest focus:outline-none" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="text-slate-400">Oda Kodu:</span>
+            <strong id="setupRoomCodeText" class="sport-font text-base text-emerald-300 tracking-widest ml-1">---</strong>
+          </div>
+          <span id="setupRoomStatus" class="text-[11px] font-bold text-amber-300">Oda üret veya mevcut koda katıl</span>
+        </div>
+      </div>
+
+      <!-- BAŞLAT BUTONU -->
+      <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+        <div id="setupSummaryText" class="text-xs text-slate-400">
+          Seçili: Online 1v1 • Süreli (25s) • 10 Tur
+        </div>
+        <button type="button" onclick="launchMatchFromSetup()"
+          class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-95 text-slate-950 text-sm font-black uppercase tracking-wide transition shadow-lg shadow-emerald-500/20">
+          🚀 Maçı Başlat
+        </button>
       </div>
     </section>
 
-    <section class="bg-slate-900/75 border border-white/10 rounded-3xl p-4 md:p-5 shadow-xl space-y-2.5">
-      <h2 class="sport-font text-sm font-bold uppercase tracking-wider text-slate-300">Tur Geçmişi</h2>
-      <div id="logList" class="space-y-1.5 text-xs text-slate-400">
-        <div>Henüz hamle yapılmadı.</div>
+    <!-- ==================== AKTİF OYUN EKRANI ==================== -->
+    <section id="gameScreen" class="hidden space-y-5">
+
+      <!-- SKOR & DURUM ÇUBUĞU -->
+      <div class="bg-slate-900/80 border border-white/10 rounded-3xl p-4 md:p-5 shadow-xl space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-slate-950/90 border border-sky-400/25 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase text-sky-400">Oyuncu 1</div>
+              <div id="p1Label" class="text-sm font-extrabold text-white truncate">Kaan</div>
+            </div>
+            <div class="text-right">
+              <div id="p1Score" class="sport-font text-2xl font-bold text-sky-300">0</div>
+              <div id="p1Streak" class="text-[10px] text-slate-400">Seri: 0</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/90 border border-amber-400/25 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase text-amber-400">Oyuncu 2</div>
+              <div id="p2Label" class="text-sm font-extrabold text-white truncate">Rakip Bekleniyor...</div>
+            </div>
+            <div class="text-right">
+              <div id="p2Score" class="sport-font text-2xl font-bold text-amber-300">0</div>
+              <div id="p2Streak" class="text-[10px] text-slate-400">Seri: 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/75 px-4 py-2.5 rounded-2xl border border-white/10 text-xs">
+          <div>
+            <span class="text-slate-400">Sıra:</span>
+            <strong id="turnBadge" class="sport-font text-sm text-emerald-300 ml-1">Kaan</strong>
+          </div>
+          <div>
+            <span class="text-slate-400">Tur:</span>
+            <strong id="roundBadge" class="text-white ml-1">1 / 10</strong>
+          </div>
+          <div>
+            <span class="text-slate-400">Puan:</span>
+            <strong id="currentPointsBadge" class="sport-font text-sm text-rose-400 ml-1">3 PUAN</strong>
+          </div>
+          <div>
+            <span class="text-slate-400">Süre:</span>
+            <strong id="timerBadge" class="sport-font text-sm text-sky-300 ml-1">25s</strong>
+          </div>
+          <div id="activeRoomChip" class="font-bold text-emerald-300"></div>
+        </div>
+      </div>
+
+      <!-- İKİ TAKIM & 3-2-1 KADEMELERİ -->
+      <div class="bg-slate-900/80 border border-white/10 rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
+            İki Kulüpte De Oynamış Ortak Futbolcuyu Bul
+          </span>
+          <div class="flex items-center gap-2">
+            <button onclick="resetFullMatch()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-rose-300">
+              Sıfırla
+            </button>
+            <button onclick="requestNextRound(false)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-slate-200">
+              Pas / Yeni Takımlar →
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-11 items-center gap-3 bg-slate-950 border border-white/10 rounded-3xl p-4 text-center">
+          <div class="sm:col-span-5 bg-slate-900/90 border border-sky-400/30 rounded-2xl p-4">
+            <div class="text-[10px] font-extrabold uppercase text-sky-400">TAKIM 1</div>
+            <div id="club1Title" class="sport-font text-xl md:text-2xl font-bold text-white mt-1">Real Madrid</div>
+          </div>
+
+          <div class="sm:col-span-1 sport-font text-xl font-bold text-emerald-400">✕</div>
+
+          <div class="sm:col-span-5 bg-slate-900/90 border border-amber-400/30 rounded-2xl p-4">
+            <div class="text-[10px] font-extrabold uppercase text-amber-400">TAKIM 2</div>
+            <div id="club2Title" class="sport-font text-xl md:text-2xl font-bold text-white mt-1">Fenerbahçe</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="bg-slate-950 border border-rose-400/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase text-rose-400">3 PUAN • YARDIMSIZ</div>
+              <div class="text-xs md:text-sm font-semibold text-slate-200 mt-0.5">İpucu açmadan ortak oyuncuyu bilirsen 3 puan!</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 sport-font text-xs font-bold shrink-0">3 PUAN</span>
+          </div>
+
+          <div id="box_2" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase text-amber-400">2 PUAN • İPUCU AÇ</div>
+              <div id="text_2" class="text-xs md:text-sm font-semibold text-slate-500 mt-0.5">Açmak için butona bas</div>
+            </div>
+            <button id="btn_2" onclick="requestUnlockClue(2)" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 transition">
+              2 Puan İpucu
+            </button>
+          </div>
+
+          <div id="box_1" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase text-emerald-400">1 PUAN • EK İPUCU</div>
+              <div id="text_1" class="text-xs md:text-sm font-semibold text-slate-500 mt-0.5">Açmak için butona bas</div>
+            </div>
+            <button id="btn_1" onclick="requestUnlockClue(1)" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shrink-0 transition">
+              1 Puan İpucu
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-1 space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="guessInput" type="text" autocomplete="off"
+              onkeydown="if(event.key==='Enter') submitGuess()"
+              placeholder="Ortak futbolcuyu yaz..."
+              class="flex-1 bg-slate-950 border border-white/15 focus:border-emerald-400 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition" />
+            <button id="guessBtn" onclick="submitGuess()"
+              class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-95 text-slate-950 text-sm font-extrabold transition shrink-0">
+              Tahmin Et
+            </button>
+            <button onclick="requestRevealAnswer()"
+              class="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-amber-300 transition shrink-0">
+              Cevapları Gör
+            </button>
+          </div>
+
+          <div id="feedbackBox" class="hidden rounded-2xl px-4 py-3 text-xs md:text-sm font-bold border"></div>
+        </div>
+      </div>
+
+      <!-- TUR GEÇMİŞİ -->
+      <div class="bg-slate-900/75 border border-white/10 rounded-3xl p-4 md:p-5 shadow-xl space-y-2.5">
+        <h2 class="sport-font text-sm font-bold uppercase tracking-wider text-slate-300">Tur Geçmişi</h2>
+        <div id="logList" class="space-y-1.5 text-xs text-slate-400">
+          <div>Henüz hamle yapılmadı.</div>
+        </div>
       </div>
     </section>
 
@@ -226,21 +282,18 @@
   <script>
     const DUO_ROUNDS = [
       {
-        club1: "Real Madrid",
-        club2: "Fenerbahçe",
+        club1: "Real Madrid", club2: "Fenerbahçe",
         hint2: "Türk orta saha / kanat veya Brezilyalı/Fransız isimler",
         hint1: "Arda Güler, Mesut Özil, Roberto Carlos, Nicolas Anelka",
         answers: [
           { label: "Arda Güler", keys: ["arda guler", "arda güler", "guler", "güler"] },
           { label: "Mesut Özil", keys: ["mesut ozil", "mesut özil", "ozil", "özil"] },
           { label: "Roberto Carlos", keys: ["roberto carlos", "carlos"] },
-          { label: "Nicolas Anelka", keys: ["nicolas anelka", "anelka"] },
-          { label: "Samuel Johnson", keys: ["samuel johnson"] }
+          { label: "Nicolas Anelka", keys: ["nicolas anelka", "anelka"] }
         ]
       },
       {
-        club1: "Galatasaray",
-        club2: "İnter",
+        club1: "Galatasaray", club2: "İnter",
         hint2: "Orta saha / Hücum / Kanat oyuncuları",
         hint1: "Hakan Çalhanoğlu, Mauro Icardi, Gheorghe Hagi, Emre Belözoğlu, Lukas Podolski",
         answers: [
@@ -252,8 +305,7 @@
         ]
       },
       {
-        club1: "Galatasaray",
-        club2: "Arsenal",
+        club1: "Galatasaray", club2: "Arsenal",
         hint2: "Kanat / Orta saha / Savunma oyuncuları",
         hint1: "Lukas Podolski, Lucas Torreira, Emmanuel Eboué, Kim Källström",
         answers: [
@@ -264,8 +316,7 @@
         ]
       },
       {
-        club1: "Fenerbahçe",
-        club2: "Napoli",
+        club1: "Fenerbahçe", club2: "Napoli",
         hint2: "Savunma / Hücum oyuncuları",
         hint1: "Kim Min-jae, Bruno Alves, Pierre van Hooijdonk",
         answers: [
@@ -275,8 +326,7 @@
         ]
       },
       {
-        club1: "Real Madrid",
-        club2: "Juventus",
+        club1: "Real Madrid", club2: "Juventus",
         hint2: "Hücum / Orta saha / Defans yıldızları",
         hint1: "Cristiano Ronaldo, Zinedine Zidane, Gonzalo Higuaín, Álvaro Morata, Fabio Cannavaro",
         answers: [
@@ -288,8 +338,7 @@
         ]
       },
       {
-        club1: "Barselona",
-        club2: "PSG",
+        club1: "Barselona", club2: "PSG",
         hint2: "Kanat / Santrfor / Orta saha yıldızları",
         hint1: "Lionel Messi, Neymar, Ronaldinho, Ousmane Dembélé, Zlatan Ibrahimović",
         answers: [
@@ -301,8 +350,7 @@
         ]
       },
       {
-        club1: "Manchester City",
-        club2: "Barselona",
+        club1: "Manchester City", club2: "Barselona",
         hint2: "Orta saha / Defans / Forvet isimleri",
         hint1: "İlkay Gündoğan, Ferran Torres, João Cancelo, Yaya Touré, Sergio Agüero",
         answers: [
@@ -314,8 +362,7 @@
         ]
       },
       {
-        club1: "Chelsea",
-        club2: "Real Madrid",
+        club1: "Chelsea", club2: "Real Madrid",
         hint2: "Kaleci / Kanat / Orta saha / Stoper",
         hint1: "Thibaut Courtois, Eden Hazard, Antonio Rüdiger, Mateo Kovačić, Michael Essien",
         answers: [
@@ -327,8 +374,7 @@
         ]
       },
       {
-        club1: "Bayern Münih",
-        club2: "İnter",
+        club1: "Bayern Münih", club2: "İnter",
         hint2: "Savunma / Kanat / Kaleci",
         hint1: "Benjamin Pavard, Ivan Perišić, Yann Sommer, Lúcio",
         answers: [
@@ -339,8 +385,7 @@
         ]
       },
       {
-        club1: "Beşiktaş",
-        club2: "Liverpool",
+        club1: "Beşiktaş", club2: "Liverpool",
         hint2: "Orta saha / Kanat / Kaleci",
         hint1: "Alex Oxlade-Chamberlain, Ryan Babel, Loris Karius",
         answers: [
@@ -353,8 +398,13 @@
 
     const RTDB_URL = "https://futbol-arena-online-default-rtdb.europe-west1.firebasedatabase.app";
 
+    let setupMode = "ONLINE";
+    let setupTimerMode = "TIMED"; // TIMED | UNLIMITED
+    let setupRoundTarget = 10; // 5, 10, 15, 0 (0 = sınırsız)
+    let setupGeneratedCode = "";
+
     let gameMode = "ONLINE";
-    let myRole = 1; // 1 = Kurucu, 2 = Rakip
+    let myRole = 1;
     let activeRoomCode = "";
     let pollInterval = null;
     let timerInterval = null;
@@ -365,22 +415,15 @@
 
     let state = {
       version: 1,
-      status: "idle",
+      timerMode: "TIMED",
+      roundTarget: 10,
       p1Name: "Kaan",
       p2Name: "Rakip Bekleniyor...",
-      p1Score: 0,
-      p2Score: 0,
-      p1Streak: 0,
-      p2Streak: 0,
-      turn: 1,
-      rIndex: 0,
-      roundNum: 1,
-      clueLevel: 3,
-      locked: false,
-      timeLeft: 25,
-      feedbackType: "",
-      feedbackMsg: "",
-      logs: []
+      p1Score: 0, p2Score: 0,
+      p1Streak: 0, p2Streak: 0,
+      turn: 1, rIndex: 0, roundNum: 1,
+      clueLevel: 3, locked: false, timeLeft: 25,
+      feedbackType: "", feedbackMsg: "", logs: []
     };
 
     function normalizeText(str) {
@@ -392,14 +435,78 @@
         .replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     }
 
-    function setOnlinePill(text, colorClass) {
-      const pill = document.getElementById("onlineStatusPill");
-      pill.textContent = text;
-      pill.className = `px-3 py-1 rounded-full bg-slate-950 border border-white/10 text-[11px] font-bold ${colorClass}`;
+    function selectSetupMode(m) {
+      setupMode = m;
+      ["ONLINE", "BOT", "LOCAL"].forEach(k => {
+        const el = document.getElementById("setupMode_" + k);
+        el.className = k === m
+          ? "p-3.5 rounded-2xl border text-left transition bg-emerald-400/15 border-emerald-400 text-white"
+          : "p-3.5 rounded-2xl border text-left transition bg-slate-950/80 border-white/10 text-slate-300 hover:border-white/25";
+      });
+      document.getElementById("setupOnlinePanel").classList.toggle("hidden", m !== "ONLINE");
+      updateSetupSummary();
     }
 
-    function setRoleBadge(text) {
-      document.getElementById("roleBadgeText").textContent = text;
+    function selectTimerMode(tm) {
+      setupTimerMode = tm;
+      ["TIMED", "UNLIMITED"].forEach(k => {
+        const el = document.getElementById("timerMode_" + k);
+        el.className = k === tm
+          ? "p-3.5 rounded-2xl border text-left transition bg-sky-500/15 border-sky-400 text-white"
+          : "p-3.5 rounded-2xl border text-left transition bg-slate-950/80 border-white/10 text-slate-300 hover:border-white/25";
+      });
+      updateSetupSummary();
+    }
+
+    function selectRoundTarget(rt) {
+      setupRoundTarget = rt;
+      [5, 10, 15, 0].forEach(val => {
+        const el = document.getElementById("roundsOpt_" + val);
+        el.className = val === rt
+          ? "py-2.5 px-3 rounded-xl border text-xs font-extrabold bg-amber-400/20 border-amber-400 text-amber-300"
+          : "py-2.5 px-3 rounded-xl border text-xs font-extrabold bg-slate-950/80 border-white/10 text-slate-300";
+      });
+      updateSetupSummary();
+    }
+
+    function updateSetupSummary() {
+      const mText = setupMode === "ONLINE" ? "Online 1v1" : (setupMode === "BOT" ? "Bota Karşı" : "Yan Yana");
+      const tText = setupTimerMode === "TIMED" ? "Süreli (25s)" : "Sınırsız Süre";
+      const rText = setupRoundTarget === 0 ? "Sınırsız Tur" : `${setupRoundTarget} Tur`;
+      document.getElementById("setupSummaryText").textContent = `Seçili: ${mText} • ${tText} • ${rText}`;
+    }
+
+    async function setupCreateRoom() {
+      const nick = document.getElementById("setupNickInput").value.trim() || "Kaan";
+      const code = String(Math.floor(10000 + Math.random() * 90000));
+      setupGeneratedCode = code;
+      document.getElementById("setupRoomCodeText").textContent = code;
+      document.getElementById("setupJoinCodeInput").value = code;
+      document.getElementById("setupRoomStatus").textContent = `Oda ${code} hazır — 'Maçı Başlat' ile gir`;
+      document.getElementById("setupRoomStatus").className = "text-[11px] font-bold text-emerald-300";
+
+      const initial = {
+        version: Date.now(),
+        timerMode: setupTimerMode,
+        roundTarget: setupRoundTarget,
+        p1Name: nick,
+        p2Name: "Rakip Bekleniyor...",
+        p1Score: 0, p2Score: 0,
+        p1Streak: 0, p2Streak: 0,
+        turn: 1, rIndex: Math.floor(Math.random() * DUO_ROUNDS.length),
+        roundNum: 1, clueLevel: 3, locked: false, timeLeft: 25,
+        feedbackType: "info", feedbackMsg: `Oda ${code} kuruldu. Rakibinin katılması bekleniyor.`,
+        logs: [`${nick} odayı kurdu (${code})`]
+      };
+      await fetch(`${RTDB_URL}/rooms321/${code}.json`, {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(initial)
+      });
+    }
+
+    function openSetupScreen() {
+      clearAllTimers();
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("setupScreen").classList.remove("hidden");
     }
 
     function clearAllTimers() {
@@ -409,36 +516,83 @@
       clearTimeout(advanceTimeout);
     }
 
-    function switchGameMode(newMode) {
-      gameMode = newMode;
-      ["ONLINE", "BOT", "LOCAL"].forEach(m => {
-        const btn = document.getElementById("modeBtn_" + m);
-        btn.className = m === newMode
-          ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition"
-          : "px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
-      });
-
-      document.getElementById("onlineLobbyBox").classList.toggle("hidden", newMode !== "ONLINE");
+    async function launchMatchFromSetup() {
       clearAllTimers();
-      activeRoomCode = "";
-      myRole = 1;
-      lastSyncedVersion = 0;
-      document.getElementById("activeRoomCodeDisplay").textContent = "---";
-      setRoleBadge(newMode === "ONLINE" ? "Oda bekleniyor" : (newMode === "BOT" ? "Sen vs AI Bot" : "Yerel 2 Oyuncu"));
+      gameMode = setupMode;
+      const nick = document.getElementById("setupNickInput").value.trim() || "Kaan";
+      const joinCode = document.getElementById("setupJoinCodeInput").value.trim();
 
-      const nick = document.getElementById("myNickInput").value.trim() || "Kaan";
-      state = {
-        version: 1,
-        status: newMode === "ONLINE" ? "idle" : "active",
-        p1Name: nick,
-        p2Name: newMode === "BOT" ? "AI Bot" : (newMode === "LOCAL" ? "Berk" : "Rakip Bekleniyor..."),
-        p1Score: 0, p2Score: 0, p1Streak: 0, p2Streak: 0,
-        turn: 1, rIndex: Math.floor(Math.random() * DUO_ROUNDS.length),
-        roundNum: 1, clueLevel: 3, locked: false, timeLeft: 25,
-        feedbackType: "", feedbackMsg: "", logs: []
-      };
+      document.getElementById("setupScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+
+      if (gameMode === "ONLINE") {
+        if (joinCode && /^\d{5}$/.test(joinCode) && joinCode !== setupGeneratedCode) {
+          // Katılımcı olarak gir
+          activeRoomCode = joinCode;
+          myRole = 2;
+          try {
+            const res = await fetch(`${RTDB_URL}/rooms321/${joinCode}.json?t=${Date.now()}`);
+            const remote = res.ok ? await res.json() : null;
+            if (remote) {
+              state = remote;
+              state.p2Name = nick;
+              state.feedbackType = "win";
+              state.feedbackMsg = `${nick} odaya katıldı! Maç başladı.`;
+              state.logs = [`${nick} odaya katıldı`, ...(state.logs || [])];
+              await writeRoom(state);
+            } else {
+              state = buildFreshState(nick, "Rakip Bekleniyor...");
+              state.feedbackType = "wrong";
+              state.feedbackMsg = `Oda ${joinCode} bulunamadı.`;
+            }
+          } catch (e) {
+            state = buildFreshState(nick, "Rakip Bekleniyor...");
+          }
+        } else {
+          // Kurucu olarak başlat
+          const code = setupGeneratedCode || String(Math.floor(10000 + Math.random() * 90000));
+          activeRoomCode = code;
+          myRole = 1;
+          state = buildFreshState(nick, "Rakip Bekleniyor...");
+          state.feedbackType = "info";
+          state.feedbackMsg = `Oda ${code} aktif! Kodu arkadaşına gönder.`;
+          await writeRoom(state);
+        }
+        document.getElementById("activeRoomChip").textContent = `Oda: ${activeRoomCode}`;
+        pollInterval = setInterval(pollRoom, 1000);
+      } else {
+        activeRoomCode = "";
+        myRole = 1;
+        document.getElementById("activeRoomChip").textContent = gameMode === "BOT" ? "Mod: Bot" : "Mod: Yan Yana";
+        state = buildFreshState(nick, gameMode === "BOT" ? "AI Bot" : "Berk");
+      }
+
+      document.getElementById("headerMeta").textContent =
+        `${gameMode === "ONLINE" ? "Online 1v1" : (gameMode === "BOT" ? "Bota Karşı" : "Yan Yana")} • ${state.timerMode === "TIMED" ? "Süreli" : "Sınırsız Süre"}`;
+
       renderState();
       startTickLoop();
+    }
+
+    function buildFreshState(p1, p2) {
+      return {
+        version: Date.now(),
+        timerMode: setupTimerMode,
+        roundTarget: setupRoundTarget,
+        p1Name: p1,
+        p2Name: p2,
+        p1Score: 0, p2Score: 0,
+        p1Streak: 0, p2Streak: 0,
+        turn: 1,
+        rIndex: Math.floor(Math.random() * DUO_ROUNDS.length),
+        roundNum: 1,
+        clueLevel: 3,
+        locked: false,
+        timeLeft: 25,
+        feedbackType: "",
+        feedbackMsg: "",
+        logs: []
+      };
     }
 
     async function writeRoom(nextState) {
@@ -446,117 +600,27 @@
       nextState.version = Date.now();
       lastSyncedVersion = nextState.version;
       try {
-        const res = await fetch(`${RTDB_URL}/rooms321/${activeRoomCode}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(nextState)
+        await fetch(`${RTDB_URL}/rooms321/${activeRoomCode}.json`, {
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(nextState)
         });
-        if (!res.ok) throw new Error("RTDB write error");
-        setOnlinePill(`Bağlı • Oda ${activeRoomCode}`, "text-emerald-300");
         return true;
       } catch (e) {
-        setOnlinePill("Bağlantı koptu! Tekrar dene.", "text-rose-400");
         return false;
       }
-    }
-
-    async function readRoomOnce(code) {
-      const res = await fetch(`${RTDB_URL}/rooms321/${code}.json?t=${Date.now()}`);
-      if (!res.ok) throw new Error("RTDB read error");
-      return await res.json();
     }
 
     async function pollRoom() {
       if (gameMode !== "ONLINE" || !activeRoomCode) return;
       try {
-        const remote = await readRoomOnce(activeRoomCode);
+        const res = await fetch(`${RTDB_URL}/rooms321/${activeRoomCode}.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const remote = await res.json();
         if (remote && typeof remote.version === "number" && remote.version > lastSyncedVersion) {
           lastSyncedVersion = remote.version;
           state = remote;
           renderState();
         }
-      } catch (e) {
-        setOnlinePill(`Senkron bekleniyor (${activeRoomCode})`, "text-amber-300");
-      }
-    }
-
-    async function createOnlineRoom() {
-      const nick = document.getElementById("myNickInput").value.trim() || "Kaan";
-      const code = String(Math.floor(10000 + Math.random() * 90000));
-      clearAllTimers();
-
-      activeRoomCode = code;
-      myRole = 1;
-      document.getElementById("activeRoomCodeDisplay").textContent = code;
-      document.getElementById("joinCodeInput").value = code;
-      setRoleBadge("Sen: Oyuncu 1 (Kurucu)");
-
-      const fresh = {
-        version: Date.now(),
-        status: "waiting",
-        p1Name: nick,
-        p2Name: "Rakip Bekleniyor...",
-        p1Score: 0, p2Score: 0, p1Streak: 0, p2Streak: 0,
-        turn: 1, rIndex: Math.floor(Math.random() * DUO_ROUNDS.length),
-        roundNum: 1, clueLevel: 3, locked: false, timeLeft: 25,
-        feedbackType: "info",
-        feedbackMsg: `Oda ${code} kuruldu. Kodu rakibine gönder ve katılmasını bekle.`,
-        logs: [`${nick} odayı kurdu (${code})`]
-      };
-      state = fresh;
-      renderState();
-
-      const ok = await writeRoom(fresh);
-      if (ok) {
-        pollInterval = setInterval(pollRoom, 1000);
-        startTickLoop();
-      }
-    }
-
-    async function joinOnlineRoom() {
-      const code = document.getElementById("joinCodeInput").value.trim();
-      const nick = document.getElementById("myNickInput").value.trim() || "Berk";
-
-      if (!/^\d{5}$/.test(code)) {
-        setOnlinePill("5 haneli sayısal kod gir", "text-rose-400");
-        return;
-      }
-
-      clearAllTimers();
-      setOnlinePill("Oda kontrol ediliyor...", "text-amber-300");
-
-      try {
-        const existing = await readRoomOnce(code);
-        if (!existing) {
-          setOnlinePill(`Oda ${code} bulunamadı`, "text-rose-400");
-          return;
-        }
-
-        activeRoomCode = code;
-        myRole = 2;
-        document.getElementById("activeRoomCodeDisplay").textContent = code;
-        setRoleBadge("Sen: Oyuncu 2 (Katılımcı)");
-
-        existing.status = "active";
-        existing.p2Name = nick;
-        existing.feedbackType = "win";
-        existing.feedbackMsg = `${nick} odaya katıldı! Maç başladı.`;
-        existing.logs = [`${nick} odaya katıldı`, ...(existing.logs || [])];
-        state = existing;
-        renderState();
-
-        await writeRoom(existing);
-        pollInterval = setInterval(pollRoom, 1000);
-        startTickLoop();
-      } catch (e) {
-        setOnlinePill("Odaya bağlanılamadı", "text-rose-400");
-      }
-    }
-
-    function copyRoomCode() {
-      if (!activeRoomCode) return;
-      navigator.clipboard?.writeText(activeRoomCode);
-      setOnlinePill(`Kopyalandı: ${activeRoomCode}`, "text-emerald-300");
+      } catch (e) {}
     }
 
     function canActNow() {
@@ -571,7 +635,6 @@
 
     function renderState() {
       const r = DUO_ROUNDS[state.rIndex % DUO_ROUNDS.length];
-
       document.getElementById("club1Title").textContent = r.club1;
       document.getElementById("club2Title").textContent = r.club2;
 
@@ -584,8 +647,12 @@
 
       const turnName = state.turn === 1 ? state.p1Name : state.p2Name;
       document.getElementById("turnBadge").textContent = turnName;
-      document.getElementById("roundBadge").textContent = `${state.roundNum} / ${DUO_ROUNDS.length}`;
-      document.getElementById("timerBadge").textContent = `${Math.max(0, state.timeLeft)}s`;
+
+      const targetLabel = state.roundTarget === 0 ? "∞" : state.roundTarget;
+      document.getElementById("roundBadge").textContent = `${state.roundNum} / ${targetLabel}`;
+
+      const timerEl = document.getElementById("timerBadge");
+      timerEl.textContent = state.timerMode === "UNLIMITED" ? "Sınırsız" : `${Math.max(0, state.timeLeft)}s`;
 
       const ptsBadge = document.getElementById("currentPointsBadge");
       ptsBadge.textContent = `${state.clueLevel} PUAN`;
@@ -629,9 +696,7 @@
       const gBtn = document.getElementById("guessBtn");
       inp.disabled = !allowed;
       gBtn.disabled = !allowed;
-      inp.placeholder = (gameMode === "ONLINE" && !activeRoomCode)
-        ? "Önce oda kur veya 5 haneli odaya katıl..."
-        : (allowed ? `${r.club1} ve ${r.club2} ortak oyuncusunu yaz...` : `Sıra ${turnName} oyuncusunda...`);
+      inp.placeholder = allowed ? `${r.club1} ve ${r.club2} ortak oyuncusunu yaz...` : `Sıra ${turnName} oyuncusunda...`;
 
       const fb = document.getElementById("feedbackBox");
       if (state.feedbackMsg) {
@@ -762,13 +827,27 @@
     async function requestNextRound(fromWin) {
       if (isSubmitting) return;
       isSubmitting = true;
+
+      if (state.roundTarget > 0 && state.roundNum >= state.roundTarget) {
+        state.locked = true;
+        const winner = state.p1Score === state.p2Score
+          ? "Berabere!"
+          : (state.p1Score > state.p2Score ? `${state.p1Name} Kazandı!` : `${state.p2Name} Kazandı!`);
+        state.feedbackType = "win";
+        state.feedbackMsg = `Maç bitti (${state.roundTarget} Tur): ${winner} (${state.p1Score} - ${state.p2Score})`;
+        renderState();
+        await writeRoom(state);
+        isSubmitting = false;
+        return;
+      }
+
       if (!fromWin) {
         const r = DUO_ROUNDS[state.rIndex % DUO_ROUNDS.length];
         state.logs = [`Tur atlandı (${r.club1} × ${r.club2})`, ...(state.logs || [])];
       }
       state.turn = state.turn === 1 ? 2 : 1;
       state.rIndex = (state.rIndex + 1) % DUO_ROUNDS.length;
-      state.roundNum = (state.roundNum % DUO_ROUNDS.length) + 1;
+      state.roundNum = state.roundNum + 1;
       state.clueLevel = 3;
       state.locked = false;
       state.timeLeft = 25;
@@ -798,11 +877,11 @@
 
     function startTickLoop() {
       clearInterval(timerInterval);
+      if (state.timerMode === "UNLIMITED") return;
+
       timerInterval = setInterval(async () => {
-        if (state.locked || isSubmitting) return;
-        if (gameMode === "ONLINE") {
-          if (!activeRoomCode || myRole !== 1) return;
-        }
+        if (state.timerMode === "UNLIMITED" || state.locked || isSubmitting) return;
+        if (gameMode === "ONLINE" && (!activeRoomCode || myRole !== 1)) return;
 
         state.timeLeft--;
         if (state.timeLeft <= 0) {
@@ -825,7 +904,9 @@
       }, 1000);
     }
 
-    switchGameMode("ONLINE");
+    selectSetupMode("ONLINE");
+    selectTimerMode("TIMED");
+    selectRoundTarget(10);
   </script>
 </body>
 </html>
