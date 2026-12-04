@@ -3,614 +3,788 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Futbol Arena — Fikstür, Puan Tablosu & Oyun Merkezi</title>
+  <title>3-2-1 Futbol Düellosu — Online 1v1 & Bot</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #111c33 0%, #070b14 55%, #04060b 100%);
+      background: radial-gradient(circle at top, #13203b 0%, #070b14 60%, #04060b 100%);
       color: #f8fafc;
       min-height: 100vh;
     }
     .sport-font { font-family: 'Chakra Petch', sans-serif; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-400 selection:text-slate-950">
 
-  <!-- ÜST NAVBAR -->
-  <header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+  <header class="border-b border-white/10 bg-slate-950/85 backdrop-blur-xl sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-emerald-500/20">
-          ⚽
+          3-2-1
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="sport-font text-lg md:text-xl font-bold tracking-wide text-white uppercase">Futbol Arena</h1>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">JSON PRO</span>
-          </div>
-          <p class="text-[11px] text-slate-400">7 Büyük Lig + Şampiyonlar Ligi • Fikstür, Puan & 3 Oyun</p>
+          <h1 class="sport-font text-lg md:text-xl font-bold uppercase tracking-wide text-white">3-2-1 Futbol Düellosu</h1>
+          <p class="text-[11px] text-slate-400">Online 1v1 Oda • Bota Karşı • Aynı Cihaz</p>
         </div>
       </div>
 
-      <!-- ANA MODÜL SEKMELERİ -->
-      <nav class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-2xl border border-white/10 overflow-x-auto no-scrollbar">
-        <button onclick="switchMainTab('fixtures')" id="tab_fixtures"
-          class="main-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition whitespace-nowrap">
-          📅 Fikstür & Puan Tablosu
+      <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-2xl border border-white/10">
+        <button id="modeBtn_ONLINE" onclick="switchGameMode('ONLINE')"
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition">
+          🌐 Online 1v1
         </button>
-        <button onclick="switchMainTab('game321')" id="tab_game321"
-          class="main-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition whitespace-nowrap">
-          🎯 3-2-1 Düello
+        <button id="modeBtn_BOT" onclick="switchGameMode('BOT')"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
+          🤖 Bota Karşı
         </button>
-        <button onclick="switchMainTab('gamexox')" id="tab_gamexox"
-          class="main-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition whitespace-nowrap">
-          ❌⭕ Futbol XOX
+        <button id="modeBtn_LOCAL" onclick="switchGameMode('LOCAL')"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
+          👥 Yan Yana
         </button>
-        <button onclick="switchMainTab('gamecareer')" id="tab_gamecareer"
-          class="main-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition whitespace-nowrap">
-          🛤️ Kariyer Yolu
-        </button>
-      </nav>
+      </div>
     </div>
   </header>
 
-  <!-- ANA İÇERİK -->
-  <main class="max-w-6xl mx-auto px-4 py-6">
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-5">
 
-    <!-- BÖLÜM 1: FİKSTÜR & PUAN TABLOSU MERKEZİ -->
-    <section id="view_fixtures" class="space-y-5">
-      <div class="bg-slate-900/75 border border-white/10 rounded-3xl p-4 md:p-5 space-y-4 shadow-2xl">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <h2 class="sport-font text-xl md:text-2xl font-bold text-white uppercase">Lig Fikstürü & Puan Durumu</h2>
-            <p id="statusInfoText" class="text-xs text-slate-400 mt-0.5">Yerel JSON verileri yükleniyor...</p>
+    <!-- ONLINE 1V1 ODA PANELİ -->
+    <section id="onlineLobbyBox" class="bg-slate-900/85 border border-emerald-400/25 rounded-3xl p-4 md:p-5 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="sport-font text-base font-bold uppercase text-emerald-300">🌐 Online 1v1 Oda Bağlantısı</h2>
+          <p class="text-[11px] text-slate-400">Oda kurup 5 haneli kodu arkadaşına gönder; ikiniz de kendi ekranınızdan oynayın.</p>
+        </div>
+        <span id="onlineStatusPill" class="px-3 py-1 rounded-full bg-slate-950 border border-white/10 text-[11px] font-bold text-amber-300">
+          Oda Bekleniyor
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+        <input id="myNickInput" type="text" value="Kaan" placeholder="Adın (ör. Kaan)"
+          class="md:col-span-3 bg-slate-950 border border-white/10 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs font-bold text-white focus:outline-none" />
+
+        <button onclick="createOnlineRoom()"
+          class="md:col-span-3 px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+          ➕ Yeni Oda Kur
+        </button>
+
+        <input id="joinCodeInput" type="text" maxlength="6" placeholder="Oda Kodu (ör. 48291)"
+          class="md:col-span-3 bg-slate-950 border border-white/10 focus:border-sky-400 rounded-xl px-3.5 py-2 text-xs font-bold text-sky-300 uppercase tracking-widest focus:outline-none" />
+
+        <button onclick="joinOnlineRoom()"
+          class="md:col-span-3 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition">
+          🚪 Odaya Katıl
+        </button>
+      </div>
+
+      <!-- AKTİF ODA BİLGİSİ & FIREBASE URL AYARI -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/90 border border-white/10 rounded-2xl px-3.5 py-2.5 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400">Aktif Oda Kodu:</span>
+          <strong id="activeRoomCodeDisplay" class="sport-font text-base text-emerald-300 tracking-widest">---</strong>
+          <button onclick="copyRoomCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200">
+            Kopyala
+          </button>
+        </div>
+        <button onclick="toggleDbConfig()" class="text-[11px] font-bold text-slate-400 hover:text-emerald-300 underline">
+          ⚙️ Firebase DB URL Ayarla
+        </button>
+      </div>
+
+      <div id="dbConfigDrawer" class="hidden bg-slate-950 border border-white/10 rounded-2xl p-3 space-y-2">
+        <label class="block text-[11px] font-bold text-slate-300">Firebase Realtime Database URL (Sonunda `/` olmadan):</label>
+        <div class="flex gap-2">
+          <input id="firebaseUrlInput" type="text"
+            placeholder="https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app"
+            class="flex-1 bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
+          <button onclick="saveFirebaseUrl()" class="px-4 py-2 rounded-xl bg-emerald-400 text-slate-950 text-xs font-extrabold">
+            Kaydet
+          </button>
+        </div>
+        <p class="text-[10px] text-slate-400">Not: Firebase Console → Realtime Database → Rules kısmında <code>.read: true, .write: true</code> açık olmalıdır.</p>
+      </div>
+    </section>
+
+    <!-- SKOR VE TUR BİLGİSİ -->
+    <section class="bg-slate-900/80 border border-white/10 rounded-3xl p-4 md:p-5 shadow-xl space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-slate-950/90 border border-sky-400/25 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase text-sky-400">Oyuncu 1 (Kurucu)</div>
+            <div id="p1Label" class="text-sm font-extrabold text-white truncate">Kaan</div>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="bg-slate-950 p-1 rounded-xl border border-white/10 flex text-xs font-bold">
-              <button id="panelFixturesBtn" onclick="setSubPanel('fixtures')"
-                class="px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-extrabold transition">
-                📋 Maçlar
-              </button>
-              <button id="panelStandingsBtn" onclick="setSubPanel('standings')"
-                class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
-                📊 Puan Tablosu
-              </button>
-            </div>
-
-            <button onclick="loadLocalJsonData()"
-              class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-emerald-300 transition">
-              🔄 Yenile
-            </button>
+          <div class="text-right">
+            <div id="p1Score" class="sport-font text-2xl font-bold text-sky-300">0</div>
+            <div id="p1Streak" class="text-[10px] text-slate-400">Seri: 0</div>
           </div>
         </div>
 
-        <div id="leaguePills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
-        <div class="relative">
-          <input id="teamSearchInput" type="text" oninput="renderCurrentPanel()"
-            placeholder="Takım, hafta veya lig ara... (ör. Fenerbahçe, Beşiktaş, Galatasaray, Real Madrid, Arsenal, Inter)"
-            class="w-full bg-slate-950/90 border border-white/10 focus:border-emerald-400 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition" />
+        <div class="bg-slate-950/90 border border-amber-400/25 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase text-amber-400">Oyuncu 2 (Rakip)</div>
+            <div id="p2Label" class="text-sm font-extrabold text-white truncate">Rakip Bekleniyor...</div>
+          </div>
+          <div class="text-right">
+            <div id="p2Score" class="sport-font text-2xl font-bold text-amber-300">0</div>
+            <div id="p2Streak" class="text-[10px] text-slate-400">Seri: 0</div>
+          </div>
         </div>
       </div>
 
-      <div id="fixturesContainer" class="space-y-6"></div>
-      <div id="standingsContainer" class="hidden space-y-6"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/75 px-4 py-2.5 rounded-2xl border border-white/10 text-xs">
+        <div>
+          <span class="text-slate-400">Sıra:</span>
+          <strong id="turnBadge" class="sport-font text-sm text-emerald-300 ml-1">Kaan</strong>
+        </div>
+        <div>
+          <span class="text-slate-400">Tur:</span>
+          <strong id="roundBadge" class="text-white ml-1">1 / 12</strong>
+        </div>
+        <div>
+          <span class="text-slate-400">Puan Değeri:</span>
+          <strong id="currentPointsBadge" class="sport-font text-sm text-rose-400 ml-1">3 PUAN</strong>
+        </div>
+        <div>
+          <span class="text-slate-400">Süre:</span>
+          <strong id="timerBadge" class="sport-font text-sm text-sky-300 ml-1">25s</strong>
+        </div>
+      </div>
     </section>
 
-    <!-- OYUN 1: 3-2-1 DÜELLO -->
-    <section id="view_game321" class="hidden max-w-4xl mx-auto">
-      <div class="bg-slate-900/80 border border-emerald-400/25 rounded-3xl p-6 space-y-5 shadow-2xl">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+    <!-- 3 - 2 - 1 İPUCU KARTLARI -->
+    <section class="bg-slate-900/80 border border-white/10 rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="categoryBadge" class="px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
+          Kategori: Süper Lig & Avrupa
+        </span>
+        <div class="flex items-center gap-2">
+          <button onclick="resetFullMatch()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-rose-300">
+            Sıfırla
+          </button>
+          <button onclick="requestNextRound(false)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-slate-200">
+            Pas Geç / Yeni Soru →
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="bg-slate-950 border border-rose-400/35 rounded-2xl p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 text-[10px] font-extrabold sport-font mb-1">MODÜL 1 • 3-2-1 DÜELLO</div>
-            <h2 class="sport-font text-2xl font-bold text-white uppercase">🎯 3-2-1 Futbol Düellosu</h2>
-            <p class="text-xs text-slate-400">3 puanlık zor ipucundan 1 puanlık kolay ipucuna in; doğru bilen puanı alır.</p>
+            <div class="text-[11px] font-extrabold uppercase text-rose-400">3 PUAN • İPUCU 1 (ZOR)</div>
+            <div id="text_3" class="text-sm md:text-base font-semibold text-white mt-1"></div>
           </div>
-          <button onclick="next321Round()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
-            🎲 Yeni Soru
+          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 sport-font text-xs font-bold shrink-0">AÇIK</span>
+        </div>
+
+        <div id="box_2" class="bg-slate-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase text-amber-400">2 PUAN • İPUCU 2 (ORTA)</div>
+            <div id="text_2" class="text-sm md:text-base font-semibold text-slate-500 mt-1">Açmak için sağdaki butona bas</div>
+          </div>
+          <button id="btn_2" onclick="requestUnlockClue(2)" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 transition">
+            2 Puan İpucunu Aç
           </button>
         </div>
 
-        <!-- SKOR TABLOSU -->
-        <div class="grid grid-cols-2 gap-3 bg-slate-950/80 p-3.5 rounded-2xl border border-white/10">
-          <div class="flex items-center justify-between px-2">
-            <input id="p1Name321" type="text" value="Kaan" class="bg-transparent text-sm font-extrabold text-sky-300 w-28 focus:outline-none" />
-            <span id="score1_321" class="sport-font text-2xl font-bold text-white">0</span>
-          </div>
-          <div class="flex items-center justify-between px-2 border-l border-white/10">
-            <input id="p2Name321" type="text" value="Berk" class="bg-transparent text-sm font-extrabold text-amber-300 w-28 focus:outline-none" />
-            <span id="score2_321" class="sport-font text-2xl font-bold text-white">0</span>
-          </div>
-        </div>
-
-        <!-- İPUÇLARI -->
-        <div class="space-y-2.5">
-          <div id="clue3Box" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase text-rose-400">3 PUAN • ZOR İPUCU</span>
-              <div id="clue3Text" class="text-sm font-semibold text-white mt-0.5"></div>
-            </div>
-            <button onclick="revealClue321(3)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-rose-300 shrink-0">Aç</button>
-          </div>
-
-          <div id="clue2Box" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase text-amber-400">2 PUAN • ORTA İPUCU</span>
-              <div id="clue2Text" class="text-sm font-semibold text-slate-500 mt-0.5">Açmak için butona bas</div>
-            </div>
-            <button onclick="revealClue321(2)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 shrink-0">Aç</button>
-          </div>
-
-          <div id="clue1Box" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase text-emerald-400">1 PUAN • KOLAY İPUCU</span>
-              <div id="clue1Text" class="text-sm font-semibold text-slate-500 mt-0.5">Açmak için butona bas</div>
-            </div>
-            <button onclick="revealClue321(1)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-300 shrink-0">Aç</button>
-          </div>
-        </div>
-
-        <!-- CEVAP & PUAN VERME -->
-        <div class="bg-slate-950/90 border border-white/10 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button onclick="toggleAnswer321()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">
-              👁️ Cevabı Göster / Gizle
-            </button>
-            <div id="answer321Badge" class="sport-font text-lg font-bold text-emerald-300 hidden"></div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <span class="text-xs text-slate-400">Puan ekle:</span>
-            <button onclick="award321(1, 3)" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">+3 Oyuncu 1</button>
-            <button onclick="award321(1, 2)" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">+2 Oyuncu 1</button>
-            <button onclick="award321(1, 1)" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">+1 Oyuncu 1</button>
-            <button onclick="award321(2, 3)" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">+3 Oyuncu 2</button>
-            <button onclick="award321(2, 2)" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">+2 Oyuncu 2</button>
-            <button onclick="award321(2, 1)" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">+1 Oyuncu 2</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- OYUN 2: FUTBOL XOX -->
-    <section id="view_gamexox" class="hidden max-w-4xl mx-auto">
-      <div class="bg-slate-900/80 border border-sky-400/25 rounded-3xl p-6 space-y-5 shadow-2xl">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="box_1" class="bg-slate-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="inline-block px-2.5 py-0.5 rounded-full bg-sky-400/15 text-sky-300 text-[10px] font-extrabold sport-font mb-1">MODÜL 2 • FUTBOL XOX</div>
-            <h2 class="sport-font text-2xl font-bold text-white uppercase">❌⭕ Futbol XOX (3x3 Izgara)</h2>
-            <p class="text-xs text-slate-400">Satır ve sütun başlıklarındaki kulüp/lig/ülke şartlarına uyan futbolcuyu yazarak 3'lü hat kur.</p>
+            <div class="text-[11px] font-extrabold uppercase text-emerald-400">1 PUAN • İPUCU 3 (KOLAY)</div>
+            <div id="text_1" class="text-sm md:text-base font-semibold text-slate-500 mt-1">Açmak için sağdaki butona bas</div>
           </div>
-          <button onclick="newXoxBoard()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition">
-            🔄 Yeni Tahta
+          <button id="btn_1" onclick="requestUnlockClue(1)" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shrink-0 transition">
+            1 Puan İpucunu Aç
           </button>
         </div>
-
-        <div class="flex items-center justify-between bg-slate-950/80 px-4 py-3 rounded-2xl border border-white/10 text-xs">
-          <span>Sıra: <strong id="xoxTurnLabel" class="sport-font text-base text-sky-400">X</strong></span>
-          <span id="xoxStatusLabel" class="font-bold text-emerald-300">Oyun Devam Ediyor</span>
-        </div>
-
-        <div class="overflow-x-auto">
-          <div id="xoxBoardContainer" class="min-w-[460px] space-y-2"></div>
-        </div>
       </div>
-    </section>
 
-    <!-- OYUN 3: KARİYER YOLU -->
-    <section id="view_gamecareer" class="hidden max-w-4xl mx-auto">
-      <div class="bg-slate-900/80 border border-amber-400/25 rounded-3xl p-6 space-y-5 shadow-2xl">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 text-[10px] font-extrabold sport-font mb-1">MODÜL 3 • KARİYER YOLU</div>
-            <h2 class="sport-font text-2xl font-bold text-white uppercase">🛤️ Kariyer Yolu Tahmini</h2>
-            <p class="text-xs text-slate-400">Transfer geçmişindeki kulüpleri sırayla aç ve gizli futbolcuyu tahmin et.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="px-3 py-1.5 rounded-xl bg-slate-950 border border-amber-400/30 sport-font text-xs font-bold text-amber-300">
-              SKOR: <span id="careerScore">0</span>
-            </span>
-            <button onclick="nextCareerPlayer()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-              ➡️ Sonraki Oyuncu
-            </button>
-          </div>
-        </div>
-
-        <div id="careerStopsList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
-
-        <div class="flex flex-wrap gap-2 bg-slate-950/85 p-3.5 rounded-2xl border border-white/10">
-          <input id="careerGuessInput" type="text" onkeydown="if(event.key==='Enter') checkCareerGuess()"
-            placeholder="Futbolcu adını yaz (ör. Victor Osimhen, Arda Güler, Hakan Çalhanoğlu)..."
-            class="flex-1 bg-slate-900 border border-white/10 focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
-          <button onclick="checkCareerGuess()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold">
+      <!-- TAHMİN ALANI -->
+      <div class="pt-2 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="guessInput" type="text" autocomplete="off"
+            onkeydown="if(event.key==='Enter') submitGuess()"
+            placeholder="Futbolcunun adını veya soyadını yaz (ör. Arda Güler, Osimhen, Yamal)..."
+            class="flex-1 bg-slate-950 border border-white/15 focus:border-emerald-400 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition" />
+          <button id="guessBtn" onclick="submitGuess()"
+            class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-95 text-slate-950 text-sm font-extrabold transition shrink-0">
             Tahmin Et
           </button>
-          <button onclick="revealCareerAnswer()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
-            Cevabı Gör
+          <button onclick="requestRevealAnswer()"
+            class="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-amber-300 transition shrink-0">
+            Cevabı Göster
           </button>
         </div>
 
-        <div id="careerFeedback" class="text-xs font-bold text-emerald-300 min-h-[20px]"></div>
+        <div id="feedbackBox" class="hidden rounded-2xl px-4 py-3 text-xs md:text-sm font-bold border"></div>
+      </div>
+    </section>
+
+    <!-- CANLI TUR GEÇMİŞİ -->
+    <section class="bg-slate-900/75 border border-white/10 rounded-3xl p-4 md:p-5 shadow-xl space-y-2.5">
+      <h2 class="sport-font text-sm font-bold uppercase tracking-wider text-slate-300">Canlı Tur Geçmişi</h2>
+      <div id="logList" class="space-y-1.5 text-xs text-slate-400">
+        <div>Henüz hamle yapılmadı.</div>
       </div>
     </section>
 
   </main>
 
   <script>
-    const LEAGUES = [
-      { id: "ALL", name: "Tümü (8 Lig)", flag: "🌍" },
-      { id: "203", name: "Süper Lig", flag: "🇹🇷" },
-      { id: "2", name: "Şampiyonlar Ligi", flag: "🏆" },
-      { id: "39", name: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
-      { id: "140", name: "LaLiga", flag: "🇪🇸" },
-      { id: "135", name: "Serie A", flag: "🇮🇹" },
-      { id: "78", name: "Bundesliga", flag: "🇩🇪" },
-      { id: "61", name: "Ligue 1", flag: "🇫🇷" },
-      { id: "94", name: "Primeira Liga", flag: "🇵🇹" }
+    const QUESTIONS = [
+      {
+        category: "Süper Lig & LaLiga",
+        answer: "Arda Güler",
+        aliases: ["arda guler", "arda güler", "guler", "güler"],
+        c3: "Altyapıdan çıkıp 10 numaralı formayla Türkiye Kupası finalinde maçın oyuncusu seçildi.",
+        c2: "EURO 2024'te turnuva tarihine geçen uzak mesafeli bir gol attı.",
+        c1: "Real Madrid'de oynayan genç Türk orta saha / kanat."
+      },
+      {
+        category: "Süper Lig & Serie A",
+        answer: "Victor Osimhen",
+        aliases: ["victor osimhen", "osimhen"],
+        c3: "Serie A şampiyonluğu yaşadığı sezonda koruyucu yüz maskesiyle özdeşleşti.",
+        c2: "Nijeryalı milli santrfor; patlayıcı hızı ve hava hakimiyetiyle tanınır.",
+        c1: "Galatasaray forması giyen yıldız golcü."
+      },
+      {
+        category: "LaLiga & Milli Takım",
+        answer: "Lamine Yamal",
+        aliases: ["lamine yamal", "yamal"],
+        c3: "Henüz 16–17 yaşındayken kulüp ve milli takım rekorlarını altüst etti.",
+        c2: "EURO 2024'te En İyi Genç Oyuncu ödülünü kazandı.",
+        c1: "Barselona'nın sol ayaklı sağ kanat yıldızı."
+      },
+      {
+        category: "Serie A & Bundesliga",
+        answer: "Hakan Çalhanoğlu",
+        aliases: ["hakan calhanoglu", "hakan çalhanoğlu", "calhanoglu", "çalhanoğlu"],
+        c3: "Kariyerinde hem Bundesliga hem Serie A tecrübesi bulunan oyun kurucu.",
+        c2: "Duran top isabeti ve derin oyun kurulumuyla İnter orta sahasının beyni oldu.",
+        c1: "A Milli Takım kaptanı ve İnter'in Türk orta sahası."
+      },
+      {
+        category: "LaLiga",
+        answer: "Kylian Mbappé",
+        aliases: ["kylian mbappe", "kylian mbappé", "mbappe", "mbappé"],
+        c3: "2018 Dünya Kupası'nda finalde gol atarak tarihe geçti.",
+        c2: "PSG tarihinin en golcü ismi olarak ayrıldı.",
+        c1: "Real Madrid'in Fransız süperstar forveti."
+      },
+      {
+        category: "Premier League",
+        answer: "Erling Haaland",
+        aliases: ["erling haaland", "haaland"],
+        c3: "Tek bir Dünya Kupası maçında 9 gol atmasıyla genç yaşta manşetlere çıktı.",
+        c2: "Premier League'de ilk sezonunda gol rekoru kırarak treble yaptı.",
+        c1: "Manchester City'nin Norveçli gol makinesi."
+      },
+      {
+        category: "Premier League",
+        answer: "Mohamed Salah",
+        aliases: ["mohamed salah", "mo salah", "salah"],
+        c3: "Kariyerinin çıkış dönemlerinden birini İtalya'da Roma ve Fiorentina formalarıyla yaşadı.",
+        c2: "Sol ayağıyla içe katedip uzak köşeye bıraktığı gollerle marka oldu.",
+        c1: "Liverpool'un Mısırlı sağ kanat efsanesi."
+      },
+      {
+        category: "LaLiga",
+        answer: "Jude Bellingham",
+        aliases: ["jude bellingham", "bellingham"],
+        c3: "Henüz 17 yaşındayken Birmingham City'de 22 numaralı forması emekliye ayrıldı.",
+        c2: "Borussia Dortmund sonrası geldiği ilk sezonda kritik son dakika golleriyle öne çıktı.",
+        c1: "Real Madrid'in İngiliz orta saha yıldızı."
+      },
+      {
+        category: "Bundesliga",
+        answer: "Florian Wirtz",
+        aliases: ["florian wirtz", "wirtz"],
+        c3: "Köln altyapısından transfer olduktan kısa süre sonra kulüp tarihinin en genç lig oyuncusu oldu.",
+        c2: "Bayer Leverkusen'in namağlup şampiyonluk sezonunda oyunun merkezindeydi.",
+        c1: "Almanya Milli Takımı'nın yaratıcı 10 numarası."
+      },
+      {
+        category: "Serie A & Süper Lig",
+        answer: "Kenan Yıldız",
+        aliases: ["kenan yildiz", "kenan yıldız", "kenan"],
+        c3: "Bayern Münih altyapısından yetişti ve 10 numaralı formayı devraldı.",
+        c2: "EURO 2024'te A Milli Takım formasıyla ilk 11'de dikkat çekti.",
+        c1: "Juventus'ta oynayan genç Türk hücum oyuncusu."
+      },
+      {
+        category: "Premier League",
+        answer: "Rodri",
+        aliases: ["rodri", "rodri hernandez", "rodri hernández"],
+        c3: "Atletico Madrid ve Villarreal formalarıyla İspanya'da yetişti.",
+        c2: "2023 Şampiyonlar Ligi finalinde galibiyeti getiren golü attı.",
+        c1: "Manchester City'nin İspanyol ön liberosu ve Ballon d'Or sahibi."
+      },
+      {
+        category: "Süper Lig",
+        answer: "Mauro Icardi",
+        aliases: ["mauro icardi", "icardi"],
+        c3: "Serie A'da iki kez gol kralı oldu ve İnter kaptanlığı yaptı.",
+        c2: "Ceza sahası içindeki bitiriciliği ve ters köşe vuruşlarıyla bilinir.",
+        c1: "Galatasaray'ın Arjantinli golcüsü."
+      }
     ];
 
-    let selectedLeague = "ALL";
-    let subPanel = "fixtures";
-    let matchesPool = [];
-    let standingsData = { season: "2026-2027", tables: {} };
+    // Varsayılan Firebase Realtime Database URL (isteğe bağlı olarak kullanıcı kendi URL'ini kaydedebilir)
+    const DEFAULT_RTDB_URL = "https://futbol-arena-321-default-rtdb.firebaseio.com";
+    let firebaseBaseUrl = localStorage.getItem("fa_rtdb_url") || DEFAULT_RTDB_URL;
+    document.getElementById("firebaseUrlInput").value = firebaseBaseUrl;
 
-    function switchMainTab(tabId) {
-      ["fixtures", "game321", "gamexox", "gamecareer"].forEach(id => {
-        const view = document.getElementById("view_" + id);
-        const btn = document.getElementById("tab_" + id);
-        if (id === tabId) {
-          view.classList.remove("hidden");
-          btn.classList.add("bg-emerald-400", "text-slate-950", "font-extrabold");
-          btn.classList.remove("text-slate-300", "font-bold");
-        } else {
-          view.classList.add("hidden");
-          btn.classList.remove("bg-emerald-400", "text-slate-950", "font-extrabold");
-          btn.classList.add("text-slate-300", "font-bold");
-        }
+    let gameMode = "ONLINE"; // ONLINE | BOT | LOCAL
+    let myRole = 1; // 1 = Oda Kurucu, 2 = Katılan Rakip
+    let activeRoomCode = "";
+    let pollInterval = null;
+    let timerInterval = null;
+    let botTimeout = null;
+    let lastSyncedVersion = 0;
+
+    let state = {
+      version: 1,
+      p1Name: "Kaan",
+      p2Name: "Berk",
+      p1Score: 0,
+      p2Score: 0,
+      p1Streak: 0,
+      p2Streak: 0,
+      turn: 1,
+      qIndex: 0,
+      roundNum: 1,
+      clueLevel: 3,
+      locked: false,
+      timeLeft: 25,
+      feedbackType: "",
+      feedbackMsg: "",
+      logs: []
+    };
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
+        .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function toggleDbConfig() {
+      document.getElementById("dbConfigDrawer").classList.toggle("hidden");
+    }
+
+    function saveFirebaseUrl() {
+      const val = document.getElementById("firebaseUrlInput").value.trim().replace(/\/+$/, "");
+      if (!val) return;
+      firebaseBaseUrl = val;
+      localStorage.setItem("fa_rtdb_url", val);
+      document.getElementById("dbConfigDrawer").classList.add("hidden");
+      setOnlinePill("Firebase URL Kaydedildi", "text-emerald-300");
+    }
+
+    function setOnlinePill(text, colorClass) {
+      const pill = document.getElementById("onlineStatusPill");
+      pill.textContent = text;
+      pill.className = `px-3 py-1 rounded-full bg-slate-950 border border-white/10 text-[11px] font-bold ${colorClass}`;
+    }
+
+    function switchGameMode(newMode) {
+      gameMode = newMode;
+      ["ONLINE", "BOT", "LOCAL"].forEach(m => {
+        const btn = document.getElementById("modeBtn_" + m);
+        btn.className = m === newMode
+          ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 transition"
+          : "px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
       });
+
+      document.getElementById("onlineLobbyBox").classList.toggle("hidden", newMode !== "ONLINE");
+      clearInterval(pollInterval);
+      clearTimeout(botTimeout);
+      activeRoomCode = "";
+      document.getElementById("activeRoomCodeDisplay").textContent = "---";
+
+      const nick = document.getElementById("myNickInput").value.trim() || "Kaan";
+      state = {
+        version: 1,
+        p1Name: nick,
+        p2Name: newMode === "BOT" ? "AI Bot" : (newMode === "LOCAL" ? "Berk" : "Rakip Bekleniyor..."),
+        p1Score: 0, p2Score: 0, p1Streak: 0, p2Streak: 0,
+        turn: 1, qIndex: Math.floor(Math.random() * QUESTIONS.length),
+        roundNum: 1, clueLevel: 3, locked: false, timeLeft: 25,
+        feedbackType: "", feedbackMsg: "", logs: []
+      };
+      myRole = 1;
+      renderState();
+      startLocalTick();
     }
 
-    function setSubPanel(panel) {
-      subPanel = panel;
-      const fBtn = document.getElementById("panelFixturesBtn");
-      const sBtn = document.getElementById("panelStandingsBtn");
-      const fBox = document.getElementById("fixturesContainer");
-      const sBox = document.getElementById("standingsContainer");
-
-      if (panel === "fixtures") {
-        fBtn.className = "px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-extrabold transition";
-        sBtn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
-        fBox.classList.remove("hidden");
-        sBox.classList.add("hidden");
-      } else {
-        sBtn.className = "px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-extrabold transition";
-        fBtn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
-        fBox.classList.add("hidden");
-        sBox.classList.remove("hidden");
-      }
-      renderCurrentPanel();
-    }
-
-    function buildLeaguePills() {
-      const container = document.getElementById("leaguePills");
-      container.innerHTML = LEAGUES.map(lg => {
-        const active = lg.id === selectedLeague;
-        return `
-          <button onclick="selectLeague('${lg.id}')"
-            class="px-3.5 py-2 rounded-2xl text-xs font-bold border transition whitespace-nowrap flex items-center gap-1.5 ${
-              active
-                ? "bg-emerald-400/20 border-emerald-400 text-emerald-300 shadow-md shadow-emerald-500/10"
-                : "bg-slate-950/70 border-white/10 text-slate-300 hover:border-white/25 hover:text-white"
-            }">
-            <span>${lg.flag}</span>
-            <span>${lg.name}</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function selectLeague(id) {
-      selectedLeague = id;
-      buildLeaguePills();
-      renderCurrentPanel();
-    }
-
-    async function loadLocalJsonData() {
-      const info = document.getElementById("statusInfoText");
-      const bust = `?t=${Date.now()}`;
+    // ==================== FIREBASE REST SENKRONİZASYON ====================
+    async function pushRoomState() {
+      if (gameMode !== "ONLINE" || !activeRoomCode) return;
+      state.version = Date.now();
+      lastSyncedVersion = state.version;
       try {
-        const [fRes, sRes] = await Promise.all([
-          fetch(`./fixtures.json${bust}`),
-          fetch(`./standings.json${bust}`)
-        ]);
-        if (!fRes.ok || !sRes.ok) throw new Error("JSON dosyaları bulunamadı");
-        const fJson = await fRes.json();
-        const sJson = await sRes.json();
-        matchesPool = Array.isArray(fJson.matches) ? fJson.matches : [];
-        standingsData = sJson && sJson.tables ? sJson : { season: "2026-2027", tables: {} };
-        info.textContent = `${fJson.updatedLabel || "Yerel JSON aktif"} • Toplam ${matchesPool.length} maç ve ${Object.keys(standingsData.tables).length} lig puan tablosu`;
-      } catch (err) {
-        info.textContent = `JSON dosyaları okunamadı: fixtures.json ve standings.json dosyalarının ana dizinde olduğundan emin ol.`;
+        const res = await fetch(`${firebaseBaseUrl}/rooms321/${activeRoomCode}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error("Write failed");
+        setOnlinePill(`Bağlı • Oda ${activeRoomCode}`, "text-emerald-300");
+      } catch (e) {
+        // Fallback: aynı cihazda farklı sekmeler arası test için localStorage
+        localStorage.setItem(`room321_${activeRoomCode}`, JSON.stringify(state));
+        setOnlinePill(`Yerel Sekme Modu (${activeRoomCode})`, "text-amber-300");
       }
-      renderCurrentPanel();
     }
 
-    function renderCurrentPanel() {
-      if (subPanel === "standings") renderStandings();
-      else renderFixtures();
+    async function pullRoomState() {
+      if (gameMode !== "ONLINE" || !activeRoomCode) return;
+      try {
+        const res = await fetch(`${firebaseBaseUrl}/rooms321/${activeRoomCode}.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Read failed");
+        const remote = await res.json();
+        if (remote && remote.version && remote.version > lastSyncedVersion) {
+          lastSyncedVersion = remote.version;
+          state = remote;
+          renderState();
+        }
+      } catch (e) {
+        const raw = localStorage.getItem(`room321_${activeRoomCode}`);
+        if (raw) {
+          const remote = JSON.parse(raw);
+          if (remote && remote.version > lastSyncedVersion) {
+            lastSyncedVersion = remote.version;
+            state = remote;
+            renderState();
+          }
+        }
+      }
     }
 
-    function renderFixtures() {
-      const container = document.getElementById("fixturesContainer");
-      const query = document.getElementById("teamSearchInput").value.trim().toLowerCase();
+    async function createOnlineRoom() {
+      const nick = document.getElementById("myNickInput").value.trim() || "Kaan";
+      const code = String(Math.floor(10000 + Math.random() * 90000));
+      activeRoomCode = code;
+      myRole = 1;
+      document.getElementById("activeRoomCodeDisplay").textContent = code;
+      document.getElementById("joinCodeInput").value = code;
 
-      const filtered = matchesPool.filter(m => {
-        if (selectedLeague !== "ALL" && String(m.leagueId) !== selectedLeague) return false;
-        if (
-          query &&
-          !m.homeTeam.toLowerCase().includes(query) &&
-          !m.awayTeam.toLowerCase().includes(query) &&
-          !m.leagueName.toLowerCase().includes(query) &&
-          !(m.round || "").toLowerCase().includes(query)
-        ) return false;
-        return true;
-      });
+      state = {
+        version: Date.now(),
+        p1Name: nick,
+        p2Name: "Rakip Bekleniyor...",
+        p1Score: 0, p2Score: 0, p1Streak: 0, p2Streak: 0,
+        turn: 1, qIndex: Math.floor(Math.random() * QUESTIONS.length),
+        roundNum: 1, clueLevel: 3, locked: false, timeLeft: 25,
+        feedbackType: "info", feedbackMsg: `Oda ${code} kuruldu! Kodu arkadaşına gönder.`,
+        logs: [`${nick} odayı kurdu (${code})`]
+      };
+      renderState();
+      await pushRoomState();
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-slate-900/60 border border-white/10 rounded-3xl p-8 text-center text-slate-400 text-sm">Seçili filtre veya arama için maç bulunamadı.</div>`;
+      clearInterval(pollInterval);
+      pollInterval = setInterval(pullRoomState, 1200);
+      startLocalTick();
+    }
+
+    async function joinOnlineRoom() {
+      const code = document.getElementById("joinCodeInput").value.trim();
+      const nick = document.getElementById("myNickInput").value.trim() || "Berk";
+      if (!code) return;
+
+      activeRoomCode = code;
+      myRole = 2;
+      document.getElementById("activeRoomCodeDisplay").textContent = code;
+
+      try {
+        const res = await fetch(`${firebaseBaseUrl}/rooms321/${code}.json?t=${Date.now()}`);
+        const remote = res.ok ? await res.json() : null;
+        if (remote) {
+          state = remote;
+          state.p2Name = nick;
+          state.feedbackType = "win";
+          state.feedbackMsg = `${nick} odaya katıldı! Maç başladı.`;
+          state.logs = [`${nick} odaya katıldı`, ...(state.logs || [])];
+          renderState();
+          await pushRoomState();
+        } else {
+          const localRaw = localStorage.getItem(`room321_${code}`);
+          if (localRaw) {
+            state = JSON.parse(localRaw);
+            state.p2Name = nick;
+            renderState();
+            await pushRoomState();
+          } else {
+            setOnlinePill("Oda bulunamadı!", "text-rose-400");
+            return;
+          }
+        }
+      } catch (e) {
+        setOnlinePill("Bağlantı hatası", "text-rose-400");
         return;
       }
 
-      const groups = new Map();
-      for (const m of filtered) {
-        if (!groups.has(m.dateKey)) groups.set(m.dateKey, { heading: m.dateHeading, key: m.dateKey, items: [] });
-        groups.get(m.dateKey).items.push(m);
+      clearInterval(pollInterval);
+      pollInterval = setInterval(pullRoomState, 1200);
+      startLocalTick();
+    }
+
+    function copyRoomCode() {
+      if (!activeRoomCode) return;
+      navigator.clipboard?.writeText(activeRoomCode);
+      setOnlinePill(`Kopyalandı: ${activeRoomCode}`, "text-emerald-300");
+    }
+
+    // ==================== OYUN MEKANİĞİ ====================
+    function canActNow() {
+      if (state.locked) return false;
+      if (gameMode === "ONLINE") {
+        if (!activeRoomCode) return true;
+        return state.turn === myRole;
       }
-
-      let html = `<div class="text-xs text-slate-400 px-1">Gösterilen maç sayısı: <strong class="text-emerald-300">${filtered.length}</strong></div>`;
-      for (const [, grp] of groups) {
-        html += `
-          <div class="space-y-3">
-            <div class="flex items-center justify-between px-1">
-              <h3 class="sport-font text-sm md:text-base font-bold text-emerald-300 uppercase tracking-wider">📆 ${grp.heading} (${grp.key})</h3>
-              <span class="text-[11px] text-slate-400 font-semibold">${grp.items.length} Maç</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${grp.items.map(renderMatchCard).join("")}</div>
-          </div>
-        `;
-      }
-      container.innerHTML = html;
+      if (gameMode === "BOT") return state.turn === 1;
+      return true;
     }
 
-    function renderMatchCard(m) {
-      const hasScore = m.homeScore !== null && m.homeScore !== undefined && m.awayScore !== null && m.awayScore !== undefined;
-      const centerBox = hasScore
-        ? `<div class="px-3 py-1 rounded-xl bg-emerald-400/15 border border-emerald-400/40 sport-font text-base font-bold text-emerald-300">${m.homeScore} - ${m.awayScore}</div>`
-        : `<div class="px-3 py-1 rounded-xl bg-slate-950 border border-white/10 sport-font text-sm font-bold text-sky-300">${m.time}</div>`;
+    function renderState() {
+      const q = QUESTIONS[state.qIndex % QUESTIONS.length];
 
-      return `
-        <article class="bg-slate-900/75 hover:bg-slate-900 border border-white/10 hover:border-emerald-400/35 rounded-2xl p-3.5 transition shadow-lg">
-          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2.5 pb-1.5 border-b border-white/5">
-            <span class="font-bold text-slate-300">${m.leagueFlag} ${m.leagueName}</span>
-            <span>${m.round || "TSİ"}</span>
-          </div>
-          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
-            <div class="flex items-center justify-end gap-2 text-right min-w-0">
-              <span class="text-xs md:text-sm font-bold text-white truncate">${m.homeTeam}</span>
-              <span class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-xs shrink-0">🛡️</span>
-            </div>
-            <div class="text-center">${centerBox}</div>
-            <div class="flex items-center justify-start gap-2 text-left min-w-0">
-              <span class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-xs shrink-0">🛡️</span>
-              <span class="text-xs md:text-sm font-bold text-white truncate">${m.awayTeam}</span>
-            </div>
-          </div>
-        </article>
-      `;
-    }
+      document.getElementById("p1Label").textContent = state.p1Name;
+      document.getElementById("p2Label").textContent = state.p2Name;
+      document.getElementById("p1Score").textContent = state.p1Score;
+      document.getElementById("p2Score").textContent = state.p2Score;
+      document.getElementById("p1Streak").textContent = `Seri: ${state.p1Streak}`;
+      document.getElementById("p2Streak").textContent = `Seri: ${state.p2Streak}`;
 
-    function renderStandings() {
-      const container = document.getElementById("standingsContainer");
-      const query = document.getElementById("teamSearchInput").value.trim().toLowerCase();
-      const targetLeagues = selectedLeague === "ALL" ? LEAGUES.filter(l => l.id !== "ALL") : LEAGUES.filter(l => l.id === selectedLeague);
+      const turnName = state.turn === 1 ? state.p1Name : state.p2Name;
+      document.getElementById("turnBadge").textContent = turnName;
+      document.getElementById("roundBadge").textContent = `${state.roundNum} / ${QUESTIONS.length}`;
+      document.getElementById("timerBadge").textContent = `${Math.max(0, state.timeLeft)}s`;
 
-      let html = "";
-      for (const lg of targetLeagues) {
-        const rows = (standingsData.tables[lg.id] || []).filter(r => !query || r.team.toLowerCase().includes(query) || lg.name.toLowerCase().includes(query));
-        if (rows.length === 0) continue;
+      const ptsBadge = document.getElementById("currentPointsBadge");
+      ptsBadge.textContent = `${state.clueLevel} PUAN`;
+      ptsBadge.className = "sport-font text-sm ml-1 " + (
+        state.clueLevel === 3 ? "text-rose-400" : state.clueLevel === 2 ? "text-amber-400" : "text-emerald-400"
+      );
 
-        html += `
-          <div class="bg-slate-900/75 border border-white/10 rounded-3xl overflow-hidden shadow-xl">
-            <div class="px-5 py-3.5 bg-slate-950/70 border-b border-white/10 flex items-center justify-between">
-              <h3 class="sport-font text-base md:text-lg font-bold text-white">${lg.flag} ${lg.name} Puan Durumu</h3>
-              <span class="text-[11px] text-slate-400 font-semibold">${standingsData.season || "2026-2027"}</span>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="border-b border-white/10 text-[11px] text-slate-400 sport-font uppercase">
-                    <th class="py-2.5 px-3 w-10">#</th><th class="py-2.5 px-3">Takım</th><th class="py-2.5 px-2 text-center">O</th>
-                    <th class="py-2.5 px-2 text-center">G</th><th class="py-2.5 px-2 text-center">B</th><th class="py-2.5 px-2 text-center">M</th>
-                    <th class="py-2.5 px-2 text-center hidden sm:table-cell">A:Y</th><th class="py-2.5 px-2 text-center">AV</th><th class="py-2.5 px-3 text-right text-emerald-300">P</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-white/5">
-                  ${rows.map(r => {
-                    const rankColor = r.rank <= 2 ? "text-emerald-400 font-extrabold" : "text-slate-300";
-                    const avText = r.goalDiff > 0 ? `+${r.goalDiff}` : String(r.goalDiff);
-                    return `
-                      <tr class="hover:bg-white/[0.03] transition">
-                        <td class="py-2.5 px-3 sport-font ${rankColor}">${r.rank}</td><td class="py-2.5 px-3 font-bold text-white">${r.team}</td>
-                        <td class="py-2.5 px-2 text-center text-slate-300">${r.played}</td><td class="py-2.5 px-2 text-center text-emerald-300 font-semibold">${r.win}</td>
-                        <td class="py-2.5 px-2 text-center text-slate-400">${r.draw}</td><td class="py-2.5 px-2 text-center text-rose-300">${r.loss}</td>
-                        <td class="py-2.5 px-2 text-center text-slate-400 hidden sm:table-cell">${r.goalsFor}:${r.goalsAgainst}</td>
-                        <td class="py-2.5 px-2 text-center text-slate-300">${avText}</td><td class="py-2.5 px-3 text-right sport-font text-sm font-bold text-amber-300">${r.points}</td>
-                      </tr>
-                    `;
-                  }).join("")}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }
-      container.innerHTML = html || `<div class="bg-slate-900/60 border border-white/10 rounded-3xl p-8 text-center text-slate-400 text-sm">Puan tablosu kaydı bulunamadı.</div>`;
-    }
+      document.getElementById("categoryBadge").textContent = `Kategori: ${q.category}`;
+      document.getElementById("text_3").textContent = q.c3;
 
-    // ==================== 3-2-1 DÜELLO ====================
-    const QUESTIONS_321 = [
-      { answer: "Arda Güler", c3: "Fenerbahçe altyapısından çıkıp 10 numara giydi.", c2: "2024 Avrupa Şampiyonası'nda harika gol attı.", c1: "Real Madrid forması giyen Türk orta saha/kanat." },
-      { answer: "Victor Osimhen", c3: "Serie A'da gol kralı olduğu sezonda maskeyle oynadı.", c2: "Nijeryalı santrfor ve hızıyla savunmaları yıpratır.", c1: "Galatasaray'da oynayan yıldız forvet." },
-      { answer: "Lamine Yamal", c3: "La Masia çıkışlı genç sol ayaklı sağ kanat.", c2: "EURO 2024'te turnuvanın en iyi genç oyuncusu seçildi.", c1: "Barselona'nın genç süperstarı." },
-      { answer: "Hakan Çalhanoğlu", c3: "Duran topları ve oyun kuruculuğuyla öne çıkar.", c2: "Serie A'da şampiyonluk yaşadı ve milli takım kaptanı.", c1: "İnter'de oynayan Türk orta saha." }
-    ];
-    let q321Idx = 0, s1_321 = 0, s2_321 = 0;
-
-    function load321Round() {
-      const q = QUESTIONS_321[q321Idx % QUESTIONS_321.length];
-      document.getElementById("clue3Text").textContent = q.c3;
-      document.getElementById("clue2Text").textContent = "Açmak için butona bas";
-      document.getElementById("clue2Text").className = "text-sm font-semibold text-slate-500 mt-0.5";
-      document.getElementById("clue1Text").textContent = "Açmak için butona bas";
-      document.getElementById("clue1Text").className = "text-sm font-semibold text-slate-500 mt-0.5";
-      document.getElementById("answer321Badge").textContent = `Cevap: ${q.answer}`;
-      document.getElementById("answer321Badge").classList.add("hidden");
-    }
-    function revealClue321(lvl) {
-      const q = QUESTIONS_321[q321Idx % QUESTIONS_321.length];
-      if (lvl === 2) {
-        const el = document.getElementById("clue2Text");
-        el.textContent = q.c2; el.className = "text-sm font-semibold text-white mt-0.5";
-      } else if (lvl === 1) {
-        const el = document.getElementById("clue1Text");
-        el.textContent = q.c1; el.className = "text-sm font-semibold text-white mt-0.5";
-      }
-    }
-    function toggleAnswer321() { document.getElementById("answer321Badge").classList.toggle("hidden"); }
-    function award321(playerNum, pts) {
-      if (playerNum === 1) { s1_321 += pts; document.getElementById("score1_321").textContent = s1_321; }
-      else { s2_321 += pts; document.getElementById("score2_321").textContent = s2_321; }
-      next321Round();
-    }
-    function next321Round() { q321Idx++; load321Round(); }
-
-    // ==================== FUTBOL XOX ====================
-    const XOX_COLS = ["Süper Lig", "Şampiyonlar Ligi", "Top 5 Lig"];
-    const XOX_ROWS = ["Galatasaray", "Real Madrid", "Barselona"];
-    let xoxCells = Array(9).fill(null), xoxTurn = "X", xoxDone = false;
-    const XOX_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-
-    function newXoxBoard() {
-      xoxCells = Array(9).fill(null); xoxTurn = "X"; xoxDone = false;
-      document.getElementById("xoxTurnLabel").textContent = "X";
-      document.getElementById("xoxStatusLabel").textContent = "Oyun Devam Ediyor";
-      renderXoxBoard();
-    }
-    function clickXoxCell(idx, rLabel, cLabel) {
-      if (xoxDone || xoxCells[idx]) return;
-      const playerGuess = prompt(`${xoxTurn} için futbolcu adı yaz (${rLabel} × ${cLabel}):`);
-      if (!playerGuess || !playerGuess.trim()) return;
-      xoxCells[idx] = { mark: xoxTurn, name: playerGuess.trim() };
-
-      const win = XOX_WINS.some(([a,b,c]) => xoxCells[a]?.mark && xoxCells[a]?.mark === xoxCells[b]?.mark && xoxCells[a]?.mark === xoxCells[c]?.mark);
-      if (win) {
-        xoxDone = true;
-        document.getElementById("xoxStatusLabel").textContent = `🏆 Kazanan: ${xoxTurn}`;
-      } else if (xoxCells.every(Boolean)) {
-        xoxDone = true;
-        document.getElementById("xoxStatusLabel").textContent = "🤝 Berabere";
+      // İpucu 2
+      const t2 = document.getElementById("text_2"), b2 = document.getElementById("box_2"), btn2 = document.getElementById("btn_2");
+      if (state.clueLevel <= 2) {
+        t2.textContent = q.c2;
+        t2.className = "text-sm md:text-base font-semibold text-white mt-1";
+        b2.className = "bg-slate-950 border border-amber-400/35 rounded-2xl p-4 flex items-center justify-between gap-3";
+        btn2.disabled = true; btn2.textContent = "Açıldı";
+        btn2.className = "px-3 py-1.5 rounded-xl bg-slate-800 text-amber-300 text-xs font-bold shrink-0";
       } else {
-        xoxTurn = xoxTurn === "X" ? "O" : "X";
-        document.getElementById("xoxTurnLabel").textContent = xoxTurn;
+        t2.textContent = "Açmak için sağdaki butona bas";
+        t2.className = "text-sm md:text-base font-semibold text-slate-500 mt-1";
+        b2.className = "bg-slate-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3";
+        btn2.disabled = false; btn2.textContent = "2 Puan İpucunu Aç";
+        btn2.className = "px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 transition";
       }
-      renderXoxBoard();
-    }
-    function renderXoxBoard() {
-      const box = document.getElementById("xoxBoardContainer");
-      let html = `<div class="grid grid-cols-4 gap-2 text-center text-xs font-extrabold">
-        <div class="p-2 rounded-xl bg-slate-950/60 text-slate-500">X / O</div>
-        ${XOX_COLS.map(c => `<div class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-emerald-300">${c}</div>`).join("")}
-      </div>`;
 
-      for (let r = 0; r < 3; r++) {
-        html += `<div class="grid grid-cols-4 gap-2 items-stretch">
-          <div class="p-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs font-extrabold text-sky-300 flex items-center justify-center text-center">${XOX_ROWS[r]}</div>`;
-        for (let c = 0; c < 3; c++) {
-          const idx = r * 3 + c;
-          const cell = xoxCells[idx];
-          html += `<button onclick="clickXoxCell(${idx}, '${XOX_ROWS[r]}', '${XOX_COLS[c]}')"
-            class="h-24 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-white/15 p-2 flex flex-col items-center justify-center transition">
-            <span class="sport-font text-2xl font-bold ${cell?.mark === "X" ? "text-sky-400" : "text-amber-400"}">${cell?.mark || "+"}</span>
-            <span class="text-[11px] text-white font-semibold truncate max-w-full mt-1">${cell?.name || ""}</span>
-          </button>`;
+      // İpucu 1
+      const t1 = document.getElementById("text_1"), b1 = document.getElementById("box_1"), btn1 = document.getElementById("btn_1");
+      if (state.clueLevel === 1) {
+        t1.textContent = q.c1;
+        t1.className = "text-sm md:text-base font-semibold text-white mt-1";
+        b1.className = "bg-slate-950 border border-emerald-400/35 rounded-2xl p-4 flex items-center justify-between gap-3";
+        btn1.disabled = true; btn1.textContent = "Açıldı";
+        btn1.className = "px-3 py-1.5 rounded-xl bg-slate-800 text-emerald-300 text-xs font-bold shrink-0";
+      } else {
+        t1.textContent = "Açmak için sağdaki butona bas";
+        t1.className = "text-sm md:text-base font-semibold text-slate-500 mt-1";
+        b1.className = "bg-slate-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3";
+        btn1.disabled = false; btn1.textContent = "1 Puan İpucunu Aç";
+        btn1.className = "px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shrink-0 transition";
+      }
+
+      // Input kilidi (Online modda sıra rakipteyse giriş kilitlenir)
+      const inp = document.getElementById("guessInput");
+      const gBtn = document.getElementById("guessBtn");
+      const allowed = canActNow();
+      inp.disabled = !allowed;
+      gBtn.disabled = !allowed;
+      inp.placeholder = allowed
+        ? "Futbolcunun adını veya soyadını yaz (ör. Arda Güler, Osimhen, Yamal)..."
+        : `Sıra ${turnName} oyuncusunda — hamle bekleniyor...`;
+
+      // Bildirim kutusu
+      const fb = document.getElementById("feedbackBox");
+      if (state.feedbackMsg) {
+        fb.classList.remove("hidden");
+        fb.textContent = state.feedbackMsg;
+        fb.className = "rounded-2xl px-4 py-3 text-xs md:text-sm font-bold border " + (
+          state.feedbackType === "win" ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-300" :
+          state.feedbackType === "wrong" ? "bg-rose-500/15 border-rose-400/40 text-rose-300" :
+          "bg-amber-500/15 border-amber-400/40 text-amber-300"
+        );
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      // Loglar
+      const logBox = document.getElementById("logList");
+      logBox.innerHTML = (state.logs && state.logs.length)
+        ? state.logs.slice(0, 8).map(l => `<div class="bg-slate-950/80 border border-white/5 rounded-xl px-3 py-2 text-slate-200">${l}</div>`).join("")
+        : `<div>Henüz hamle yapılmadı.</div>`;
+    }
+
+    async function requestUnlockClue(lvl) {
+      if (!canActNow()) return;
+      if (lvl === 2 && state.clueLevel > 2) state.clueLevel = 2;
+      if (lvl === 1 && state.clueLevel > 1) state.clueLevel = 1;
+      renderState();
+      await pushRoomState();
+    }
+
+    async function submitGuess() {
+      if (!canActNow()) return;
+      const inp = document.getElementById("guessInput");
+      const raw = inp.value.trim();
+      const norm = normalizeText(raw);
+      if (!norm) return;
+
+      const q = QUESTIONS[state.qIndex % QUESTIONS.length];
+      const validSet = new Set([normalizeText(q.answer), ...q.aliases.map(normalizeText)]);
+      const activePlayerName = state.turn === 1 ? state.p1Name : state.p2Name;
+
+      if (validSet.has(norm)) {
+        const pts = state.clueLevel;
+        state.locked = true;
+        if (state.turn === 1) { state.p1Score += pts; state.p1Streak += 1; state.p2Streak = 0; }
+        else { state.p2Score += pts; state.p2Streak += 1; state.p1Streak = 0; }
+
+        state.feedbackType = "win";
+        state.feedbackMsg = `Doğru! ${activePlayerName}, "${q.answer}" cevabıyla +${pts} puan kazandı.`;
+        state.logs = [`${activePlayerName} → ${q.answer} (+${pts} puan)`, ...(state.logs || [])];
+        inp.value = "";
+        renderState();
+        await pushRoomState();
+
+        setTimeout(() => requestNextRound(true), 1800);
+      } else {
+        if (state.turn === 1) state.p1Streak = 0;
+        else state.p2Streak = 0;
+
+        state.turn = state.turn === 1 ? 2 : 1;
+        state.feedbackType = "wrong";
+        state.feedbackMsg = `"${raw}" doğru değil! Sıra ${state.turn === 1 ? state.p1Name : state.p2Name} oyuncusuna geçti.`;
+        state.logs = [`${activePlayerName} yanlış tahmin: "${raw}"`, ...(state.logs || [])];
+        inp.value = "";
+        renderState();
+        await pushRoomState();
+
+        if (gameMode === "BOT" && state.turn === 2) triggerBotTurn();
+      }
+    }
+
+    function triggerBotTurn() {
+      clearTimeout(botTimeout);
+      botTimeout = setTimeout(() => {
+        if (state.locked || state.turn !== 2) return;
+        const q = QUESTIONS[state.qIndex % QUESTIONS.length];
+        const botSuccessChance = state.clueLevel === 3 ? 0.35 : state.clueLevel === 2 ? 0.6 : 0.85;
+
+        if (Math.random() < botSuccessChance) {
+          const pts = state.clueLevel;
+          state.locked = true;
+          state.p2Score += pts;
+          state.p2Streak += 1;
+          state.p1Streak = 0;
+          state.feedbackType = "win";
+          state.feedbackMsg = `AI Bot doğru bildi: "${q.answer}" (+${pts} puan).`;
+          state.logs = [`AI Bot → ${q.answer} (+${pts} puan)`, ...(state.logs || [])];
+          renderState();
+          setTimeout(() => requestNextRound(true), 1800);
+        } else {
+          state.p2Streak = 0;
+          state.turn = 1;
+          state.feedbackType = "info";
+          state.feedbackMsg = "AI Bot bilemedi! Sıra tekrar sende.";
+          state.logs = ["AI Bot tahmin kaçırdı", ...(state.logs || [])];
+          renderState();
         }
-        html += `</div>`;
-      }
-      box.innerHTML = html;
+      }, 1500);
     }
 
-    // ==================== KARİYER YOLU ====================
-    const CAREER_PLAYERS = [
-      { names: ["victor osimhen", "osimhen"], stops: ["2017–2019 Wolfsburg", "2019–2020 Charleroi", "2020–2024 Napoli", "2024– Galatasaray"] },
-      { names: ["arda güler", "arda guler"], stops: ["2019–2021 Gençlerbirliği U19", "2021–2023 Fenerbahçe", "2023– Real Madrid"] },
-      { names: ["hakan çalhanoğlu", "hakan calhanoglu"], stops: ["2011–2014 Karlsruher / Hamburg", "2017–2021 Milan", "2021– İnter"] }
-    ];
-    let careerIdx = 0, careerRevealedCount = 1, careerScore = 0;
+    async function requestRevealAnswer() {
+      const q = QUESTIONS[state.qIndex % QUESTIONS.length];
+      state.locked = true;
+      state.feedbackType = "info";
+      state.feedbackMsg = `Cevap: ${q.answer}`;
+      state.logs = [`Cevap görüldü → ${q.answer}`, ...(state.logs || [])];
+      renderState();
+      await pushRoomState();
+    }
 
-    function loadCareerPlayer() {
-      const p = CAREER_PLAYERS[careerIdx % CAREER_PLAYERS.length];
-      careerRevealedCount = 1;
-      document.getElementById("careerFeedback").textContent = "";
-      document.getElementById("careerGuessInput").value = "";
-      renderCareerStops(p.stops);
-    }
-    function renderCareerStops(stops) {
-      document.getElementById("careerStopsList").innerHTML = stops.map((st, i) => {
-        const open = i < careerRevealedCount;
-        return `<button onclick="openNextCareerStop(${stops.length})" class="rounded-2xl p-3.5 text-left border transition ${open ? "bg-slate-950 border-amber-400/40 text-white" : "bg-slate-950/50 border-dashed border-white/15 text-slate-500"}">
-          <div class="text-[10px] font-extrabold text-amber-300 uppercase">Durak ${i + 1}</div>
-          <div class="text-xs font-bold mt-1">${open ? st : "Açmak için tıkla"}</div>
-        </button>`;
-      }).join("");
-    }
-    function openNextCareerStop(total) {
-      if (careerRevealedCount < total) {
-        careerRevealedCount++;
-        renderCareerStops(CAREER_PLAYERS[careerIdx % CAREER_PLAYERS.length].stops);
+    async function requestNextRound(fromWin) {
+      if (gameMode === "ONLINE" && activeRoomCode && myRole !== 1 && !fromWin) {
+        // Katılımcı da yeni soruya geçebilir
       }
-    }
-    function checkCareerGuess() {
-      const val = document.getElementById("careerGuessInput").value.trim().toLowerCase();
-      if (!val) return;
-      const p = CAREER_PLAYERS[careerIdx % CAREER_PLAYERS.length];
-      if (p.names.some(n => val.includes(n))) {
-        const pts = Math.max(10, 40 - (careerRevealedCount - 1) * 10);
-        careerScore += pts;
-        document.getElementById("careerScore").textContent = careerScore;
-        document.getElementById("careerFeedback").textContent = `✅ Doğru! +${pts} puan kazandın.`;
-      } else {
-        openNextCareerStop(p.stops.length);
-        document.getElementById("careerFeedback").textContent = "❌ Tam eşleşmedi, bir sonraki transfer durağı açıldı.";
+      if (!fromWin) {
+        const q = QUESTIONS[state.qIndex % QUESTIONS.length];
+        state.logs = [`Tur atlandı → ${q.answer}`, ...(state.logs || [])];
       }
-    }
-    function revealCareerAnswer() {
-      const p = CAREER_PLAYERS[careerIdx % CAREER_PLAYERS.length];
-      careerRevealedCount = p.stops.length;
-      renderCareerStops(p.stops);
-      document.getElementById("careerFeedback").textContent = `💡 Oyuncu: ${p.names[0].toUpperCase()}`;
-    }
-    function nextCareerPlayer() { careerIdx++; loadCareerPlayer(); }
+      state.turn = state.turn === 1 ? 2 : 1;
+      state.qIndex = (state.qIndex + 1) % QUESTIONS.length;
+      state.roundNum = (state.roundNum % QUESTIONS.length) + 1;
+      state.clueLevel = 3;
+      state.locked = false;
+      state.timeLeft = 25;
+      state.feedbackMsg = "";
+      renderState();
+      await pushRoomState();
 
-    buildLeaguePills();
-    loadLocalJsonData();
-    load321Round();
-    newXoxBoard();
-    loadCareerPlayer();
+      if (gameMode === "BOT" && state.turn === 2) triggerBotTurn();
+    }
+
+    async function resetFullMatch() {
+      state.p1Score = 0; state.p2Score = 0;
+      state.p1Streak = 0; state.p2Streak = 0;
+      state.turn = 1; state.clueLevel = 3;
+      state.locked = false; state.timeLeft = 25;
+      state.roundNum = 1; state.feedbackMsg = "";
+      state.logs = ["Maç sıfırlandı"];
+      renderState();
+      await pushRoomState();
+    }
+
+    function startLocalTick() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(async () => {
+        if (state.locked) return;
+        // Online modda zamanlayıcıyı oda kurucusu (myRole === 1) yönetir
+        if (gameMode === "ONLINE" && activeRoomCode && myRole !== 1) return;
+
+        state.timeLeft--;
+        if (state.timeLeft <= 0) {
+          if (state.clueLevel > 1) {
+            state.clueLevel -= 1;
+            state.timeLeft = 20;
+            state.feedbackType = "info";
+            state.feedbackMsg = "Süre doldu, sonraki ipucu otomatik açıldı!";
+          } else {
+            const q = QUESTIONS[state.qIndex % QUESTIONS.length];
+            state.locked = true;
+            state.feedbackType = "info";
+            state.feedbackMsg = `Süre bitti! Cevap: ${q.answer}`;
+          }
+          renderState();
+          await pushRoomState();
+        } else {
+          document.getElementById("timerBadge").textContent = `${state.timeLeft}s`;
+        }
+      }, 1000);
+    }
+
+    switchGameMode("ONLINE");
   </script>
 </body>
 </html>
