@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3-2-1 Futbol Düellosu — Online 1v1 & Bot</title>
+  <title>3-2-1 Ortak Futbolcu — Online 1v1</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -25,8 +25,8 @@
           3-2-1
         </div>
         <div>
-          <h1 class="sport-font text-lg md:text-xl font-bold uppercase tracking-wide text-white">3-2-1 Futbol Düellosu</h1>
-          <p class="text-[11px] text-slate-400">Online 1v1 Oda • Bota Karşı • Aynı Cihaz</p>
+          <h1 class="sport-font text-lg md:text-xl font-bold uppercase tracking-wide text-white">3-2-1 Ortak Futbolcu</h1>
+          <p class="text-[11px] text-slate-400">İki Takımda Da Oynayan Oyuncuyu Bul • Online 1v1</p>
         </div>
       </div>
 
@@ -49,69 +49,52 @@
 
   <main class="max-w-4xl mx-auto px-4 py-6 space-y-5">
 
-    <!-- ONLINE 1V1 ODA PANELİ -->
     <section id="onlineLobbyBox" class="bg-slate-900/85 border border-emerald-400/25 rounded-3xl p-4 md:p-5 shadow-xl space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="sport-font text-base font-bold uppercase text-emerald-300">🌐 Online 1v1 Oda Bağlantısı</h2>
-          <p class="text-[11px] text-slate-400">Oda kurup 5 haneli kodu arkadaşına gönder; ikiniz de kendi ekranınızdan oynayın.</p>
+          <p class="text-[11px] text-slate-400">Oda kurup kodu paylaş; iki cihazda aynı oda üzerinden senkron oynayın.</p>
         </div>
         <span id="onlineStatusPill" class="px-3 py-1 rounded-full bg-slate-950 border border-white/10 text-[11px] font-bold text-amber-300">
-          Oda Bekleniyor
+          Oda Kur veya Katıl
         </span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-        <input id="myNickInput" type="text" value="Kaan" placeholder="Adın (ör. Kaan)"
+        <input id="myNickInput" type="text" value="Kaan" maxlength="20" placeholder="Adın"
           class="md:col-span-3 bg-slate-950 border border-white/10 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs font-bold text-white focus:outline-none" />
 
-        <button onclick="createOnlineRoom()"
+        <button id="createRoomBtn" onclick="createOnlineRoom()"
           class="md:col-span-3 px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
           ➕ Yeni Oda Kur
         </button>
 
-        <input id="joinCodeInput" type="text" maxlength="6" placeholder="Oda Kodu (ör. 48291)"
-          class="md:col-span-3 bg-slate-950 border border-white/10 focus:border-sky-400 rounded-xl px-3.5 py-2 text-xs font-bold text-sky-300 uppercase tracking-widest focus:outline-none" />
+        <input id="joinCodeInput" type="text" maxlength="5" inputmode="numeric" placeholder="5 Haneli Kod"
+          class="md:col-span-3 bg-slate-950 border border-white/10 focus:border-sky-400 rounded-xl px-3.5 py-2 text-xs font-bold text-sky-300 tracking-widest focus:outline-none" />
 
-        <button onclick="joinOnlineRoom()"
+        <button id="joinRoomBtn" onclick="joinOnlineRoom()"
           class="md:col-span-3 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition">
           🚪 Odaya Katıl
         </button>
       </div>
 
-      <!-- AKTİF ODA BİLGİSİ & FIREBASE URL AYARI -->
       <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/90 border border-white/10 rounded-2xl px-3.5 py-2.5 text-xs">
         <div class="flex items-center gap-2">
-          <span class="text-slate-400">Aktif Oda Kodu:</span>
+          <span class="text-slate-400">Aktif Oda:</span>
           <strong id="activeRoomCodeDisplay" class="sport-font text-base text-emerald-300 tracking-widest">---</strong>
           <button onclick="copyRoomCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200">
             Kopyala
           </button>
         </div>
-        <button onclick="toggleDbConfig()" class="text-[11px] font-bold text-slate-400 hover:text-emerald-300 underline">
-          ⚙️ Firebase DB URL Ayarla
-        </button>
-      </div>
-
-      <div id="dbConfigDrawer" class="hidden bg-slate-950 border border-white/10 rounded-2xl p-3 space-y-2">
-        <label class="block text-[11px] font-bold text-slate-300">Firebase Realtime Database URL (Sonunda `/` olmadan):</label>
-        <div class="flex gap-2">
-          <input id="firebaseUrlInput" type="text"
-            placeholder="https://futbol-arena-online-default-rtdb.europe-west1.firebasedatabase.app"
-            class="flex-1 bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
-          <button onclick="saveFirebaseUrl()" class="px-4 py-2 rounded-xl bg-emerald-400 text-slate-950 text-xs font-extrabold">
-            Kaydet
-          </button>
-        </div>
+        <span id="roleBadgeText" class="text-[11px] font-semibold text-slate-400">Bağlantı yok</span>
       </div>
     </section>
 
-    <!-- SKOR VE TUR BİLGİSİ -->
     <section class="bg-slate-900/80 border border-white/10 rounded-3xl p-4 md:p-5 shadow-xl space-y-4">
       <div class="grid grid-cols-2 gap-3">
         <div class="bg-slate-950/90 border border-sky-400/25 rounded-2xl p-3.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <div class="text-[10px] font-bold uppercase text-sky-400">Oyuncu 1 (Kurucu)</div>
+            <div class="text-[10px] font-bold uppercase text-sky-400">Oyuncu 1</div>
             <div id="p1Label" class="text-sm font-extrabold text-white truncate">Kaan</div>
           </div>
           <div class="text-right">
@@ -122,7 +105,7 @@
 
         <div class="bg-slate-950/90 border border-amber-400/25 rounded-2xl p-3.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <div class="text-[10px] font-bold uppercase text-amber-400">Oyuncu 2 (Rakip)</div>
+            <div class="text-[10px] font-bold uppercase text-amber-400">Oyuncu 2</div>
             <div id="p2Label" class="text-sm font-extrabold text-white truncate">Rakip Bekleniyor...</div>
           </div>
           <div class="text-right">
@@ -139,10 +122,10 @@
         </div>
         <div>
           <span class="text-slate-400">Tur:</span>
-          <strong id="roundBadge" class="text-white ml-1">1 / 12</strong>
+          <strong id="roundBadge" class="text-white ml-1">1 / 10</strong>
         </div>
         <div>
-          <span class="text-slate-400">Puan Değeri:</span>
+          <span class="text-slate-400">Puan:</span>
           <strong id="currentPointsBadge" class="sport-font text-sm text-rose-400 ml-1">3 PUAN</strong>
         </div>
         <div>
@@ -152,66 +135,78 @@
       </div>
     </section>
 
-    <!-- 3 - 2 - 1 İPUCU KARTLARI -->
     <section class="bg-slate-900/80 border border-white/10 rounded-3xl p-5 shadow-2xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="categoryBadge" class="px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
-          Kategori: Süper Lig & Avrupa
+        <span class="px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
+          İki Kulüpte De Oynamış Ortak Futbolcuyu Bul
         </span>
         <div class="flex items-center gap-2">
-          <button onclick="resetFullMatch()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-rose-300">
+          <button id="resetMatchBtn" onclick="resetFullMatch()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-rose-300">
             Sıfırla
           </button>
-          <button onclick="requestNextRound(false)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-slate-200">
-            Pas Geç / Yeni Soru →
+          <button id="skipRoundBtn" onclick="requestNextRound(false)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-slate-200">
+            Pas / Yeni Takımlar →
           </button>
         </div>
       </div>
 
-      <div class="space-y-3">
-        <div class="bg-slate-950 border border-rose-400/35 rounded-2xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-[11px] font-extrabold uppercase text-rose-400">3 PUAN • İPUCU 1 (ZOR)</div>
-            <div id="text_3" class="text-sm md:text-base font-semibold text-white mt-1"></div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 sport-font text-xs font-bold shrink-0">AÇIK</span>
+      <div class="grid grid-cols-1 sm:grid-cols-11 items-center gap-3 bg-slate-950 border border-white/10 rounded-3xl p-4 text-center">
+        <div class="sm:col-span-5 bg-slate-900/90 border border-sky-400/30 rounded-2xl p-4">
+          <div class="text-[10px] font-extrabold uppercase text-sky-400">TAKIM 1</div>
+          <div id="club1Title" class="sport-font text-xl md:text-2xl font-bold text-white mt-1">Real Madrid</div>
         </div>
 
-        <div id="box_2" class="bg-slate-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div class="sm:col-span-1 sport-font text-xl font-bold text-emerald-400">✕</div>
+
+        <div class="sm:col-span-5 bg-slate-900/90 border border-amber-400/30 rounded-2xl p-4">
+          <div class="text-[10px] font-extrabold uppercase text-amber-400">TAKIM 2</div>
+          <div id="club2Title" class="sport-font text-xl md:text-2xl font-bold text-white mt-1">Fenerbahçe</div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="bg-slate-950 border border-rose-400/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
           <div>
-            <div class="text-[11px] font-extrabold uppercase text-amber-400">2 PUAN • İPUCU 2 (ORTA)</div>
-            <div id="text_2" class="text-sm md:text-base font-semibold text-slate-500 mt-1">Açmak için sağdaki butona bas</div>
+            <div class="text-[10px] font-extrabold uppercase text-rose-400">3 PUAN • YARDIMSIZ</div>
+            <div class="text-xs md:text-sm font-semibold text-slate-200 mt-0.5">İpucu açmadan ortak oyuncuyu bilirsen 3 puan!</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 sport-font text-xs font-bold shrink-0">3 PUAN</span>
+        </div>
+
+        <div id="box_2" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase text-amber-400">2 PUAN • İPUCU AÇ</div>
+            <div id="text_2" class="text-xs md:text-sm font-semibold text-slate-500 mt-0.5">Açmak için butona bas</div>
           </div>
           <button id="btn_2" onclick="requestUnlockClue(2)" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 transition">
-            2 Puan İpucunu Aç
+            2 Puan İpucu
           </button>
         </div>
 
-        <div id="box_1" class="bg-slate-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div id="box_1" class="bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
           <div>
-            <div class="text-[11px] font-extrabold uppercase text-emerald-400">1 PUAN • İPUCU 3 (KOLAY)</div>
-            <div id="text_1" class="text-sm md:text-base font-semibold text-slate-500 mt-1">Açmak için sağdaki butona bas</div>
+            <div class="text-[10px] font-extrabold uppercase text-emerald-400">1 PUAN • EK İPUCU</div>
+            <div id="text_1" class="text-xs md:text-sm font-semibold text-slate-500 mt-0.5">Açmak için butona bas</div>
           </div>
           <button id="btn_1" onclick="requestUnlockClue(1)" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shrink-0 transition">
-            1 Puan İpucunu Aç
+            1 Puan İpucu
           </button>
         </div>
       </div>
 
-      <!-- TAHMİN ALANI -->
-      <div class="pt-2 space-y-3">
+      <div class="pt-1 space-y-3">
         <div class="flex flex-col sm:flex-row gap-2.5">
           <input id="guessInput" type="text" autocomplete="off"
             onkeydown="if(event.key==='Enter') submitGuess()"
-            placeholder="Futbolcunun adını veya soyadını yaz (ör. Arda Güler, Osimhen, Yamal)..."
+            placeholder="Ortak futbolcuyu yaz..."
             class="flex-1 bg-slate-950 border border-white/15 focus:border-emerald-400 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition" />
           <button id="guessBtn" onclick="submitGuess()"
             class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-95 text-slate-950 text-sm font-extrabold transition shrink-0">
             Tahmin Et
           </button>
-          <button onclick="requestRevealAnswer()"
+          <button id="revealBtn" onclick="requestRevealAnswer()"
             class="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-bold text-amber-300 transition shrink-0">
-            Cevabı Göster
+            Cevapları Gör
           </button>
         </div>
 
@@ -219,9 +214,8 @@
       </div>
     </section>
 
-    <!-- CANLI TUR GEÇMİŞİ -->
     <section class="bg-slate-900/75 border border-white/10 rounded-3xl p-4 md:p-5 shadow-xl space-y-2.5">
-      <h2 class="sport-font text-sm font-bold uppercase tracking-wider text-slate-300">Canlı Tur Geçmişi</h2>
+      <h2 class="sport-font text-sm font-bold uppercase tracking-wider text-slate-300">Tur Geçmişi</h2>
       <div id="logList" class="space-y-1.5 text-xs text-slate-400">
         <div>Henüz hamle yapılmadı.</div>
       </div>
@@ -230,127 +224,156 @@
   </main>
 
   <script>
-    const QUESTIONS = [
+    const DUO_ROUNDS = [
       {
-        category: "Süper Lig & LaLiga",
-        answer: "Arda Güler",
-        aliases: ["arda guler", "arda güler", "guler", "güler"],
-        c3: "Altyapıdan çıkıp 10 numaralı formayla Türkiye Kupası finalinde maçın oyuncusu seçildi.",
-        c2: "EURO 2024'te turnuva tarihine geçen uzak mesafeli bir gol attı.",
-        c1: "Real Madrid'de oynayan genç Türk orta saha / kanat."
+        club1: "Real Madrid",
+        club2: "Fenerbahçe",
+        hint2: "Türk orta saha / kanat veya Brezilyalı/Fransız isimler",
+        hint1: "Arda Güler, Mesut Özil, Roberto Carlos, Nicolas Anelka",
+        answers: [
+          { label: "Arda Güler", keys: ["arda guler", "arda güler", "guler", "güler"] },
+          { label: "Mesut Özil", keys: ["mesut ozil", "mesut özil", "ozil", "özil"] },
+          { label: "Roberto Carlos", keys: ["roberto carlos", "carlos"] },
+          { label: "Nicolas Anelka", keys: ["nicolas anelka", "anelka"] },
+          { label: "Samuel Johnson", keys: ["samuel johnson"] }
+        ]
       },
       {
-        category: "Süper Lig & Serie A",
-        answer: "Victor Osimhen",
-        aliases: ["victor osimhen", "osimhen"],
-        c3: "Serie A şampiyonluğu yaşadığı sezonda koruyucu yüz maskesiyle özdeşleşti.",
-        c2: "Nijeryalı milli santrfor; patlayıcı hızı ve hava hakimiyetiyle tanınır.",
-        c1: "Galatasaray forması giyen yıldız golcü."
+        club1: "Galatasaray",
+        club2: "İnter",
+        hint2: "Orta saha / Hücum / Kanat oyuncuları",
+        hint1: "Hakan Çalhanoğlu, Mauro Icardi, Gheorghe Hagi, Emre Belözoğlu, Lukas Podolski",
+        answers: [
+          { label: "Hakan Çalhanoğlu", keys: ["hakan calhanoglu", "hakan çalhanoğlu", "calhanoglu", "çalhanoğlu"] },
+          { label: "Mauro Icardi", keys: ["mauro icardi", "icardi"] },
+          { label: "Gheorghe Hagi", keys: ["gheorghe hagi", "hagi"] },
+          { label: "Emre Belözoğlu", keys: ["emre belozoglu", "emre belözoğlu", "emre"] },
+          { label: "Lukas Podolski", keys: ["lukas podolski", "podolski"] }
+        ]
       },
       {
-        category: "LaLiga & Milli Takım",
-        answer: "Lamine Yamal",
-        aliases: ["lamine yamal", "yamal"],
-        c3: "Henüz 16–17 yaşındayken kulüp ve milli takım rekorlarını altüst etti.",
-        c2: "EURO 2024'te En İyi Genç Oyuncu ödülünü kazandı.",
-        c1: "Barselona'nın sol ayaklı sağ kanat yıldızı."
+        club1: "Galatasaray",
+        club2: "Arsenal",
+        hint2: "Kanat / Orta saha / Savunma oyuncuları",
+        hint1: "Lukas Podolski, Lucas Torreira, Emmanuel Eboué, Kim Källström",
+        answers: [
+          { label: "Lukas Podolski", keys: ["lukas podolski", "podolski"] },
+          { label: "Lucas Torreira", keys: ["lucas torreira", "torreira"] },
+          { label: "Emmanuel Eboué", keys: ["emmanuel eboue", "emmanuel eboué", "eboue", "eboué"] },
+          { label: "Kim Källström", keys: ["kim kallstrom", "kim källström", "kallstrom", "källström"] }
+        ]
       },
       {
-        category: "Serie A & Bundesliga",
-        answer: "Hakan Çalhanoğlu",
-        aliases: ["hakan calhanoglu", "hakan çalhanoğlu", "calhanoglu", "çalhanoğlu"],
-        c3: "Kariyerinde hem Bundesliga hem Serie A tecrübesi bulunan oyun kurucu.",
-        c2: "Duran top isabeti ve derin oyun kurulumuyla İnter orta sahasının beyni oldu.",
-        c1: "A Milli Takım kaptanı ve İnter'in Türk orta sahası."
+        club1: "Fenerbahçe",
+        club2: "Napoli",
+        hint2: "Savunma / Hücum oyuncuları",
+        hint1: "Kim Min-jae, Bruno Alves, Pierre van Hooijdonk",
+        answers: [
+          { label: "Kim Min-jae", keys: ["kim min jae", "kim min-jae", "min jae", "kim"] },
+          { label: "Bruno Alves", keys: ["bruno alves"] },
+          { label: "Pierre van Hooijdonk", keys: ["pierre van hooijdonk", "hooijdonk"] }
+        ]
       },
       {
-        category: "LaLiga",
-        answer: "Kylian Mbappé",
-        aliases: ["kylian mbappe", "kylian mbappé", "mbappe", "mbappé"],
-        c3: "2018 Dünya Kupası'nda finalde gol atarak tarihe geçti.",
-        c2: "PSG tarihinin en golcü ismi olarak ayrıldı.",
-        c1: "Real Madrid'in Fransız süperstar forveti."
+        club1: "Real Madrid",
+        club2: "Juventus",
+        hint2: "Hücum / Orta saha / Defans yıldızları",
+        hint1: "Cristiano Ronaldo, Zinedine Zidane, Gonzalo Higuaín, Álvaro Morata, Fabio Cannavaro",
+        answers: [
+          { label: "Cristiano Ronaldo", keys: ["cristiano ronaldo", "ronaldo", "cr7"] },
+          { label: "Zinedine Zidane", keys: ["zinedine zidane", "zidane"] },
+          { label: "Gonzalo Higuaín", keys: ["gonzalo higuain", "gonzalo higuaín", "higuain", "higuaín"] },
+          { label: "Álvaro Morata", keys: ["alvaro morata", "álvaro morata", "morata"] },
+          { label: "Fabio Cannavaro", keys: ["fabio cannavaro", "cannavaro"] }
+        ]
       },
       {
-        category: "Premier League",
-        answer: "Erling Haaland",
-        aliases: ["erling haaland", "haaland"],
-        c3: "Tek bir Dünya Kupası maçında 9 gol atmasıyla genç yaşta manşetlere çıktı.",
-        c2: "Premier League'de ilk sezonunda gol rekoru kırarak treble yaptı.",
-        c1: "Manchester City'nin Norveçli gol makinesi."
+        club1: "Barselona",
+        club2: "PSG",
+        hint2: "Kanat / Santrfor / Orta saha yıldızları",
+        hint1: "Lionel Messi, Neymar, Ronaldinho, Ousmane Dembélé, Zlatan Ibrahimović",
+        answers: [
+          { label: "Lionel Messi", keys: ["lionel messi", "messi"] },
+          { label: "Neymar", keys: ["neymar", "neymar jr"] },
+          { label: "Ronaldinho", keys: ["ronaldinho"] },
+          { label: "Ousmane Dembélé", keys: ["ousmane dembele", "ousmane dembéle", "dembele", "dembélé"] },
+          { label: "Zlatan Ibrahimović", keys: ["zlatan ibrahimovic", "zlatan ibrahimović", "ibrahimovic", "ibrahimović"] }
+        ]
       },
       {
-        category: "Premier League",
-        answer: "Mohamed Salah",
-        aliases: ["mohamed salah", "mo salah", "salah"],
-        c3: "Kariyerinin çıkış dönemlerinden birini İtalya'da Roma ve Fiorentina formalarıyla yaşadı.",
-        c2: "Sol ayağıyla içe katedip uzak köşeye bıraktığı gollerle marka oldu.",
-        c1: "Liverpool'un Mısırlı sağ kanat efsanesi."
+        club1: "Manchester City",
+        club2: "Barselona",
+        hint2: "Orta saha / Defans / Forvet isimleri",
+        hint1: "İlkay Gündoğan, Ferran Torres, João Cancelo, Yaya Touré, Sergio Agüero",
+        answers: [
+          { label: "İlkay Gündoğan", keys: ["ilkay gundogan", "ilkay gündoğan", "gundogan", "gündoğan"] },
+          { label: "Ferran Torres", keys: ["ferran torres", "torres"] },
+          { label: "João Cancelo", keys: ["joao cancelo", "joão cancelo", "cancelo"] },
+          { label: "Yaya Touré", keys: ["yaya toure", "yaya touré", "toure", "touré"] },
+          { label: "Sergio Agüero", keys: ["sergio aguero", "sergio agüero", "aguero", "agüero"] }
+        ]
       },
       {
-        category: "LaLiga",
-        answer: "Jude Bellingham",
-        aliases: ["jude bellingham", "bellingham"],
-        c3: "Henüz 17 yaşındayken Birmingham City'de 22 numaralı forması emekliye ayrıldı.",
-        c2: "Borussia Dortmund sonrası geldiği ilk sezonda kritik son dakika golleriyle öne çıktı.",
-        c1: "Real Madrid'in İngiliz orta saha yıldızı."
+        club1: "Chelsea",
+        club2: "Real Madrid",
+        hint2: "Kaleci / Kanat / Orta saha / Stoper",
+        hint1: "Thibaut Courtois, Eden Hazard, Antonio Rüdiger, Mateo Kovačić, Michael Essien",
+        answers: [
+          { label: "Thibaut Courtois", keys: ["thibaut courtois", "courtois"] },
+          { label: "Eden Hazard", keys: ["eden hazard", "hazard"] },
+          { label: "Antonio Rüdiger", keys: ["antonio rudiger", "antonio rüdiger", "rudiger", "rüdiger"] },
+          { label: "Mateo Kovačić", keys: ["mateo kovacic", "mateo kovačić", "kovacic", "kovačić"] },
+          { label: "Michael Essien", keys: ["michael essien", "essien"] }
+        ]
       },
       {
-        category: "Bundesliga",
-        answer: "Florian Wirtz",
-        aliases: ["florian wirtz", "wirtz"],
-        c3: "Köln altyapısından transfer olduktan kısa süre sonra kulüp tarihinin en genç lig oyuncusu oldu.",
-        c2: "Bayer Leverkusen'in namağlup şampiyonluk sezonunda oyunun merkezindeydi.",
-        c1: "Almanya Milli Takımı'nın yaratıcı 10 numarası."
+        club1: "Bayern Münih",
+        club2: "İnter",
+        hint2: "Savunma / Kanat / Kaleci",
+        hint1: "Benjamin Pavard, Ivan Perišić, Yann Sommer, Lúcio",
+        answers: [
+          { label: "Benjamin Pavard", keys: ["benjamin pavard", "pavard"] },
+          { label: "Ivan Perišić", keys: ["ivan perisic", "ivan perišić", "perisic", "perišić"] },
+          { label: "Yann Sommer", keys: ["yann sommer", "sommer"] },
+          { label: "Lúcio", keys: ["lucio", "lúcio"] }
+        ]
       },
       {
-        category: "Serie A & Süper Lig",
-        answer: "Kenan Yıldız",
-        aliases: ["kenan yildiz", "kenan yıldız", "kenan"],
-        c3: "Bayern Münih altyapısından yetişti ve 10 numaralı formayı devraldı.",
-        c2: "EURO 2024'te A Milli Takım formasıyla ilk 11'de dikkat çekti.",
-        c1: "Juventus'ta oynayan genç Türk hücum oyuncusu."
-      },
-      {
-        category: "Premier League",
-        answer: "Rodri",
-        aliases: ["rodri", "rodri hernandez", "rodri hernández"],
-        c3: "Atletico Madrid ve Villarreal formalarıyla İspanya'da yetişti.",
-        c2: "2023 Şampiyonlar Ligi finalinde galibiyeti getiren golü attı.",
-        c1: "Manchester City'nin İspanyol ön liberosu ve Ballon d'Or sahibi."
-      },
-      {
-        category: "Süper Lig",
-        answer: "Mauro Icardi",
-        aliases: ["mauro icardi", "icardi"],
-        c3: "Serie A'da iki kez gol kralı oldu ve İnter kaptanlığı yaptı.",
-        c2: "Ceza sahası içindeki bitiriciliği ve ters köşe vuruşlarıyla bilinir.",
-        c1: "Galatasaray'ın Arjantinli golcüsü."
+        club1: "Beşiktaş",
+        club2: "Liverpool",
+        hint2: "Orta saha / Kanat / Kaleci",
+        hint1: "Alex Oxlade-Chamberlain, Ryan Babel, Loris Karius",
+        answers: [
+          { label: "Alex Oxlade-Chamberlain", keys: ["oxlade chamberlain", "oxlade-chamberlain", "chamberlain", "oxlade"] },
+          { label: "Ryan Babel", keys: ["ryan babel", "babel"] },
+          { label: "Loris Karius", keys: ["loris karius", "karius"] }
+        ]
       }
     ];
 
-    const DEFAULT_RTDB_URL = "https://futbol-arena-online-default-rtdb.europe-west1.firebasedatabase.app";
-    let firebaseBaseUrl = localStorage.getItem("fa_rtdb_url") || DEFAULT_RTDB_URL;
-    document.getElementById("firebaseUrlInput").value = firebaseBaseUrl;
+    const RTDB_URL = "https://futbol-arena-online-default-rtdb.europe-west1.firebasedatabase.app";
 
     let gameMode = "ONLINE";
-    let myRole = 1;
+    let myRole = 1; // 1 = Kurucu, 2 = Rakip
     let activeRoomCode = "";
     let pollInterval = null;
     let timerInterval = null;
     let botTimeout = null;
+    let advanceTimeout = null;
     let lastSyncedVersion = 0;
+    let isSubmitting = false;
 
     let state = {
       version: 1,
+      status: "idle",
       p1Name: "Kaan",
-      p2Name: "Berk",
+      p2Name: "Rakip Bekleniyor...",
       p1Score: 0,
       p2Score: 0,
       p1Streak: 0,
       p2Streak: 0,
       turn: 1,
-      qIndex: 0,
+      rIndex: 0,
       roundNum: 1,
       clueLevel: 3,
       locked: false,
@@ -369,23 +392,21 @@
         .replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     }
 
-    function toggleDbConfig() {
-      document.getElementById("dbConfigDrawer").classList.toggle("hidden");
-    }
-
-    function saveFirebaseUrl() {
-      const val = document.getElementById("firebaseUrlInput").value.trim().replace(/\/+$/, "");
-      if (!val) return;
-      firebaseBaseUrl = val;
-      localStorage.setItem("fa_rtdb_url", val);
-      document.getElementById("dbConfigDrawer").classList.add("hidden");
-      setOnlinePill("Firebase URL Kaydedildi", "text-emerald-300");
-    }
-
     function setOnlinePill(text, colorClass) {
       const pill = document.getElementById("onlineStatusPill");
       pill.textContent = text;
       pill.className = `px-3 py-1 rounded-full bg-slate-950 border border-white/10 text-[11px] font-bold ${colorClass}`;
+    }
+
+    function setRoleBadge(text) {
+      document.getElementById("roleBadgeText").textContent = text;
+    }
+
+    function clearAllTimers() {
+      clearInterval(pollInterval);
+      clearInterval(timerInterval);
+      clearTimeout(botTimeout);
+      clearTimeout(advanceTimeout);
     }
 
     function switchGameMode(newMode) {
@@ -398,134 +419,138 @@
       });
 
       document.getElementById("onlineLobbyBox").classList.toggle("hidden", newMode !== "ONLINE");
-      clearInterval(pollInterval);
-      clearTimeout(botTimeout);
+      clearAllTimers();
       activeRoomCode = "";
+      myRole = 1;
+      lastSyncedVersion = 0;
       document.getElementById("activeRoomCodeDisplay").textContent = "---";
+      setRoleBadge(newMode === "ONLINE" ? "Oda bekleniyor" : (newMode === "BOT" ? "Sen vs AI Bot" : "Yerel 2 Oyuncu"));
 
       const nick = document.getElementById("myNickInput").value.trim() || "Kaan";
       state = {
         version: 1,
+        status: newMode === "ONLINE" ? "idle" : "active",
         p1Name: nick,
         p2Name: newMode === "BOT" ? "AI Bot" : (newMode === "LOCAL" ? "Berk" : "Rakip Bekleniyor..."),
         p1Score: 0, p2Score: 0, p1Streak: 0, p2Streak: 0,
-        turn: 1, qIndex: Math.floor(Math.random() * QUESTIONS.length),
+        turn: 1, rIndex: Math.floor(Math.random() * DUO_ROUNDS.length),
         roundNum: 1, clueLevel: 3, locked: false, timeLeft: 25,
         feedbackType: "", feedbackMsg: "", logs: []
       };
-      myRole = 1;
       renderState();
-      startLocalTick();
+      startTickLoop();
     }
 
-    async function pushRoomState() {
-      if (gameMode !== "ONLINE" || !activeRoomCode) return;
-      state.version = Date.now();
-      lastSyncedVersion = state.version;
+    async function writeRoom(nextState) {
+      if (gameMode !== "ONLINE" || !activeRoomCode) return true;
+      nextState.version = Date.now();
+      lastSyncedVersion = nextState.version;
       try {
-        const res = await fetch(`${firebaseBaseUrl}/rooms321/${activeRoomCode}.json`, {
+        const res = await fetch(`${RTDB_URL}/rooms321/${activeRoomCode}.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(state)
+          body: JSON.stringify(nextState)
         });
-        if (!res.ok) throw new Error("Write failed");
+        if (!res.ok) throw new Error("RTDB write error");
         setOnlinePill(`Bağlı • Oda ${activeRoomCode}`, "text-emerald-300");
+        return true;
       } catch (e) {
-        localStorage.setItem(`room321_${activeRoomCode}`, JSON.stringify(state));
-        setOnlinePill(`Yerel Sekme Modu (${activeRoomCode})`, "text-amber-300");
+        setOnlinePill("Bağlantı koptu! Tekrar dene.", "text-rose-400");
+        return false;
       }
     }
 
-    async function pullRoomState() {
+    async function readRoomOnce(code) {
+      const res = await fetch(`${RTDB_URL}/rooms321/${code}.json?t=${Date.now()}`);
+      if (!res.ok) throw new Error("RTDB read error");
+      return await res.json();
+    }
+
+    async function pollRoom() {
       if (gameMode !== "ONLINE" || !activeRoomCode) return;
       try {
-        const res = await fetch(`${firebaseBaseUrl}/rooms321/${activeRoomCode}.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error("Read failed");
-        const remote = await res.json();
-        if (remote && remote.version && remote.version > lastSyncedVersion) {
+        const remote = await readRoomOnce(activeRoomCode);
+        if (remote && typeof remote.version === "number" && remote.version > lastSyncedVersion) {
           lastSyncedVersion = remote.version;
           state = remote;
           renderState();
         }
       } catch (e) {
-        const raw = localStorage.getItem(`room321_${activeRoomCode}`);
-        if (raw) {
-          const remote = JSON.parse(raw);
-          if (remote && remote.version > lastSyncedVersion) {
-            lastSyncedVersion = remote.version;
-            state = remote;
-            renderState();
-          }
-        }
+        setOnlinePill(`Senkron bekleniyor (${activeRoomCode})`, "text-amber-300");
       }
     }
 
     async function createOnlineRoom() {
       const nick = document.getElementById("myNickInput").value.trim() || "Kaan";
       const code = String(Math.floor(10000 + Math.random() * 90000));
+      clearAllTimers();
+
       activeRoomCode = code;
       myRole = 1;
       document.getElementById("activeRoomCodeDisplay").textContent = code;
       document.getElementById("joinCodeInput").value = code;
+      setRoleBadge("Sen: Oyuncu 1 (Kurucu)");
 
-      state = {
+      const fresh = {
         version: Date.now(),
+        status: "waiting",
         p1Name: nick,
         p2Name: "Rakip Bekleniyor...",
         p1Score: 0, p2Score: 0, p1Streak: 0, p2Streak: 0,
-        turn: 1, qIndex: Math.floor(Math.random() * QUESTIONS.length),
+        turn: 1, rIndex: Math.floor(Math.random() * DUO_ROUNDS.length),
         roundNum: 1, clueLevel: 3, locked: false, timeLeft: 25,
-        feedbackType: "info", feedbackMsg: `Oda ${code} kuruldu! Kodu arkadaşına gönder.`,
+        feedbackType: "info",
+        feedbackMsg: `Oda ${code} kuruldu. Kodu rakibine gönder ve katılmasını bekle.`,
         logs: [`${nick} odayı kurdu (${code})`]
       };
+      state = fresh;
       renderState();
-      await pushRoomState();
 
-      clearInterval(pollInterval);
-      pollInterval = setInterval(pullRoomState, 1200);
-      startLocalTick();
+      const ok = await writeRoom(fresh);
+      if (ok) {
+        pollInterval = setInterval(pollRoom, 1000);
+        startTickLoop();
+      }
     }
 
     async function joinOnlineRoom() {
       const code = document.getElementById("joinCodeInput").value.trim();
       const nick = document.getElementById("myNickInput").value.trim() || "Berk";
-      if (!code) return;
 
-      activeRoomCode = code;
-      myRole = 2;
-      document.getElementById("activeRoomCodeDisplay").textContent = code;
-
-      try {
-        const res = await fetch(`${firebaseBaseUrl}/rooms321/${code}.json?t=${Date.now()}`);
-        const remote = res.ok ? await res.json() : null;
-        if (remote) {
-          state = remote;
-          state.p2Name = nick;
-          state.feedbackType = "win";
-          state.feedbackMsg = `${nick} odaya katıldı! Maç başladı.`;
-          state.logs = [`${nick} odaya katıldı`, ...(state.logs || [])];
-          renderState();
-          await pushRoomState();
-        } else {
-          const localRaw = localStorage.getItem(`room321_${code}`);
-          if (localRaw) {
-            state = JSON.parse(localRaw);
-            state.p2Name = nick;
-            renderState();
-            await pushRoomState();
-          } else {
-            setOnlinePill("Oda bulunamadı!", "text-rose-400");
-            return;
-          }
-        }
-      } catch (e) {
-        setOnlinePill("Bağlantı hatası", "text-rose-400");
+      if (!/^\d{5}$/.test(code)) {
+        setOnlinePill("5 haneli sayısal kod gir", "text-rose-400");
         return;
       }
 
-      clearInterval(pollInterval);
-      pollInterval = setInterval(pullRoomState, 1200);
-      startLocalTick();
+      clearAllTimers();
+      setOnlinePill("Oda kontrol ediliyor...", "text-amber-300");
+
+      try {
+        const existing = await readRoomOnce(code);
+        if (!existing) {
+          setOnlinePill(`Oda ${code} bulunamadı`, "text-rose-400");
+          return;
+        }
+
+        activeRoomCode = code;
+        myRole = 2;
+        document.getElementById("activeRoomCodeDisplay").textContent = code;
+        setRoleBadge("Sen: Oyuncu 2 (Katılımcı)");
+
+        existing.status = "active";
+        existing.p2Name = nick;
+        existing.feedbackType = "win";
+        existing.feedbackMsg = `${nick} odaya katıldı! Maç başladı.`;
+        existing.logs = [`${nick} odaya katıldı`, ...(existing.logs || [])];
+        state = existing;
+        renderState();
+
+        await writeRoom(existing);
+        pollInterval = setInterval(pollRoom, 1000);
+        startTickLoop();
+      } catch (e) {
+        setOnlinePill("Odaya bağlanılamadı", "text-rose-400");
+      }
     }
 
     function copyRoomCode() {
@@ -535,9 +560,9 @@
     }
 
     function canActNow() {
-      if (state.locked) return false;
+      if (isSubmitting || state.locked) return false;
       if (gameMode === "ONLINE") {
-        if (!activeRoomCode) return true;
+        if (!activeRoomCode) return false;
         return state.turn === myRole;
       }
       if (gameMode === "BOT") return state.turn === 1;
@@ -545,7 +570,10 @@
     }
 
     function renderState() {
-      const q = QUESTIONS[state.qIndex % QUESTIONS.length];
+      const r = DUO_ROUNDS[state.rIndex % DUO_ROUNDS.length];
+
+      document.getElementById("club1Title").textContent = r.club1;
+      document.getElementById("club2Title").textContent = r.club2;
 
       document.getElementById("p1Label").textContent = state.p1Name;
       document.getElementById("p2Label").textContent = state.p2Name;
@@ -556,7 +584,7 @@
 
       const turnName = state.turn === 1 ? state.p1Name : state.p2Name;
       document.getElementById("turnBadge").textContent = turnName;
-      document.getElementById("roundBadge").textContent = `${state.roundNum} / ${QUESTIONS.length}`;
+      document.getElementById("roundBadge").textContent = `${state.roundNum} / ${DUO_ROUNDS.length}`;
       document.getElementById("timerBadge").textContent = `${Math.max(0, state.timeLeft)}s`;
 
       const ptsBadge = document.getElementById("currentPointsBadge");
@@ -565,47 +593,45 @@
         state.clueLevel === 3 ? "text-rose-400" : state.clueLevel === 2 ? "text-amber-400" : "text-emerald-400"
       );
 
-      document.getElementById("categoryBadge").textContent = `Kategori: ${q.category}`;
-      document.getElementById("text_3").textContent = q.c3;
+      const allowed = canActNow();
 
       const t2 = document.getElementById("text_2"), b2 = document.getElementById("box_2"), btn2 = document.getElementById("btn_2");
       if (state.clueLevel <= 2) {
-        t2.textContent = q.c2;
-        t2.className = "text-sm md:text-base font-semibold text-white mt-1";
-        b2.className = "bg-slate-950 border border-amber-400/35 rounded-2xl p-4 flex items-center justify-between gap-3";
+        t2.textContent = r.hint2;
+        t2.className = "text-xs md:text-sm font-semibold text-white mt-0.5";
+        b2.className = "bg-slate-950 border border-amber-400/35 rounded-2xl p-3.5 flex items-center justify-between gap-3";
         btn2.disabled = true; btn2.textContent = "Açıldı";
         btn2.className = "px-3 py-1.5 rounded-xl bg-slate-800 text-amber-300 text-xs font-bold shrink-0";
       } else {
-        t2.textContent = "Açmak için sağdaki butona bas";
-        t2.className = "text-sm md:text-base font-semibold text-slate-500 mt-1";
-        b2.className = "bg-slate-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3";
-        btn2.disabled = false; btn2.textContent = "2 Puan İpucunu Aç";
-        btn2.className = "px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 transition";
+        t2.textContent = "Açmak için butona bas";
+        t2.className = "text-xs md:text-sm font-semibold text-slate-500 mt-0.5";
+        b2.className = "bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3";
+        btn2.disabled = !allowed; btn2.textContent = "2 Puan İpucu";
+        btn2.className = "px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-40 text-slate-950 text-xs font-extrabold shrink-0 transition";
       }
 
       const t1 = document.getElementById("text_1"), b1 = document.getElementById("box_1"), btn1 = document.getElementById("btn_1");
       if (state.clueLevel === 1) {
-        t1.textContent = q.c1;
-        t1.className = "text-sm md:text-base font-semibold text-white mt-1";
-        b1.className = "bg-slate-950 border border-emerald-400/35 rounded-2xl p-4 flex items-center justify-between gap-3";
+        t1.textContent = r.hint1;
+        t1.className = "text-xs md:text-sm font-semibold text-white mt-0.5";
+        b1.className = "bg-slate-950 border border-emerald-400/35 rounded-2xl p-3.5 flex items-center justify-between gap-3";
         btn1.disabled = true; btn1.textContent = "Açıldı";
         btn1.className = "px-3 py-1.5 rounded-xl bg-slate-800 text-emerald-300 text-xs font-bold shrink-0";
       } else {
-        t1.textContent = "Açmak için sağdaki butona bas";
-        t1.className = "text-sm md:text-base font-semibold text-slate-500 mt-1";
-        b1.className = "bg-slate-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3";
-        btn1.disabled = false; btn1.textContent = "1 Puan İpucunu Aç";
-        btn1.className = "px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shrink-0 transition";
+        t1.textContent = "Açmak için butona bas";
+        t1.className = "text-xs md:text-sm font-semibold text-slate-500 mt-0.5";
+        b1.className = "bg-slate-950 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3";
+        btn1.disabled = !allowed; btn1.textContent = "1 Puan İpucu";
+        btn1.className = "px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 disabled:opacity-40 text-slate-950 text-xs font-extrabold shrink-0 transition";
       }
 
       const inp = document.getElementById("guessInput");
       const gBtn = document.getElementById("guessBtn");
-      const allowed = canActNow();
       inp.disabled = !allowed;
       gBtn.disabled = !allowed;
-      inp.placeholder = allowed
-        ? "Futbolcunun adını veya soyadını yaz (ör. Arda Güler, Osimhen, Yamal)..."
-        : `Sıra ${turnName} oyuncusunda — hamle bekleniyor...`;
+      inp.placeholder = (gameMode === "ONLINE" && !activeRoomCode)
+        ? "Önce oda kur veya 5 haneli odaya katıl..."
+        : (allowed ? `${r.club1} ve ${r.club2} ortak oyuncusunu yaz...` : `Sıra ${turnName} oyuncusunda...`);
 
       const fb = document.getElementById("feedbackBox");
       if (state.feedbackMsg) {
@@ -627,38 +653,48 @@
     }
 
     async function requestUnlockClue(lvl) {
-      if (!canActNow()) return;
+      if (!canActNow() || isSubmitting) return;
+      isSubmitting = true;
       if (lvl === 2 && state.clueLevel > 2) state.clueLevel = 2;
       if (lvl === 1 && state.clueLevel > 1) state.clueLevel = 1;
       renderState();
-      await pushRoomState();
+      await writeRoom(state);
+      isSubmitting = false;
+      renderState();
+    }
+
+    function matchRoundAnswer(roundObj, rawGuess) {
+      const g = normalizeText(rawGuess);
+      if (!g) return null;
+      return roundObj.answers.find(a => a.keys.some(k => normalizeText(k) === g));
     }
 
     async function submitGuess() {
-      if (!canActNow()) return;
+      if (!canActNow() || isSubmitting) return;
       const inp = document.getElementById("guessInput");
       const raw = inp.value.trim();
-      const norm = normalizeText(raw);
-      if (!norm) return;
+      if (!raw) return;
 
-      const q = QUESTIONS[state.qIndex % QUESTIONS.length];
-      const validSet = new Set([normalizeText(q.answer), ...q.aliases.map(normalizeText)]);
+      isSubmitting = true;
+      const r = DUO_ROUNDS[state.rIndex % DUO_ROUNDS.length];
+      const matched = matchRoundAnswer(r, raw);
       const activePlayerName = state.turn === 1 ? state.p1Name : state.p2Name;
 
-      if (validSet.has(norm)) {
+      if (matched) {
         const pts = state.clueLevel;
         state.locked = true;
         if (state.turn === 1) { state.p1Score += pts; state.p1Streak += 1; state.p2Streak = 0; }
         else { state.p2Score += pts; state.p2Streak += 1; state.p1Streak = 0; }
 
         state.feedbackType = "win";
-        state.feedbackMsg = `Doğru! ${activePlayerName}, "${q.answer}" cevabıyla +${pts} puan kazandı.`;
-        state.logs = [`${activePlayerName} → ${q.answer} (+${pts} puan)`, ...(state.logs || [])];
+        state.feedbackMsg = `Doğru! ${activePlayerName}, "${matched.label}" ile +${pts} puan kazandı.`;
+        state.logs = [`${activePlayerName} → ${matched.label} (+${pts})`, ...(state.logs || [])];
         inp.value = "";
         renderState();
-        await pushRoomState();
+        await writeRoom(state);
 
-        setTimeout(() => requestNextRound(true), 1800);
+        clearTimeout(advanceTimeout);
+        advanceTimeout = setTimeout(() => requestNextRound(true), 1800);
       } else {
         if (state.turn === 1) state.p1Streak = 0;
         else state.p2Streak = 0;
@@ -666,73 +702,88 @@
         state.turn = state.turn === 1 ? 2 : 1;
         state.feedbackType = "wrong";
         state.feedbackMsg = `"${raw}" doğru değil! Sıra ${state.turn === 1 ? state.p1Name : state.p2Name} oyuncusuna geçti.`;
-        state.logs = [`${activePlayerName} yanlış tahmin: "${raw}"`, ...(state.logs || [])];
+        state.logs = [`${activePlayerName} yanlış: "${raw}"`, ...(state.logs || [])];
         inp.value = "";
         renderState();
-        await pushRoomState();
+        await writeRoom(state);
 
         if (gameMode === "BOT" && state.turn === 2) triggerBotTurn();
       }
+
+      isSubmitting = false;
+      renderState();
     }
 
     function triggerBotTurn() {
       clearTimeout(botTimeout);
       botTimeout = setTimeout(() => {
         if (state.locked || state.turn !== 2) return;
-        const q = QUESTIONS[state.qIndex % QUESTIONS.length];
-        const botSuccessChance = state.clueLevel === 3 ? 0.35 : state.clueLevel === 2 ? 0.6 : 0.85;
+        const r = DUO_ROUNDS[state.rIndex % DUO_ROUNDS.length];
+        const chance = state.clueLevel === 3 ? 0.35 : state.clueLevel === 2 ? 0.65 : 0.85;
 
-        if (Math.random() < botSuccessChance) {
+        if (Math.random() < chance && r.answers.length) {
+          const pick = r.answers[Math.floor(Math.random() * r.answers.length)];
           const pts = state.clueLevel;
           state.locked = true;
           state.p2Score += pts;
           state.p2Streak += 1;
           state.p1Streak = 0;
           state.feedbackType = "win";
-          state.feedbackMsg = `AI Bot doğru bildi: "${q.answer}" (+${pts} puan).`;
-          state.logs = [`AI Bot → ${q.answer} (+${pts} puan)`, ...(state.logs || [])];
+          state.feedbackMsg = `AI Bot "${pick.label}" dedi ve +${pts} puan aldı!`;
+          state.logs = [`AI Bot → ${pick.label} (+${pts})`, ...(state.logs || [])];
           renderState();
-          setTimeout(() => requestNextRound(true), 1800);
+          clearTimeout(advanceTimeout);
+          advanceTimeout = setTimeout(() => requestNextRound(true), 1800);
         } else {
           state.p2Streak = 0;
           state.turn = 1;
           state.feedbackType = "info";
-          state.feedbackMsg = "AI Bot bilemedi! Sıra tekrar sende.";
-          state.logs = ["AI Bot tahmin kaçırdı", ...(state.logs || [])];
+          state.feedbackMsg = "AI Bot ortak oyuncuyu bulamadı! Sıra sende.";
+          state.logs = ["AI Bot pas geçti", ...(state.logs || [])];
           renderState();
         }
       }, 1500);
     }
 
     async function requestRevealAnswer() {
-      const q = QUESTIONS[state.qIndex % QUESTIONS.length];
+      if (isSubmitting) return;
+      isSubmitting = true;
+      const r = DUO_ROUNDS[state.rIndex % DUO_ROUNDS.length];
       state.locked = true;
       state.feedbackType = "info";
-      state.feedbackMsg = `Cevap: ${q.answer}`;
-      state.logs = [`Cevap görüldü → ${q.answer}`, ...(state.logs || [])];
+      state.feedbackMsg = `Ortak oyuncular: ${r.answers.map(a => a.label).join(", ")}`;
+      state.logs = [`Cevaplar açıldı (${r.club1} × ${r.club2})`, ...(state.logs || [])];
       renderState();
-      await pushRoomState();
+      await writeRoom(state);
+      isSubmitting = false;
+      renderState();
     }
 
     async function requestNextRound(fromWin) {
+      if (isSubmitting) return;
+      isSubmitting = true;
       if (!fromWin) {
-        const q = QUESTIONS[state.qIndex % QUESTIONS.length];
-        state.logs = [`Tur atlandı → ${q.answer}`, ...(state.logs || [])];
+        const r = DUO_ROUNDS[state.rIndex % DUO_ROUNDS.length];
+        state.logs = [`Tur atlandı (${r.club1} × ${r.club2})`, ...(state.logs || [])];
       }
       state.turn = state.turn === 1 ? 2 : 1;
-      state.qIndex = (state.qIndex + 1) % QUESTIONS.length;
-      state.roundNum = (state.roundNum % QUESTIONS.length) + 1;
+      state.rIndex = (state.rIndex + 1) % DUO_ROUNDS.length;
+      state.roundNum = (state.roundNum % DUO_ROUNDS.length) + 1;
       state.clueLevel = 3;
       state.locked = false;
       state.timeLeft = 25;
       state.feedbackMsg = "";
       renderState();
-      await pushRoomState();
+      await writeRoom(state);
+      isSubmitting = false;
+      renderState();
 
       if (gameMode === "BOT" && state.turn === 2) triggerBotTurn();
     }
 
     async function resetFullMatch() {
+      if (isSubmitting) return;
+      isSubmitting = true;
       state.p1Score = 0; state.p2Score = 0;
       state.p1Streak = 0; state.p2Streak = 0;
       state.turn = 1; state.clueLevel = 3;
@@ -740,14 +791,18 @@
       state.roundNum = 1; state.feedbackMsg = "";
       state.logs = ["Maç sıfırlandı"];
       renderState();
-      await pushRoomState();
+      await writeRoom(state);
+      isSubmitting = false;
+      renderState();
     }
 
-    function startLocalTick() {
+    function startTickLoop() {
       clearInterval(timerInterval);
       timerInterval = setInterval(async () => {
-        if (state.locked) return;
-        if (gameMode === "ONLINE" && activeRoomCode && myRole !== 1) return;
+        if (state.locked || isSubmitting) return;
+        if (gameMode === "ONLINE") {
+          if (!activeRoomCode || myRole !== 1) return;
+        }
 
         state.timeLeft--;
         if (state.timeLeft <= 0) {
@@ -755,15 +810,15 @@
             state.clueLevel -= 1;
             state.timeLeft = 20;
             state.feedbackType = "info";
-            state.feedbackMsg = "Süre doldu, sonraki ipucu otomatik açıldı!";
+            state.feedbackMsg = "Süre doldu, sonraki ipucu açıldı!";
           } else {
-            const q = QUESTIONS[state.qIndex % QUESTIONS.length];
+            const r = DUO_ROUNDS[state.rIndex % DUO_ROUNDS.length];
             state.locked = true;
             state.feedbackType = "info";
-            state.feedbackMsg = `Süre bitti! Cevap: ${q.answer}`;
+            state.feedbackMsg = `Süre bitti! Ortak oyuncular: ${r.answers.map(a => a.label).join(", ")}`;
           }
           renderState();
-          await pushRoomState();
+          await writeRoom(state);
         } else {
           document.getElementById("timerBadge").textContent = `${state.timeLeft}s`;
         }
