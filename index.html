@@ -97,13 +97,12 @@
         <label class="block text-[11px] font-bold text-slate-300">Firebase Realtime Database URL (Sonunda `/` olmadan):</label>
         <div class="flex gap-2">
           <input id="firebaseUrlInput" type="text"
-            placeholder="https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app"
+            placeholder="https://futbol-arena-online-default-rtdb.europe-west1.firebasedatabase.app"
             class="flex-1 bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
           <button onclick="saveFirebaseUrl()" class="px-4 py-2 rounded-xl bg-emerald-400 text-slate-950 text-xs font-extrabold">
             Kaydet
           </button>
         </div>
-        <p class="text-[10px] text-slate-400">Not: Firebase Console → Realtime Database → Rules kısmında <code>.read: true, .write: true</code> açık olmalıdır.</p>
       </div>
     </section>
 
@@ -330,13 +329,12 @@
       }
     ];
 
-    // Varsayılan Firebase Realtime Database URL (isteğe bağlı olarak kullanıcı kendi URL'ini kaydedebilir)
-    const DEFAULT_RTDB_URL = "https://futbol-arena-321-default-rtdb.firebaseio.com";
+    const DEFAULT_RTDB_URL = "https://futbol-arena-online-default-rtdb.europe-west1.firebasedatabase.app";
     let firebaseBaseUrl = localStorage.getItem("fa_rtdb_url") || DEFAULT_RTDB_URL;
     document.getElementById("firebaseUrlInput").value = firebaseBaseUrl;
 
-    let gameMode = "ONLINE"; // ONLINE | BOT | LOCAL
-    let myRole = 1; // 1 = Oda Kurucu, 2 = Katılan Rakip
+    let gameMode = "ONLINE";
+    let myRole = 1;
     let activeRoomCode = "";
     let pollInterval = null;
     let timerInterval = null;
@@ -420,7 +418,6 @@
       startLocalTick();
     }
 
-    // ==================== FIREBASE REST SENKRONİZASYON ====================
     async function pushRoomState() {
       if (gameMode !== "ONLINE" || !activeRoomCode) return;
       state.version = Date.now();
@@ -434,7 +431,6 @@
         if (!res.ok) throw new Error("Write failed");
         setOnlinePill(`Bağlı • Oda ${activeRoomCode}`, "text-emerald-300");
       } catch (e) {
-        // Fallback: aynı cihazda farklı sekmeler arası test için localStorage
         localStorage.setItem(`room321_${activeRoomCode}`, JSON.stringify(state));
         setOnlinePill(`Yerel Sekme Modu (${activeRoomCode})`, "text-amber-300");
       }
@@ -538,7 +534,6 @@
       setOnlinePill(`Kopyalandı: ${activeRoomCode}`, "text-emerald-300");
     }
 
-    // ==================== OYUN MEKANİĞİ ====================
     function canActNow() {
       if (state.locked) return false;
       if (gameMode === "ONLINE") {
@@ -573,7 +568,6 @@
       document.getElementById("categoryBadge").textContent = `Kategori: ${q.category}`;
       document.getElementById("text_3").textContent = q.c3;
 
-      // İpucu 2
       const t2 = document.getElementById("text_2"), b2 = document.getElementById("box_2"), btn2 = document.getElementById("btn_2");
       if (state.clueLevel <= 2) {
         t2.textContent = q.c2;
@@ -589,7 +583,6 @@
         btn2.className = "px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 transition";
       }
 
-      // İpucu 1
       const t1 = document.getElementById("text_1"), b1 = document.getElementById("box_1"), btn1 = document.getElementById("btn_1");
       if (state.clueLevel === 1) {
         t1.textContent = q.c1;
@@ -605,7 +598,6 @@
         btn1.className = "px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shrink-0 transition";
       }
 
-      // Input kilidi (Online modda sıra rakipteyse giriş kilitlenir)
       const inp = document.getElementById("guessInput");
       const gBtn = document.getElementById("guessBtn");
       const allowed = canActNow();
@@ -615,7 +607,6 @@
         ? "Futbolcunun adını veya soyadını yaz (ör. Arda Güler, Osimhen, Yamal)..."
         : `Sıra ${turnName} oyuncusunda — hamle bekleniyor...`;
 
-      // Bildirim kutusu
       const fb = document.getElementById("feedbackBox");
       if (state.feedbackMsg) {
         fb.classList.remove("hidden");
@@ -629,7 +620,6 @@
         fb.classList.add("hidden");
       }
 
-      // Loglar
       const logBox = document.getElementById("logList");
       logBox.innerHTML = (state.logs && state.logs.length)
         ? state.logs.slice(0, 8).map(l => `<div class="bg-slate-950/80 border border-white/5 rounded-xl px-3 py-2 text-slate-200">${l}</div>`).join("")
@@ -725,9 +715,6 @@
     }
 
     async function requestNextRound(fromWin) {
-      if (gameMode === "ONLINE" && activeRoomCode && myRole !== 1 && !fromWin) {
-        // Katılımcı da yeni soruya geçebilir
-      }
       if (!fromWin) {
         const q = QUESTIONS[state.qIndex % QUESTIONS.length];
         state.logs = [`Tur atlandı → ${q.answer}`, ...(state.logs || [])];
@@ -760,7 +747,6 @@
       clearInterval(timerInterval);
       timerInterval = setInterval(async () => {
         if (state.locked) return;
-        // Online modda zamanlayıcıyı oda kurucusu (myRole === 1) yönetir
         if (gameMode === "ONLINE" && activeRoomCode && myRole !== 1) return;
 
         state.timeLeft--;
